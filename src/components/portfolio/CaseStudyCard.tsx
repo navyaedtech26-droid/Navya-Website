@@ -8,11 +8,9 @@ interface CaseStudyCardProps {
   index?: number;
 }
 
-// Portfolio card: project image, then the story. The image carries the colour;
-// everything else stays in the neutral text roles.
+// Portfolio card: project image, category and client name only. The summary,
+// platform/duration and tags are kept for the case study detail page.
 export default function CaseStudyCard({ study }: CaseStudyCardProps) {
-  const meta = [study.platform, study.duration].filter(Boolean).join(" · ");
-
   return (
     <Link
       to={`/portfolio/${study.slug}`}
@@ -32,13 +30,6 @@ export default function CaseStudyCard({ study }: CaseStudyCardProps) {
       <h3 className="mt-1 font-display text-xl font-medium leading-snug text-heading underline-offset-4 group-hover:underline">
         {study.client}
       </h3>
-      <p className="mt-3 line-clamp-4 text-[15px] leading-relaxed text-faint">{study.summary}</p>
-
-      {meta && <p className="mt-4 font-mono text-xs text-neutral-500">{meta}</p>}
-      {study.tags && study.tags.length > 0 && (
-        <p className="mt-2 text-sm leading-relaxed text-neutral-500">{study.tags.join(" · ")}</p>
-      )}
-
       <span className="mt-auto inline-flex items-center gap-2 pt-6 text-[15px] font-medium text-heading">
         Read case study
         <ArrowRight
