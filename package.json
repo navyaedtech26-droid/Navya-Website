@@ -27,6 +27,9 @@
     "db:types": "supabase gen types typescript --linked --schema public > src/types/database.ts"
   },
   "dependencies": {
+    "@fontsource/geist": "^5.3.1",
+    "@fontsource/geist-mono": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
     "@sentry/react": "^8.47.0",
     "@supabase/supabase-js": "^2.108.2",
     "chart.js": "^4.5.1",

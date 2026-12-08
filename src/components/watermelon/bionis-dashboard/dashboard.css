@@ -1,8 +1,6 @@
-@import url("https://cdn.jsdelivr.net/npm/@fontsource/geist@5/400.css");
-@import url("https://cdn.jsdelivr.net/npm/@fontsource/geist@5/500.css");
-@import url("https://cdn.jsdelivr.net/npm/@fontsource/geist@5/600.css");
-@import url("https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400.css");
-@import url("https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5/500.css");
+/* Fonts are self-hosted via @fontsource imports in AdminLayout.tsx — a CDN
+   @import here is blocked by the site CSP (style-src 'self') and breaks the
+   admin CSS chunk from loading. */
 
 .bionis-dashboard,
 body:has(.bionis-dashboard) [data-slot="sidebar"][data-mobile="true"],
