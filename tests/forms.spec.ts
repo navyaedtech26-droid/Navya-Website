@@ -11,14 +11,14 @@ test.describe('Contact form', () => {
     await page.goto('/contact', { waitUntil: 'domcontentloaded' });
     await expect(page.getByLabel('Full Name')).toBeVisible();
     await expect(page.getByLabel('Work Email')).toBeVisible();
-    await expect(page.getByLabel('Service Required')).toBeVisible();
+    await expect(page.getByLabel('Service')).toBeVisible();
     await expect(page.getByLabel('Project Description')).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Submit Inquiry' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Send message' })).toBeVisible();
   });
 
   test('shows validation errors when submitted empty', async ({ page }) => {
     await page.goto('/contact', { waitUntil: 'domcontentloaded' });
-    await page.getByRole('button', { name: 'Submit Inquiry' }).click();
+    await page.getByRole('button', { name: 'Send message' }).click();
 
     await expect(page.getByText('Full Name is required')).toBeVisible();
     await expect(page.getByText('Work email is required')).toBeVisible();
@@ -30,14 +30,14 @@ test.describe('Contact form', () => {
     await page.goto('/contact', { waitUntil: 'domcontentloaded' });
     await page.getByLabel('Full Name').fill('Jane Doe');
     await page.getByLabel('Work Email').fill('not-an-email');
-    await page.getByRole('button', { name: 'Submit Inquiry' }).click();
+    await page.getByRole('button', { name: 'Send message' }).click();
 
     await expect(page.getByText('Invalid email format')).toBeVisible();
   });
 
   test('clears a field error once it is corrected', async ({ page }) => {
     await page.goto('/contact', { waitUntil: 'domcontentloaded' });
-    await page.getByRole('button', { name: 'Submit Inquiry' }).click();
+    await page.getByRole('button', { name: 'Send message' }).click();
     await expect(page.getByText('Full Name is required')).toBeVisible();
 
     await page.getByLabel('Full Name').fill('Jane Doe');
@@ -50,12 +50,12 @@ test.describe('Share-your-story form', () => {
     await page.goto('/share-your-story', { waitUntil: 'domcontentloaded' });
     await expect(page.getByLabel('Your experience')).toBeVisible();
     await expect(page.getByLabel('Your name')).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Submit My Story' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Send review' })).toBeVisible();
   });
 
   test('shows an error when submitted without a quote and name', async ({ page }) => {
     await page.goto('/share-your-story', { waitUntil: 'domcontentloaded' });
-    await page.getByRole('button', { name: 'Submit My Story' }).click();
+    await page.getByRole('button', { name: 'Send review' }).click();
     await expect(
       page.getByText('Please share a few words and your name.')
     ).toBeVisible();
@@ -63,8 +63,8 @@ test.describe('Share-your-story form', () => {
 
   test('lets you pick a star rating', async ({ page }) => {
     await page.goto('/share-your-story', { waitUntil: 'domcontentloaded' });
-    await expect(page.getByRole('button', { name: '4 stars' })).toBeVisible();
-    await page.getByRole('button', { name: '4 stars' }).click();
+    await expect(page.getByRole('radio', { name: '4 stars' })).toBeVisible();
+    await page.getByRole('radio', { name: '4 stars' }).click();
     // No assertion on visual fill (it's a canvas-free SVG class toggle); this
     // just confirms the control is interactive and doesn't throw.
   });

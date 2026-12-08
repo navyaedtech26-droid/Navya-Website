@@ -1,15 +1,13 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowRight, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, type LucideIcon } from "lucide-react";
 import Container from "@/components/common/Container";
-import SectionHeading from "@/components/common/SectionHeading";
-import IconBadge from "@/components/common/IconBadge";
-import TiltCard from "@/components/effects/TiltCard";
 import { fadeUp, staggerContainer, viewportOnce } from "@/lib/animations";
 
 interface RelatedLinkItem {
   href: string;
-  icon: LucideIcon;
+  /** Kept for call-site compatibility; cards no longer render icons. */
+  icon?: LucideIcon;
   color?: string;
   title: string;
   description: string;
@@ -17,20 +15,18 @@ interface RelatedLinkItem {
 
 export interface RelatedLinkGroup {
   title: string;
-  highlight: string;
+  /** Appended to the title as plain text (no colour). Optional. */
+  highlight?: string;
   subtitle: string;
-  /** CTA text on each card, e.g. "Explore" or "See services". Defaults to "Explore". */
+  /** Kept for call-site compatibility; the whole card is the link. */
   linkLabel?: string;
   items: RelatedLinkItem[];
 }
 
 /**
- * Shared "keep exploring" cross-link section used at the bottom of every
- * service, solution, and industry landing page. Each page passes a curated
- * set of genuinely related pages (not every page site-wide) — the strategic
- * choice is topical relevance for SEO link equity and user navigation, not
- * exhaustive linking, since the nav mega-menu and footer already give every
- * page a path to every other page.
+ * Shared "keep exploring" cross-links at the bottom of every service,
+ * solution and industry page. Each page passes a curated set of genuinely
+ * related pages for topical relevance, not every page site-wide.
  */
 export default function RelatedLinksSection({ groups }: { groups: RelatedLinkGroup[] }) {
   const visibleGroups = groups.filter((group) => group.items.length > 0);
@@ -38,54 +34,43 @@ export default function RelatedLinksSection({ groups }: { groups: RelatedLinkGro
 
   return (
     <section className="relative bg-mist py-16 md:py-20">
-      <Container>
-        {visibleGroups.map((group, groupIndex) => (
-          <div key={group.title + group.highlight} className={groupIndex > 0 ? "mt-16 md:mt-24" : undefined}>
-            <SectionHeading align="left" title={group.title} highlight={group.highlight} subtitle={group.subtitle} />
-            <motion.div
-              variants={staggerContainer(0.08)}
-              initial="hidden"
-              whileInView="visible"
-              viewport={viewportOnce}
-              className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-            >
-              {group.items.map((item) => (
-                <motion.div key={item.href} variants={fadeUp} className="h-full">
-                  <TiltCard intensity={15} className="h-full">
+      <Container className="flex flex-col gap-14 md:gap-16">
+        {visibleGroups.map((group) => {
+          const heading = [group.title, group.highlight].filter(Boolean).join(" ");
+          return (
+            <div key={heading}>
+              <h2 className="font-display text-2xl font-medium text-heading sm:text-[1.75rem]">{heading}</h2>
+              <p className="mt-2 max-w-2xl text-base leading-relaxed text-faint">{group.subtitle}</p>
+              <motion.ul
+                variants={staggerContainer(0.05)}
+                initial="hidden"
+                whileInView="visible"
+                viewport={viewportOnce}
+                className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+              >
+                {group.items.map((item) => (
+                  <motion.li key={item.href} variants={fadeUp}>
                     <Link
                       to={item.href}
-                      className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-line bg-white p-8 transition-all duration-500 hover:border-primary/30 hover:shadow-2xl hover:shadow-primary/[0.03]"
+                      className="group flex h-full flex-col rounded-2xl border border-neutral-900/[0.08] bg-paper p-6 transition-colors duration-fast ease-out hover:border-neutral-900/[0.16] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     >
-                      {/* Subtle hover gradient background */}
-                      <div className="absolute inset-0 bg-gradient-to-br from-primary/[0.02] to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                      
-                      <div className="relative z-10 flex flex-col gap-6">
-                        <div className="flex items-center justify-between">
-                          <IconBadge icon={item.icon} size="md" color={item.color} tone="light" />
-                          <div className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white text-faint transition-all duration-500 group-hover:border-primary group-hover:bg-primary group-hover:text-white">
-                            <ArrowRight size={18} className="-rotate-45 transition-transform duration-500 group-hover:rotate-0" />
-                          </div>
-                        </div>
-
-                        <div>
-                          <h3 className="font-display text-xl font-semibold text-heading transition-colors duration-300 group-hover:text-primary">
-                            {item.title}
-                          </h3>
-                          <p className="mt-3 text-sm leading-relaxed text-faint line-clamp-3">
-                            {item.description}
-                          </p>
-                        </div>
+                      <div className="flex items-start justify-between gap-4">
+                        <h3 className="font-display text-lg font-medium text-heading">{item.title}</h3>
+                        <ArrowUpRight
+                          size={18}
+                          strokeWidth={1.5}
+                          aria-hidden
+                          className="mt-1 shrink-0 text-neutral-400 transition-[color,transform] duration-fast ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-heading"
+                        />
                       </div>
-                      
-                      {/* Interactive line at the bottom */}
-                      <div className="absolute bottom-0 left-0 h-1 w-0 bg-primary transition-all duration-500 ease-out group-hover:w-full" />
+                      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-faint">{item.description}</p>
                     </Link>
-                  </TiltCard>
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
-        ))}
+                  </motion.li>
+                ))}
+              </motion.ul>
+            </div>
+          );
+        })}
       </Container>
     </section>
   );

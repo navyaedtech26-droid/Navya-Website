@@ -46,22 +46,10 @@ export interface ValueItem {
 
 /**
  * Structured content for a dedicated per-service deep-dive page
- * (e.g. /services/websites) — problem/impact/ROI/workflow/implementation/
- * timeline/technology/case study/FAQ/CTA, in that order.
+ * (e.g. /services/websites) — problem/implementation/timeline/
+ * case study/FAQ/CTA, in that order.
  */
 interface ServicePainPoint {
-  title: string;
-  description: string;
-}
-
-interface ServiceImpactPoint {
-  icon: LucideIcon;
-  title: string;
-  description: string;
-}
-
-interface ServiceWorkflowStep {
-  step: string;
   title: string;
   description: string;
 }
@@ -72,14 +60,9 @@ interface ServiceTimelinePhase {
   description: string;
 }
 
-interface ServiceTechGroup {
-  category: string;
-  items: string[];
-}
-
+// Real client work only. Invented "representative" examples were removed on
+// 2026-12-02; a page without real work in that area simply omits caseStudy.
 interface ServiceCaseStudy {
-  /** True for an honest, unnamed representative engagement rather than a named client. */
-  illustrative?: boolean;
   client: string;
   industry: string;
   challenge: string;
@@ -97,6 +80,12 @@ export interface ServicePage {
   heroSubtitle: string;
   /** Optional path to a transparent-background illustration (public/vector) shown in the hero. */
   heroImage?: string;
+  /**
+   * Optional hand-written <title>. Defaults to "<title> in Nepal | Navya EdTech";
+   * set it where pages would otherwise compete for the same query (e.g. the
+   * cloud / DevOps / cloud+DevOps trio) so each title states its own intent.
+   */
+  seoTitle?: string;
   seoDescription: string;
   /** Terms this page is written to rank for — rendered as a meta keywords tag. */
   seoKeywords: string[];
@@ -112,19 +101,6 @@ export interface ServicePage {
     intro: string;
     painPoints: ServicePainPoint[];
   };
-  businessImpact: {
-    title: string;
-    highlight: string;
-    intro: string;
-    points: ServiceImpactPoint[];
-  };
-  roi: {
-    title: string;
-    highlight: string;
-    intro: string;
-    points: string[];
-  };
-  workflow: ServiceWorkflowStep[];
   implementation: {
     title: string;
     highlight: string;
@@ -132,8 +108,7 @@ export interface ServicePage {
     deliverables: string[];
   };
   timeline: ServiceTimelinePhase[];
-  technology: ServiceTechGroup[];
-  caseStudy: ServiceCaseStudy;
+  caseStudy?: ServiceCaseStudy;
   faqs: { question: string; answer: string }[];
   cta: {
     title: string;
@@ -170,9 +145,9 @@ interface IndustryFeature {
   description: string;
 }
 
+// Real client work only (invented examples removed 2026-12-02). Omit when
+// there is no real project for the industry.
 interface IndustryCaseStudy {
-  /** True for an honest, unnamed representative engagement rather than a named client. */
-  illustrative?: boolean;
   client: string;
   challenge: string;
   approach: string;
@@ -216,7 +191,7 @@ export interface IndustryPage {
     intro: string;
     items: IndustryFeature[];
   };
-  caseStudy: IndustryCaseStudy;
+  caseStudy?: IndustryCaseStudy;
   faqs: { question: string; answer: string }[];
   cta: {
     title: string;

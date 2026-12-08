@@ -111,8 +111,13 @@ create table if not exists public.contact_submissions (
   name        text not null,
   email       text not null,
   phone       text,
+  company     text,
   service     text,
   budget      text,
+  timeline    text,
+  source      text not null default 'contact_page' check (source in ('contact_page', 'consultation_modal')),
+  source_page text,
+  industry    text,
   message     text not null,
   status      text not null default 'new' check (status in ('new', 'read', 'archived')),
   created_at  timestamptz not null default now()
@@ -120,6 +125,9 @@ create table if not exists public.contact_submissions (
 
 create index if not exists idx_contact_submissions_created_at
   on public.contact_submissions (created_at desc);
+
+create index if not exists idx_contact_submissions_source_created
+  on public.contact_submissions (source, created_at desc);
 
 -- Speeds the per-email throttle lookup in enforce_contact_rules().
 create index if not exists idx_contact_submissions_email_lower

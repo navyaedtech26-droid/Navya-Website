@@ -1,12 +1,12 @@
-import { Palette, Users, MousePointerClick, Layers, Eye } from "lucide-react";
+import { Palette } from "lucide-react";
 import type { ServicePage } from "@/types";
 
 export const uiUxDesignServicePage: ServicePage = {
   slug: "ui-ux-design",
   category: "service",
   icon: Palette,
-  title: "UI/UX Design",
-  highlight: "Interfaces Built to Convert",
+  title: "UI/UX design",
+  highlight: "Interfaces built to convert",
 
   heroSubtitle:
     "A confusing interface doesn't just look dated. It actively loses you customers, one silent drop-off at a time. We design research-driven interfaces that make the right action the obvious one.",
@@ -28,7 +28,7 @@ export const uiUxDesignServicePage: ServicePage = {
 
   overview: {
     whatIsIt:
-      "Research-driven interface design (user research, wireframing, prototyping, and a scalable design system) built for usability and measurable conversion.",
+      "Research-driven interface design (user research, wireframing, prototyping, and a scalable design system) built for usability and measurable conversion. Navya EdTech provides it for businesses across Nepal.",
     whoNeedsIt:
       "Product teams and founders whose users struggle to complete key actions, or whose interface no longer matches the ambition of the business behind it.",
     businessValue:
@@ -42,8 +42,8 @@ export const uiUxDesignServicePage: ServicePage = {
   },
 
   businessProblem: {
-    title: "Why Is a Confusing Interface",
-    highlight: "Quietly Losing You Users?",
+    title: "Why is a confusing interface quietly losing you users?",
+    highlight: "",
     intro:
       "Most teams don't discover a design problem until it shows up as a support ticket, a churn number, or a demo that falls flat, by which point it's already cost real revenue.",
     painPoints: [
@@ -80,89 +80,9 @@ export const uiUxDesignServicePage: ServicePage = {
     ],
   },
 
-  businessImpact: {
-    title: "What Research-Driven Design",
-    highlight: "Actually Changes?",
-    intro:
-      "Design grounded in real user behavior changes outcomes at the exact moments that matter, onboarding, checkout, the first five minutes of use.",
-    points: [
-      {
-        icon: MousePointerClick,
-        title: "Key actions get completed more often",
-        description:
-          "Interfaces tested against real user behavior remove the hesitation points where users used to abandon a flow, directly lifting conversion at each step.",
-      },
-      {
-        icon: Users,
-        title: "Onboarding stops losing new users",
-        description:
-          "A first-time flow designed around what users actually need to see first gets them to value faster, instead of leaving them to figure it out alone.",
-      },
-      {
-        icon: Layers,
-        title: "Every new feature ships faster and consistently",
-        description:
-          "A documented design system means new screens reuse proven, tested components instead of reinventing patterns, speeding up delivery and reducing inconsistency.",
-      },
-      {
-        icon: Eye,
-        title: "The product looks as strong as it performs",
-        description:
-          "A polished, accessible interface signals the quality and seriousness of the business behind it, building trust before a single feature is even used.",
-      },
-    ],
-  },
-
-  roi: {
-    title: "Where Does the Return",
-    highlight: "Actually Come From?",
-    intro:
-      "Design's return shows up in the numbers you already track, activation rate, support volume, and how fast your team can ship the next feature.",
-    points: [
-      "Higher activation and conversion. Removing friction at key decision points lifts the percentage of users who complete the action you need them to take.",
-      "Fewer support tickets. A clearer interface answers questions itself instead of generating tickets your team has to resolve by hand.",
-      "Faster future development. A documented design system means every new feature reuses tested components instead of starting from scratch.",
-      "Reduced legal and accessibility risk. Designing for WCAG compliance from the start avoids costly retrofits and exposure later.",
-      "Stronger perceived value. A premium, consistent interface lets you compete on trust and quality instead of discounting to close the gap.",
-    ],
-  },
-
-  workflow: [
-    {
-      step: "01",
-      title: "User & Business Research",
-      description:
-        "We start with who's actually using the product, what they're trying to accomplish, and where they currently get stuck.",
-    },
-    {
-      step: "02",
-      title: "Wireframing & Information Architecture",
-      description:
-        "We map the structure and flow of the product before any visual design, so the foundation is right before it's styled.",
-    },
-    {
-      step: "03",
-      title: "Visual Design & Design System",
-      description:
-        "We design the visual language and build it into a reusable system, so every future screen stays consistent without extra design overhead.",
-    },
-    {
-      step: "04",
-      title: "Prototyping & Usability Testing",
-      description:
-        "Clickable prototypes are tested against real users before development, catching usability problems while they're still cheap to fix.",
-    },
-    {
-      step: "05",
-      title: "Developer Handoff & Support",
-      description:
-        "We hand off detailed specs and assets your development team (or ours) can implement precisely, and stay on to support the build.",
-    },
-  ],
-
   implementation: {
-    title: "What Actually Happens",
-    highlight: "During the Design Process",
+    title: "What happens during the design process",
+    highlight: "",
     intro:
       "No black box. Here's what you're involved in, and what you're handed at the end.",
     deliverables: [
@@ -177,7 +97,7 @@ export const uiUxDesignServicePage: ServicePage = {
 
   timeline: [
     {
-      phase: "Research & Discovery",
+      phase: "Research and discovery",
       duration: "1 week",
       description: "User interviews, competitive review, and problem definition.",
     },
@@ -187,34 +107,16 @@ export const uiUxDesignServicePage: ServicePage = {
       description: "Structure and flow mapped and reviewed before visual design.",
     },
     {
-      phase: "Visual Design",
+      phase: "Visual design",
       duration: "2–3 weeks",
       description: "Full visual design and design system, built and refined with your feedback.",
     },
     {
-      phase: "Testing & Handoff",
+      phase: "Testing and handoff",
       duration: "1 week",
       description: "Usability testing, refinement, and developer-ready handoff.",
     },
   ],
-
-  technology: [
-    { category: "Design Tools", items: ["Figma", "Design tokens", "Component libraries"] },
-    { category: "Research", items: ["User interviews", "Usability testing", "Heatmaps & session recordings"] },
-    { category: "Systems", items: ["Design systems", "Accessibility (WCAG) audits", "Responsive layout standards"] },
-  ],
-
-  caseStudy: {
-    illustrative: true,
-    client: "An early-stage SaaS product",
-    industry: "Software & Technology",
-    challenge:
-      "New users regularly signed up but abandoned the product within the first session, unable to reach the feature that demonstrated its core value.",
-    approach:
-      "We ran user testing on the existing onboarding flow, redesigned it around the single action that mattered most, and built a design system to keep future screens consistent.",
-    outcome:
-      "New users now reach the product's core value within the first session instead of dropping off, and every feature shipped since reuses the same tested design system.",
-  },
 
   faqs: [
     {
@@ -245,10 +147,10 @@ export const uiUxDesignServicePage: ServicePage = {
   ],
 
   cta: {
-    title: "Ready to Stop Losing Users to a Confusing Interface?",
+    title: "Ready to stop losing users to a confusing interface?",
     subtitle:
       "Tell us where users get stuck. We'll show you exactly what a research-driven redesign would fix.",
-    buttonLabel: "Book a Strategy Call",
+    buttonLabel: "Book a strategy call",
   },
 
   relatedServices: ["websites", "mobile-app-development"],

@@ -35,7 +35,7 @@
         style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
         font-src 'self' https://fonts.gstatic.com data:;
         img-src 'self' data: blob: https:;
-        media-src 'self' blob:;
+        media-src 'self' blob: https://d8j0ntlcm91z4.cloudfront.net;
         worker-src 'self' blob:;
         manifest-src 'self';
         frame-src 'self' https://challenges.cloudflare.com;
@@ -53,8 +53,8 @@
          possible. Only the weights actually used in the app are requested
          (300 / 800 were unused). -->
   <link rel="preload" as="style"
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Quantico:wght@400;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Quantico:wght@400;700&display=swap" />
 
   <!-- Display, mono and fallback fonts: loaded without blocking first paint.
          media="print" keeps them out of the critical path; main.tsx flips them

@@ -1,78 +1,50 @@
-import { motion } from "framer-motion";
 import Container from "@/components/common/Container";
-import LegalHero from "@/components/legal/LegalHero";
+import PageIntro from "@/components/common/PageIntro";
 import CTASection from "@/components/common/CTASection";
-import { fadeUp, staggerContainer, viewportOnce } from "@/lib/animations";
 import type { LegalDoc } from "@/data/legal";
 
 /**
- * Shared presentation for long-form legal documents (Privacy Policy, Terms).
- * Renders the site's bespoke marketing-page hero plus a readable content column.
+ * Shared presentation for long-form legal documents (Privacy Policy, Terms):
+ * a plain header and one readable column. Legal text comes from @/data/legal.
  */
 export default function LegalLayout({ doc }: { doc: LegalDoc }) {
+  // "Privacy" + "Policy" -> "Privacy policy"; "Terms of" + "Service" -> "Terms of service"
+  const title = `${doc.title} ${doc.highlight.toLowerCase()}`;
+
   return (
     <>
-      <LegalHero
-        title={doc.title}
-        highlight={doc.highlight}
-        subtitle={doc.intro}
-      />
+      <PageIntro title={title} meta={`Last updated ${doc.updated}`} intro={doc.intro} />
 
-      <section className="relative pb-16 md:pb-20">
-        <Container className="relative max-w-3xl">
-          <p className="mb-10 text-sm text-faint">
-            Last updated: <span className="text-heading">{doc.updated}</span>
-          </p>
-
-          <motion.div
-            variants={staggerContainer(0.06)}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportOnce}
-            className="flex flex-col gap-8"
-          >
+      <section className="relative bg-paper py-16 md:py-20">
+        <Container className="max-w-3xl">
+          <div className="divide-y divide-neutral-900/[0.08] border-y border-neutral-900/[0.08]">
             {doc.sections.map((section) => (
-              <motion.div
-                key={section.heading}
-                variants={fadeUp}
-                className="rounded-2xl card-light p-6 sm:p-7"
-              >
-                <h2 className="font-display text-lg font-semibold text-heading sm:text-xl">
-                  {section.heading}
-                </h2>
+              <section key={section.heading} className="py-8">
+                <h2 className="font-display text-xl font-medium text-heading">{section.heading}</h2>
 
                 {section.paragraphs?.map((p, i) => (
-                  <p
-                    key={i}
-                    className="mt-3 text-sm leading-relaxed text-heading/80 sm:text-base"
-                  >
+                  <p key={i} className="mt-3 text-base leading-relaxed text-faint">
                     {p}
                   </p>
                 ))}
 
                 {section.list && (
-                  <ul className="mt-4 flex flex-col gap-2.5">
+                  <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-faint marker:text-neutral-400">
                     {section.list.map((item, i) => (
-                      <li
-                        key={i}
-                        className="flex gap-3 text-sm leading-relaxed text-heading/80 sm:text-base"
-                      >
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-                        {item}
-                      </li>
+                      <li key={i}>{item}</li>
                     ))}
                   </ul>
                 )}
-              </motion.div>
+              </section>
             ))}
-          </motion.div>
+          </div>
         </Container>
       </section>
 
       <CTASection
-        title="Have Questions About Our Policies?"
-        subtitle="Reach out to our team. We're happy to walk you through the details."
-        primaryButtonLabel="Contact Us"
+        title="Questions about these terms?"
+        subtitle="Get in touch and we will walk you through the details. We reply within 24 hours"
+        primaryButtonLabel="Contact us"
         primaryButtonHref="/contact"
       />
     </>

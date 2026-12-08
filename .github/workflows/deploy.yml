@@ -43,9 +43,11 @@ jobs:
           VITE_EMAILJS_NOTIFY_TEMPLATE_ID: ${{ secrets.VITE_EMAILJS_NOTIFY_TEMPLATE_ID }}
           VITE_EMAILJS_AUTOREPLY_TEMPLATE_ID: ${{ secrets.VITE_EMAILJS_AUTOREPLY_TEMPLATE_ID }}
 
-      # SPA fallback: serve index.html for client-side routes (BrowserRouter).
-      - name: Add SPA 404 fallback
-        run: cp dist/index.html dist/404.html
+      # SPA fallback for paths without a prerendered file. scripts/prerender.mjs
+      # writes dist/404.html as the untouched app shell (not the prerendered
+      # homepage), so this only runs if prerendering was skipped entirely.
+      - name: Ensure SPA 404 fallback
+        run: test -f dist/404.html || cp dist/index.html dist/404.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5

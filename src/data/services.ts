@@ -42,73 +42,84 @@ export interface ServiceGridEntry {
   description: string;
   features: string[];
   href: string;
+  /** Illustration shown on the homepage service card (white background, 16:9). */
+  image: string;
   highlight?: boolean;
 }
 
 export const serviceGridItems: ServiceGridEntry[] = [
   {
     icon: Code2,
-    title: "Custom Software Development",
-    description: "Scalable, enterprise-grade software tailored to your specific business requirements and workflows.",
-    features: ["Enterprise Architecture", "Legacy Modernization", "API Integration", "Automated Workflows"],
+    title: "Custom software development",
+    description: "Software built around how your business already works, from internal tools to full business platforms",
+    features: ["Enterprise architecture", "Legacy modernization", "API integration", "Automated workflows"],
     href: "/services/custom-software-development",
+    image: "/vector/custom-software-development.avif",
     highlight: true,
   },
   {
     icon: Globe,
-    title: "Web Development",
-    description: "High-performance web applications built for speed, security, and seamless user experiences.",
-    features: ["Progressive Web Apps", "Enterprise Portals", "E-commerce Platforms", "CMS Development"],
+    title: "Web development",
+    description: "Fast, secure web applications, customer portals and online stores",
+    features: ["Progressive web apps", "Portals", "E-commerce", "CMS"],
     href: "/services/websites",
+    image: "/vector/web-dev.avif",
   },
   {
     icon: Smartphone,
-    title: "Mobile App Development",
-    description: "Native and cross-platform mobile experiences that drive engagement and business value.",
-    features: ["iOS & Android Native", "React Native & Flutter", "Mobile App UI/UX", "App Store Optimization"],
+    title: "Mobile app development",
+    description: "Native and cross-platform apps for iOS and Android",
+    features: ["iOS and Android", "React Native and Flutter", "App design", "App store listings"],
     href: "/services/mobile-app-development",
+    image: "/vector/mobile-dev.avif",
   },
   {
     icon: Brain,
-    title: "AI Solutions",
-    description: "Intelligent systems and predictive models to automate tasks and unlock new capabilities.",
-    features: ["Machine Learning Models", "Generative AI Integration", "Predictive Analytics", "NLP & Chatbots"],
+    title: "AI solutions",
+    description: "Machine learning, predictive analytics and chatbots that take routine work off your team",
+    features: ["Machine learning models", "Generative AI integration", "Predictive analytics", "Chatbots"],
     href: "/services/ai-solutions",
+    image: "/vector/ai-solutions.avif",
   },
   {
     icon: Server,
-    title: "Cloud Services",
-    description: "Secure and scalable cloud infrastructure to modernize your operations and reduce costs.",
-    features: ["Cloud Migration", "AWS/Azure/GCP Management", "Serverless Architecture", "Cloud Security"],
+    title: "Cloud services",
+    description: "Moving to and running on AWS, Azure or GCP, with cost and security in view",
+    features: ["Cloud migration", "AWS, Azure and GCP", "Serverless", "Cloud security"],
     href: "/services/cloud-services",
+    image: "/vector/cloud-infrastructure.avif",
   },
   {
     icon: Palette,
-    title: "UI/UX Design",
-    description: "Data-driven interface design focused on usability, conversions, and premium aesthetics.",
-    features: ["User Research & Testing", "Wireframing & Prototyping", "Design Systems", "Conversion Optimization"],
+    title: "UI/UX design",
+    description: "Research, prototypes and design systems for interfaces people find easy to use",
+    features: ["User research", "Wireframes and prototypes", "Design systems", "Conversion design"],
     href: "/services/ui-ux-design",
+    image: "/vector/uiux.avif",
   },
   {
     icon: Wrench,
     title: "DevOps",
-    description: "Streamlined CI/CD pipelines and automated deployments for faster, reliable software delivery.",
-    features: ["CI/CD Automation", "Infrastructure as Code", "Containerization & K8s", "Monitoring & Logging"],
+    description: "CI/CD pipelines, infrastructure as code and monitoring for faster, steadier releases",
+    features: ["CI/CD", "Infrastructure as code", "Containers and Kubernetes", "Monitoring and logging"],
     href: "/services/devops",
+    image: "/vector/devopps.avif",
   },
   {
     icon: Users,
-    title: "IT Consulting",
-    description: "Strategic technology guidance to align your IT investments with your business goals.",
-    features: ["Digital Transformation", "IT Strategy & Planning", "Technology Audits", "Risk Management"],
+    title: "IT consulting",
+    description: "Technology strategy, audits and planning tied to your business goals",
+    features: ["Digital transformation", "IT strategy", "Technology audits", "Risk management"],
     href: "/services/it-consulting",
+    image: "/vector/it-consulting.avif",
   },
   {
     icon: Database,
-    title: "Dedicated Developers",
-    description: "Augment your workforce with our expert engineers and accelerate your project timelines.",
-    features: ["Vetted Senior Engineers", "Flexible Engagement Models", "Seamless Integration", "Agile Methodologies"],
+    title: "Dedicated developers",
+    description: "Developers who join your team and work inside your process and tools",
+    features: ["Flexible engagement", "Works in your tools", "Agile delivery"],
     href: "/services/dedicated-developers",
+    image: "/vectors1/about us.avif",
   },
 ];
 
@@ -217,7 +228,7 @@ export const websiteServices: ServiceItem[] = [
   {
     icon: Smartphone,
     title: "Responsive Business Website",
-    description: "A flawless experience on every device, so you never lose a customer to a broken layout.",
+    description: "A consistent experience on every device, so you never lose a customer to a broken layout.",
   },
   {
     icon: Search,

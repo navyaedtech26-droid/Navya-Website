@@ -1,12 +1,12 @@
-import { Receipt, Wallet, Clock3, ShieldCheck, RefreshCw } from "lucide-react";
+import { Receipt } from "lucide-react";
 import type { ServicePage } from "@/types";
 
 export const billingInvoicingServicePage: ServicePage = {
   slug: "billing-invoicing",
   category: "solution",
   icon: Receipt,
-  title: "Billing & Invoicing",
-  highlight: "Payments That Accelerate Cash Flow",
+  title: "Billing and invoicing",
+  highlight: "Payments that accelerate cash flow",
 
   heroSubtitle:
     "Every day between a completed job and a paid invoice is cash tied up you can't use. We build billing systems that generate, send, and chase invoices automatically, so cash flow depends on your terms, not on manual admin catching up.",
@@ -28,7 +28,7 @@ export const billingInvoicingServicePage: ServicePage = {
 
   overview: {
     whatIsIt:
-      "An automated billing and invoicing system that generates, sends, and tracks payments against your actual pricing and payment terms.",
+      "An automated billing and invoicing system that generates, sends, and tracks payments against your actual pricing and payment terms. Navya EdTech builds these systems for businesses across Nepal.",
     whoNeedsIt:
       "Businesses currently generating invoices manually, chasing overdue payments by hand, or managing recurring billing through spreadsheets.",
     businessValue:
@@ -42,8 +42,8 @@ export const billingInvoicingServicePage: ServicePage = {
   },
 
   businessProblem: {
-    title: "Why Is Manual Invoicing",
-    highlight: "Quietly Extending Your Cash Cycle?",
+    title: "Why is manual invoicing quietly extending your cash cycle?",
+    highlight: "",
     intro:
       "Most businesses don't notice how much cash is tied up in a slow, manual billing process until they calculate exactly how long invoices actually sit unpaid.",
     painPoints: [
@@ -80,89 +80,9 @@ export const billingInvoicingServicePage: ServicePage = {
     ],
   },
 
-  businessImpact: {
-    title: "What Automated Billing",
-    highlight: "Actually Changes?",
-    intro:
-      "Automating invoicing doesn't just save admin time. It directly shortens the real gap between completed work and cash in the bank.",
-    points: [
-      {
-        icon: Clock3,
-        title: "Invoices go out the moment they're due, every time",
-        description:
-          "Automated generation and sending remove the delay caused by someone needing to remember. The payment clock starts as early as possible.",
-      },
-      {
-        icon: RefreshCw,
-        title: "Follow-ups happen without anyone chasing manually",
-        description:
-          "Automated reminder sequences follow up on overdue invoices consistently, recovering payments that used to slip through a busy team's attention.",
-      },
-      {
-        icon: Wallet,
-        title: "Recurring billing runs without manual re-entry",
-        description:
-          "Subscription and retainer invoices generate automatically each cycle, eliminating both the labor and the error risk of manual recreation.",
-      },
-      {
-        icon: ShieldCheck,
-        title: "You get one accurate view of receivables",
-        description:
-          "A live dashboard of paid, pending, and overdue invoices replaces manual record-checking, giving finance an accurate picture at any moment.",
-      },
-    ],
-  },
-
-  roi: {
-    title: "Where Does the Return",
-    highlight: "Actually Come From?",
-    intro:
-      "Billing automation's return is directly measurable in reduced days-sales-outstanding and admin hours reclaimed from manual invoice generation.",
-    points: [
-      "Shorter days-sales-outstanding. Invoices sent immediately and followed up automatically shorten the average time to payment.",
-      "Reduced admin hours. Automated generation and reminders remove the manual work of creating and chasing invoices by hand.",
-      "Fewer billing errors. Automation reduces the pricing and quantity mistakes that manually created invoices are prone to.",
-      "Faster reconciliation. Automated payment matching removes the manual cross-checking between bank records and invoices.",
-      "Improved client relationships. Accurate, timely invoices reduce the friction and disputes that late or incorrect billing causes.",
-    ],
-  },
-
-  workflow: [
-    {
-      step: "01",
-      title: "Billing Process & Terms Review",
-      description:
-        "We map your current invoicing process, pricing structure, and payment terms before configuring any automation.",
-    },
-    {
-      step: "02",
-      title: "System Design & Rule Configuration",
-      description:
-        "We design invoice templates, reminder sequences, and recurring billing rules to match your actual pricing model.",
-    },
-    {
-      step: "03",
-      title: "Payment Gateway Integration",
-      description:
-        "We connect the billing system to your preferred payment gateways so clients can pay directly from the invoice.",
-    },
-    {
-      step: "04",
-      title: "Testing & Historical Data Migration",
-      description:
-        "We test the full billing cycle against real scenarios and migrate existing client and invoice history into the new system.",
-    },
-    {
-      step: "05",
-      title: "Rollout & Finance Team Training",
-      description:
-        "We roll out the system with your finance team trained directly, and monitor the first billing cycles closely.",
-    },
-  ],
-
   implementation: {
-    title: "What Actually Happens",
-    highlight: "During the Build",
+    title: "What happens during the build",
+    highlight: "",
     intro:
       "No black box. Here's what you're involved in, and what you're handed at the end.",
     deliverables: [
@@ -177,44 +97,26 @@ export const billingInvoicingServicePage: ServicePage = {
 
   timeline: [
     {
-      phase: "Process Review",
+      phase: "Process review",
       duration: "3–5 days",
       description: "Billing and pricing structure audit before configuration.",
     },
     {
-      phase: "Build & Configuration",
+      phase: "Build and configuration",
       duration: "2–3 weeks",
       description: "Invoice automation, reminders, and gateway integration.",
     },
     {
-      phase: "Testing & Migration",
+      phase: "Testing and migration",
       duration: "3–5 days",
       description: "Full-cycle testing and historical data migration.",
     },
     {
-      phase: "Rollout & Training",
+      phase: "Rollout and training",
       duration: "3–5 days",
       description: "Finance team training and a monitored first billing cycle.",
     },
   ],
-
-  technology: [
-    { category: "Core Platform", items: ["Custom billing engine", "Recurring subscription logic"] },
-    { category: "Payments", items: ["Payment gateway integration", "Automated reconciliation"] },
-    { category: "Reporting", items: ["Receivables dashboards", "Aging reports", "Cash flow visibility"] },
-  ],
-
-  caseStudy: {
-    illustrative: true,
-    client: "A B2B services agency",
-    industry: "Professional Services",
-    challenge:
-      "Monthly retainer invoices were recreated manually for each client, with overdue accounts followed up inconsistently, extending the average payment cycle well past agreed terms.",
-    approach:
-      "We built an automated billing system with recurring invoice generation, automated reminder sequences, and direct payment gateway integration.",
-    outcome:
-      "Invoices now go out automatically every cycle, overdue reminders follow up consistently without manual effort, and the average time to payment has shortened measurably.",
-  },
 
   faqs: [
     {
@@ -245,10 +147,10 @@ export const billingInvoicingServicePage: ServicePage = {
   ],
 
   cta: {
-    title: "Ready to Stop Waiting on Invoices You Forgot to Send?",
+    title: "Ready to stop waiting on invoices you forgot to send?",
     subtitle:
       "Tell us how billing works today. We'll show you exactly what automation would recover in cash flow.",
-    buttonLabel: "Book a Strategy Call",
+    buttonLabel: "Book a strategy call",
   },
 
   relatedServices: ["custom-software-development"],

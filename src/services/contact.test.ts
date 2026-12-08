@@ -32,6 +32,34 @@ beforeEach(() => {
   h.state.invokeResult = { data: { ok: true }, error: null };
 });
 
+describe("submitContact — input validation", () => {
+  it("rejects when full name is missing or too short", async () => {
+    const res = await submitContact({ ...input, name: "" });
+    expect(res.ok).toBe(false);
+    expect(res.error).toBe("Full Name is compulsory. Please enter your name.");
+
+    const res2 = await submitContact({ ...input, name: "A" });
+    expect(res2.ok).toBe(false);
+    expect(res2.error).toBe("Full Name is compulsory. Please enter your name.");
+  });
+
+  it("rejects when work email is missing or invalid", async () => {
+    const res = await submitContact({ ...input, email: "" });
+    expect(res.ok).toBe(false);
+    expect(res.error).toBe("Work Email is compulsory. Please provide a valid email.");
+
+    const res2 = await submitContact({ ...input, email: "invalid-email" });
+    expect(res2.ok).toBe(false);
+    expect(res2.error).toBe("Work Email is compulsory. Please provide a valid email.");
+  });
+
+  it("rejects when message is too short", async () => {
+    const res = await submitContact({ ...input, message: "short" });
+    expect(res.ok).toBe(false);
+    expect(res.error).toBe("Project description is required (minimum 10 characters).");
+  });
+});
+
 describe("submitContact — honeypot & config", () => {
   it("silently 'succeeds' without touching the DB when the honeypot is filled", async () => {
     const res = await submitContact({ ...input, company_website: "bot.com" });

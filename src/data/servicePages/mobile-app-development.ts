@@ -1,12 +1,12 @@
-import { Smartphone, Bell, WifiOff, Fingerprint, Rocket } from "lucide-react";
+import { Smartphone } from "lucide-react";
 import type { ServicePage } from "@/types";
 
 export const mobileAppDevelopmentServicePage: ServicePage = {
   slug: "mobile-app-development",
   category: "service",
   icon: Smartphone,
-  title: "Mobile App Development",
-  highlight: "A Permanent Place on Their Screen",
+  title: "Mobile app development",
+  highlight: "A permanent place on their screen",
 
   heroSubtitle:
     "A website earns a visit. An app earns a place on the home screen, a standing invitation back into your business every time it's unlocked. We build the native and cross-platform apps that make that invitation worth accepting.",
@@ -28,7 +28,7 @@ export const mobileAppDevelopmentServicePage: ServicePage = {
 
   overview: {
     whatIsIt:
-      "A native or cross-platform mobile application engineered for real device conditions, offline gaps, low bandwidth, and everyday interruptions.",
+      "A native or cross-platform mobile application engineered for real device conditions, offline gaps, low bandwidth, and everyday interruptions. Navya EdTech builds mobile apps for businesses across Nepal.",
     whoNeedsIt:
       "Businesses whose customers or field staff need a fast, reliable pocket experience that a mobile website can't deliver.",
     businessValue:
@@ -42,8 +42,8 @@ export const mobileAppDevelopmentServicePage: ServicePage = {
   },
 
   businessProblem: {
-    title: "Why Are You Renting",
-    highlight: "Every Customer Touchpoint Without an App?",
+    title: "Why are you renting every customer touchpoint without an app?",
+    highlight: "",
     intro:
       "A mobile website works, but it's a one-time visit with no memory. Most businesses don't notice what that costs until a competitor's app is the one sitting on the home screen instead.",
     painPoints: [
@@ -80,89 +80,9 @@ export const mobileAppDevelopmentServicePage: ServicePage = {
     ],
   },
 
-  businessImpact: {
-    title: "What Owning the App",
-    highlight: "Actually Changes?",
-    intro:
-      "An app moves your relationship with customers or staff from a rented visit to an owned channel, with the retention data to prove it's working.",
-    points: [
-      {
-        icon: Bell,
-        title: "You can re-engage without paying for reach",
-        description:
-          "A push notification for a restock, a reminder, or an offer reaches an existing customer directly, no ad auction, no algorithm deciding if it's seen.",
-      },
-      {
-        icon: WifiOff,
-        title: "Field and low-connectivity work keeps running",
-        description:
-          "Offline-first architecture lets staff keep working through dead zones, syncing automatically the moment connectivity returns, no lost forms, no paper fallback.",
-      },
-      {
-        icon: Fingerprint,
-        title: "Repeat visits get frictionless",
-        description:
-          "Biometric login and saved payment methods turn a multi-step checkout into a single tap, measurably lifting conversion on every returning visit.",
-      },
-      {
-        icon: Rocket,
-        title: "You gain a direct usage feed",
-        description:
-          "In-app analytics show exactly which screens convert, where users drop off, and what to build next, replacing guesswork with a live signal from real usage.",
-      },
-    ],
-  },
-
-  roi: {
-    title: "Where Does the Return",
-    highlight: "Actually Come From?",
-    intro:
-      "The return on a mobile app shows up in retention and reduced acquisition cost, both trackable against what you're spending today to reach the same customers.",
-    points: [
-      "Lower cost per re-engagement. A push notification costs nothing per send, compared to an ongoing ad or email spend to reach the same repeat customer.",
-      "Higher checkout conversion. Saved payment details and biometric login remove the steps that cause cart abandonment on mobile web.",
-      "Recovered field-productivity hours. Offline-capable workflows remove the downtime a connectivity gap used to cause.",
-      "Fewer support calls. A well-designed app answers the questions a confusing mobile site used to generate as calls to your team.",
-      "A defensible channel. An installed app with regular usage is harder for a competitor to displace than a bookmarked website.",
-    ],
-  },
-
-  workflow: [
-    {
-      step: "01",
-      title: "Platform & User Journey Mapping",
-      description:
-        "We define who's using the app, on what device, in what conditions, and map the journey before any screen is designed.",
-    },
-    {
-      step: "02",
-      title: "UI/UX & Prototyping",
-      description:
-        "Wireframes and a clickable prototype let you validate flows and navigation before development, when changes are still cheap.",
-    },
-    {
-      step: "03",
-      title: "Native or Cross-Platform Build",
-      description:
-        "We build in React Native, Flutter, or fully native Swift/Kotlin, chosen for your actual performance and budget requirements, not by default.",
-    },
-    {
-      step: "04",
-      title: "Device & Network Testing",
-      description:
-        "The app is tested across real devices and degraded network conditions, not just a simulator on fast office Wi-Fi.",
-    },
-    {
-      step: "05",
-      title: "Store Submission & Post-Launch Support",
-      description:
-        "We manage App Store and Google Play submission, then monitor crash reports and usage data to guide the first rounds of updates.",
-    },
-  ],
-
   implementation: {
-    title: "What Actually Happens",
-    highlight: "During the Build",
+    title: "What happens during the build",
+    highlight: "",
     intro:
       "No black box. Here's what you're involved in, and what you're handed at launch.",
     deliverables: [
@@ -177,7 +97,7 @@ export const mobileAppDevelopmentServicePage: ServicePage = {
 
   timeline: [
     {
-      phase: "Discovery & UX Design",
+      phase: "Discovery and UX design",
       duration: "1–2 weeks",
       description: "User journey mapping, wireframes, and an approved clickable prototype.",
     },
@@ -187,35 +107,16 @@ export const mobileAppDevelopmentServicePage: ServicePage = {
       description: "Core build across the target platforms, in reviewable sprints.",
     },
     {
-      phase: "QA & Device Testing",
+      phase: "QA and device testing",
       duration: "1–2 weeks",
       description: "Cross-device, cross-network testing and bug resolution.",
     },
     {
-      phase: "Store Launch",
+      phase: "Store launch",
       duration: "3–7 days",
       description: "Submission, review response, and a monitored go-live.",
     },
   ],
-
-  technology: [
-    { category: "Cross-Platform", items: ["React Native", "Flutter"] },
-    { category: "Native", items: ["Swift (iOS)", "Kotlin (Android)"] },
-    { category: "Backend & Sync", items: ["Node.js APIs", "Offline-first data sync", "Push notification services"] },
-    { category: "Security", items: ["Biometric authentication", "Encrypted local storage", "Secure payment SDKs"] },
-  ],
-
-  caseStudy: {
-    illustrative: true,
-    client: "A subscription-based service platform",
-    industry: "Consumer Services",
-    challenge:
-      "Customers booked and re-booked services entirely through a mobile browser, with no way to notify them of availability or offers, leading to high one-time usage and low repeat bookings.",
-    approach:
-      "We built a cross-platform app with saved payment details, biometric login, and push notifications tied to booking availability.",
-    outcome:
-      "Repeat bookings now happen through a one-tap flow instead of a re-entered form, with push notifications driving re-engagement that previously required paid ads.",
-  },
 
   faqs: [
     {
@@ -246,10 +147,10 @@ export const mobileAppDevelopmentServicePage: ServicePage = {
   ],
 
   cta: {
-    title: "Ready to Own a Permanent Place on Your Customers' Phones?",
+    title: "Ready to own a permanent place on your customers' phones?",
     subtitle:
       "Tell us who needs the app and what they need it to do. We'll show you the fastest, most reliable way to build it.",
-    buttonLabel: "Book a Strategy Call",
+    buttonLabel: "Book a strategy call",
   },
 
   relatedServices: ["ui-ux-design", "custom-software-development"],

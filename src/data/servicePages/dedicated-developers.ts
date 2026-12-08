@@ -1,47 +1,49 @@
-import { UserCog, Users, Gauge, ShieldCheck, Layers } from "lucide-react";
+import { UserCog } from "lucide-react";
 import type { ServicePage } from "@/types";
 
 export const dedicatedDevelopersServicePage: ServicePage = {
   slug: "dedicated-developers",
   category: "service",
   icon: UserCog,
-  title: "Dedicated Developers",
-  highlight: "Senior Engineers, Without the Hiring Cycle",
+  title: "Dedicated developers",
+  highlight: "Vetted developers, without the hiring cycle",
 
   heroSubtitle:
-    "A single open engineering role can take months to fill and derail a roadmap while it stays empty. We plug in vetted, senior developers who integrate with your team directly, so the timeline keeps moving while you hire, or instead of hiring at all.",
+    "A single open engineering role can take months to fill and derail a roadmap while it stays empty. We place vetted developers who integrate with your team directly, so the timeline keeps moving while you hire, or instead of hiring at all.",
+
+  heroImage: "/vectors1/about us.avif",
 
   seoDescription:
-    "Vetted senior developers who integrate with your team fast, keeping your roadmap moving without a slow hiring cycle or recruiting overhead.",
+    "Vetted developers who integrate with your team fast, keeping your roadmap moving without a slow hiring cycle or recruiting overhead.",
 
   seoKeywords: [
     "dedicated developers for hire",
     "staff augmentation Nepal",
     "hire remote software engineers",
     "outsourced development team",
-    "vetted senior engineers",
+    "vetted remote developers",
     "flexible engineering engagement",
     "team augmentation services",
   ],
 
   overview: {
     whatIsIt:
-      "Vetted senior engineers who join your existing team and workflow directly, on a flexible engagement model scoped to your actual project needs.",
+      "Vetted developers who join your existing team and workflow directly, on a flexible engagement model scoped to your actual project needs. Navya EdTech provides them to businesses across Nepal.",
     whoNeedsIt:
       "Engineering leaders with an open roadmap and a slow hiring pipeline, or teams needing specific expertise for a defined period without a permanent hire.",
     businessValue:
       "Removes the multi-month hiring cycle as a bottleneck, letting your roadmap keep moving while a permanent hiring process runs in parallel, or instead of it.",
     benefits: [
-      "Senior engineers integrated within weeks, not months",
+      "Developers integrated within weeks, not months",
       "Flexible engagement models that scale up or down with the project",
       "No recruiting overhead, benefits administration, or onboarding delay",
-      "Seamless integration into your existing tools and agile process",
+      "Work inside your existing tools and agile process",
     ],
   },
 
   businessProblem: {
-    title: "Why Is a Slow Hiring Cycle",
-    highlight: "a Direct Cost to Your Roadmap?",
+    title: "Why is a slow hiring cycle a direct cost to your roadmap?",
+    highlight: "",
     intro:
       "Most engineering delays aren't caused by bad planning. They're caused by an open seat that takes months to fill, while the work it was meant to cover keeps waiting.",
     painPoints: [
@@ -73,93 +75,13 @@ export const dedicatedDevelopersServicePage: ServicePage = {
     ],
   },
 
-  businessImpact: {
-    title: "What a Dedicated Engineering Partner",
-    highlight: "Actually Changes?",
-    intro:
-      "The right augmentation model doesn't just fill a seat. It changes how fast your roadmap moves and how flexibly your team can respond to real project demand.",
-    points: [
-      {
-        icon: Gauge,
-        title: "The roadmap keeps moving immediately",
-        description:
-          "A vetted senior engineer can be integrated into your team within weeks, removing the multi-month wait a traditional hiring cycle imposes.",
-      },
-      {
-        icon: Layers,
-        title: "Capacity scales with the actual project, not fixed headcount",
-        description:
-          "Engagements flex up for a demanding sprint and down once it's done, matching cost to real project need instead of a fixed salary commitment.",
-      },
-      {
-        icon: Users,
-        title: "Specialized skills arrive without a permanent commitment",
-        description:
-          "A specific expertise gap (a migration, a niche integration) gets covered by an engineer who's already done it, without adding permanent headcount.",
-      },
-      {
-        icon: ShieldCheck,
-        title: "The risk of a mismatch drops sharply",
-        description:
-          "Engineers are vetted for both technical skill and fit before joining your team, and engagements can adjust quickly if a project's needs change.",
-      },
-    ],
-  },
-
-  roi: {
-    title: "Where Does the Return",
-    highlight: "Actually Come From?",
-    intro:
-      "The return on augmentation shows up in roadmap velocity and avoided hiring costs, both measurable against the cost of an unfilled seat today.",
-    points: [
-      "Faster time-to-delivery. Closing a skills or capacity gap in weeks instead of months keeps the roadmap moving instead of stalling on an open role.",
-      "Lower cost than a bad permanent hire. A flexible engagement avoids the sunk cost of onboarding and correcting a mismatched full-time hire.",
-      "Reduced recruiting overhead. Your senior engineers stay focused on building instead of screening resumes and running interviews.",
-      "Capacity that matches project reality. Scaling engagement size up or down avoids paying for idle headcount between project phases.",
-      "Specialized expertise without a long-term commitment. A project-specific skill gap gets closed without adding a permanent salary line.",
-    ],
-  },
-
-  workflow: [
-    {
-      step: "01",
-      title: "Requirement & Fit Scoping",
-      description:
-        "We understand the specific skills, seniority, and team dynamic you need before proposing any engineer.",
-    },
-    {
-      step: "02",
-      title: "Vetted Candidate Matching",
-      description:
-        "We match you with pre-vetted engineers whose technical skill and working style fit your team, not just a resume that matches keywords.",
-    },
-    {
-      step: "03",
-      title: "Trial Integration",
-      description:
-        "The engineer joins your existing tools and workflow, with an initial period to confirm fit before scaling the engagement further.",
-    },
-    {
-      step: "04",
-      title: "Embedded Delivery",
-      description:
-        "The engineer works as part of your team's sprints and standups, reporting into your process rather than a separate parallel workflow.",
-    },
-    {
-      step: "05",
-      title: "Flexible Scaling or Transition",
-      description:
-        "The engagement scales up, down, or transitions to a different engineer as your project's needs change over time.",
-    },
-  ],
-
   implementation: {
-    title: "What Actually Happens",
-    highlight: "During the Engagement",
+    title: "What happens during the engagement",
+    highlight: "",
     intro:
       "No black box. Here's what you're involved in, and what to expect from day one.",
     deliverables: [
-      "A clear scope of the skills and seniority level matched to your actual project",
+      "A clear scope of the skills and experience your project needs",
       "Pre-vetted candidate profiles for your review before any commitment",
       "A short trial integration period to confirm fit within your team",
       "Direct participation in your existing sprint cadence, tools, and communication channels",
@@ -170,44 +92,26 @@ export const dedicatedDevelopersServicePage: ServicePage = {
 
   timeline: [
     {
-      phase: "Scoping & Matching",
+      phase: "Scoping and matching",
       duration: "3–7 days",
       description: "Requirement definition and candidate matching against your specific needs.",
     },
     {
-      phase: "Trial Integration",
+      phase: "Trial integration",
       duration: "1–2 weeks",
       description: "The engineer joins your workflow with a defined check-in to confirm fit.",
     },
     {
-      phase: "Embedded Delivery",
+      phase: "Embedded delivery",
       duration: "Ongoing",
       description: "Full integration into your team's sprints, tools, and delivery cadence.",
     },
     {
-      phase: "Scale or Transition",
+      phase: "Scale or transition",
       duration: "As needed",
       description: "Engagement adjusts in size or personnel as your project evolves.",
     },
   ],
-
-  technology: [
-    { category: "Collaboration", items: ["Slack / Teams", "Jira / Linear", "Git-based version control"] },
-    { category: "Engineering Skillsets", items: ["Full-stack web", "Mobile (iOS/Android)", "Cloud & DevOps", "AI/ML"] },
-    { category: "Engagement Models", items: ["Full-time dedicated", "Part-time / fractional", "Project-based sprints"] },
-  ],
-
-  caseStudy: {
-    illustrative: true,
-    client: "A venture-backed product team",
-    industry: "Software & Technology",
-    challenge:
-      "The team had budget approved for two senior backend engineers but faced a four-month hiring pipeline, while a committed roadmap milestone approached in six weeks.",
-    approach:
-      "We matched two vetted senior engineers who integrated into the team's existing sprint process within two weeks, working alongside the in-house hiring effort already underway.",
-    outcome:
-      "The roadmap milestone shipped on schedule, and the dedicated engineers transitioned smoothly once the team's own hires were onboarded months later.",
-  },
 
   faqs: [
     {
@@ -238,10 +142,10 @@ export const dedicatedDevelopersServicePage: ServicePage = {
   ],
 
   cta: {
-    title: "Ready to Stop Letting an Open Role Stall Your Roadmap?",
+    title: "Ready to stop letting an open role stall your roadmap?",
     subtitle:
       "Tell us what skills and capacity you need. We'll show you how fast a vetted engineer can actually be integrated.",
-    buttonLabel: "Book a Strategy Call",
+    buttonLabel: "Book a strategy call",
   },
 
   relatedServices: ["custom-software-development", "it-consulting"],

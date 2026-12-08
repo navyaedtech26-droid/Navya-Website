@@ -171,7 +171,7 @@ export default function Overview() {
                     className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl hover:bg-slate-50 transition-colors"
                   >
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2.5">
+                      <div className="flex flex-wrap items-center gap-2">
                         <span className="font-bold text-sm text-foreground truncate">
                           {c.name}
                         </span>
@@ -179,6 +179,10 @@ export default function Overview() {
                           <Badge tone="green">New Lead</Badge>
                         ) : (
                           <Badge tone="neutral">Reviewed</Badge>
+                        )}
+                        {(c.source === "consultation_modal" ||
+                          c.message.includes("Source: Navbar Consultation Modal")) && (
+                          <Badge tone="blue">Consultation</Badge>
                         )}
                         {c.service && (
                           <span className="hidden sm:inline-block text-[11px] font-semibold text-muted-foreground bg-slate-100 rounded-md px-2 py-0.5">

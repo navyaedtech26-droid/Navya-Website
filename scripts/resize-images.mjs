@@ -20,7 +20,11 @@
  *      @jsquash/avif is dev-only tooling installed for this script — not a
  *      runtime dependency of the site.
  *
- *   node scripts/resize-images.mjs
+ *   node scripts/resize-images.mjs                  # every target below
+ *   node scripts/resize-images.mjs public/vectors1  # just one folder
+ *
+ * Files already within the size box are skipped, so re-running never
+ * re-encodes (and degrades) an image that was resized before.
  *
  * Re-run whenever these source images change; output overwrites in place.
  * Quality was picked by eyeballing screenshots at actual render size: 50 for
@@ -35,7 +39,12 @@ import { resolve, extname } from "node:path";
 const TARGETS = [
   { dir: "public/vector", maxW: 1600, maxH: 1600, quality: 50 },
   { dir: "public/industries section", maxW: 1600, maxH: 1600, quality: 55 },
+  // Solution illustrations: shown at most ~1100px wide (ServiceHero), but
+  // were committed at 2816x1536.
+  { dir: "public/vectors1", maxW: 1600, maxH: 1600, quality: 55 },
 ];
+
+const only = process.argv[2] ? resolve(process.argv[2]) : null;
 
 async function main() {
   const wasmBytes = readFileSync(
@@ -53,6 +62,7 @@ async function main() {
 
   for (const { dir, maxW, maxH, quality } of TARGETS) {
     const absDir = resolve(dir);
+    if (only && absDir !== only) continue;
     const files = readdirSync(absDir).filter((f) => extname(f) === ".avif");
 
     for (const file of files) {
@@ -94,6 +104,11 @@ async function main() {
         },
         { uri, maxW, maxH }
       );
+
+      if (w === origW && h === origH) {
+        console.log(`[resize] ${dir}/${file}: ${origW}x${origH} already fits, skipped`);
+        continue;
+      }
 
       const pixels = new Uint8ClampedArray(Buffer.from(pixelsBase64, "base64"));
       const avifBuffer = await encodeAvif({ data: pixels, width: w, height: h }, { quality });

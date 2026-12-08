@@ -1,12 +1,12 @@
-import { Server, Layers, Wallet, Clock3, ShieldCheck } from "lucide-react";
+import { Server } from "lucide-react";
 import type { ServicePage } from "@/types";
 
 export const erpSystemsServicePage: ServicePage = {
   slug: "erp-systems",
   category: "solution",
   icon: Server,
-  title: "Custom ERP Development",
-  highlight: "One Platform for Every Department",
+  title: "Custom ERP development",
+  highlight: "One platform for every department",
 
   heroSubtitle:
     "Finance runs one system, HR runs another, inventory a third, and every month-end close means reconciling all of them by hand. We build custom ERP systems that unify finance, HR, inventory, and operations into a single source of truth.",
@@ -30,7 +30,7 @@ export const erpSystemsServicePage: ServicePage = {
 
   overview: {
     whatIsIt:
-      "A custom-built ERP platform that unifies finance, HR, inventory, and operations data into one system, configured around how your business actually runs.",
+      "A custom-built ERP platform that unifies finance, HR, inventory, and operations data into one system, configured around how your business actually runs. Navya EdTech builds custom ERP systems for businesses across Nepal.",
     whoNeedsIt:
       "Growing businesses running finance, HR, and operations on separate tools, where month-end reporting means manually reconciling numbers across systems.",
     businessValue:
@@ -44,8 +44,8 @@ export const erpSystemsServicePage: ServicePage = {
   },
 
   businessProblem: {
-    title: "Why Are Disconnected Departmental Systems",
-    highlight: "Quietly Draining Your Team?",
+    title: "Why are disconnected departmental systems quietly draining your team?",
+    highlight: "",
     intro:
       "Most growing businesses don't choose to run five separate systems. They accumulate them one department at a time, until nobody has one accurate view of the whole operation.",
     painPoints: [
@@ -82,89 +82,9 @@ export const erpSystemsServicePage: ServicePage = {
     ],
   },
 
-  businessImpact: {
-    title: "What a Unified ERP",
-    highlight: "Actually Changes?",
-    intro:
-      "A single platform doesn't just save time. It changes how confidently leadership can answer questions about the state of the business at any moment.",
-    points: [
-      {
-        icon: Layers,
-        title: "Every department reads from the same data",
-        description:
-          "Finance, HR, and operations pull from one shared system, eliminating the reconciliation work between disconnected tools entirely.",
-      },
-      {
-        icon: Clock3,
-        title: "Month-end close shrinks from days to hours",
-        description:
-          "With inventory, sales, and payroll already synced in real time, closing the books becomes a review step instead of a data-gathering exercise.",
-      },
-      {
-        icon: Wallet,
-        title: "Payroll and invoicing run on autopilot",
-        description:
-          "Automated posting and invoice generation remove the manual entry that used to consume finance team hours and introduce costly errors.",
-      },
-      {
-        icon: ShieldCheck,
-        title: "Audits become a report, not a project",
-        description:
-          "Real-time, audit-ready data means compliance reporting is generated on demand instead of assembled manually under deadline pressure.",
-      },
-    ],
-  },
-
-  roi: {
-    title: "Where Does the Return",
-    highlight: "Actually Come From?",
-    intro:
-      "ERP's return shows up directly in finance and operations hours reclaimed, plus the errors and delays a unified system prevents.",
-    points: [
-      "Faster month-end close. Real-time synced data removes the manual reconciliation that currently extends the close by days.",
-      "Reduced payroll and invoicing errors. Automation removes the manual data entry steps most prone to costly mistakes.",
-      "Lower audit preparation cost. Audit-ready reporting is generated on demand instead of assembled manually under time pressure.",
-      "Better margin visibility. Real-time inventory-to-finance sync means leadership sees true margins immediately, not weeks later.",
-      "A system that scales with growth. New branches or product lines add data to one existing system instead of a new reconciliation burden.",
-    ],
-  },
-
-  workflow: [
-    {
-      step: "01",
-      title: "Departmental Process Mapping",
-      description:
-        "We map how finance, HR, inventory, and operations actually work today, including the manual bridges between them.",
-    },
-    {
-      step: "02",
-      title: "Module & Architecture Design",
-      description:
-        "We design the ERP's structure and modules around your specific processes, not a rigid template built for a generic business.",
-    },
-    {
-      step: "03",
-      title: "Build & Data Migration",
-      description:
-        "We build the platform in reviewable stages and migrate existing financial, HR, and inventory data carefully.",
-    },
-    {
-      step: "04",
-      title: "Cross-Department Testing",
-      description:
-        "We test the full data flow across departments (not just individual modules) to confirm the unified picture is accurate.",
-    },
-    {
-      step: "05",
-      title: "Rollout & Training",
-      description:
-        "We roll out department by department with hands-on training, so adoption doesn't stall on unfamiliarity with the new system.",
-    },
-  ],
-
   implementation: {
-    title: "What Actually Happens",
-    highlight: "During the Build",
+    title: "What happens during the build",
+    highlight: "",
     intro:
       "No black box. Here's what you're involved in, and what you're handed at the end.",
     deliverables: [
@@ -179,44 +99,26 @@ export const erpSystemsServicePage: ServicePage = {
 
   timeline: [
     {
-      phase: "Process Mapping",
+      phase: "Process mapping",
       duration: "1–2 weeks",
       description: "Cross-departmental audit and ERP architecture design.",
     },
     {
-      phase: "Core Build",
+      phase: "Core build",
       duration: "6–12 weeks",
       description: "Module development across finance, HR, inventory, and operations.",
     },
     {
-      phase: "Data Migration & Testing",
+      phase: "Data migration and testing",
       duration: "2–3 weeks",
       description: "Historical data migration and cross-department testing.",
     },
     {
-      phase: "Rollout & Training",
+      phase: "Rollout and training",
       duration: "1–2 weeks",
       description: "Department-by-department launch with hands-on training.",
     },
   ],
-
-  technology: [
-    { category: "Core Platform", items: ["Custom ERP architecture", "PostgreSQL / MySQL", "Node.js / PHP backend"] },
-    { category: "Modules", items: ["Finance & accounting", "HR & payroll", "Inventory & procurement"] },
-    { category: "Reporting", items: ["Real-time dashboards", "Audit-ready exports", "Role-based reporting access"] },
-  ],
-
-  caseStudy: {
-    illustrative: true,
-    client: "A multi-branch manufacturing firm",
-    industry: "Manufacturing",
-    challenge:
-      "Finance, HR, and inventory each ran on separate software, requiring a full week of manual reconciliation before every month-end close and audit.",
-    approach:
-      "We built a custom ERP unifying all three departments into one platform, with automated payroll posting and real-time inventory-to-finance sync.",
-    outcome:
-      "Month-end close now takes a fraction of the previous time, payroll runs automatically each cycle, and audit-ready reports are available on demand instead of assembled by hand.",
-  },
 
   faqs: [
     {
@@ -242,15 +144,15 @@ export const erpSystemsServicePage: ServicePage = {
     {
       question: "How long before we see a return on an ERP investment?",
       answer:
-        "Most clients see the first return (reduced reconciliation time) within the first month-end close after the relevant module goes live.",
+        "The first return to look for is reduced reconciliation time at the first month-end close after the relevant module goes live.",
     },
   ],
 
   cta: {
-    title: "Ready to Stop Reconciling Systems by Hand Every Month?",
+    title: "Ready to stop reconciling systems by hand every month?",
     subtitle:
       "Tell us which departments feel the most disconnected. We'll show you exactly what a unified ERP would fix first.",
-    buttonLabel: "Book a Strategy Call",
+    buttonLabel: "Book a strategy call",
   },
 
   relatedServices: ["custom-software-development", "cloud-services"],

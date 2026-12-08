@@ -7,66 +7,52 @@ import { fadeUp, staggerContainer, viewportOnce } from "@/lib/animations";
 
 export default function IndustriesSection() {
   return (
-    <section className="relative bg-white section-y">
+    <section className="relative bg-paper section-y">
       <Container>
         <SectionHeading
-          title="Measurable Impact, Every"
-          highlight="Sector"
-          subtitle="From healthcare and finance to retail and manufacturing, we build specialized software solutions that solve industry-specific challenges."
+          align="left"
+          title="Industries we build for"
+          subtitle="From hospitals and schools to retail, hotels and NGOs, with systems shaped around how each one works"
         />
 
-        <motion.div
-          variants={staggerContainer(0.06)}
+        <motion.ul
+          variants={staggerContainer(0.04)}
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
-          className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-1 rounded-3xl overflow-hidden bg-white"
+          className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 lg:mt-16 lg:grid-cols-5 lg:gap-x-6"
         >
           {industries.map((industry) => (
-            <motion.div key={industry.slug} variants={fadeUp} className="group relative aspect-square md:aspect-[4/3] w-full overflow-hidden">
-              {industry.image && (
-                // A plain <img loading="lazy"> (rather than a CSS background-image)
-                // so the browser defers the fetch until this below-the-fold grid is
-                // near the viewport — background-images have no native lazy-loading
-                // and were previously downloading all ~10 photos up front.
-                <img
-                  src={industry.image}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-              )}
-              {/* Bottom-weighted scrim rather than a flat black/25 wash. A
-                  uniform 25% tint left white text riding on whatever the photo
-                  happened to be doing behind it, so contrast was luck; a
-                  gradient anchored under the copy keeps the text block dark
-                  enough for AA on any image while the top of the photo stays
-                  legible. */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 to-black/15 transition-opacity duration-500 group-hover:from-black/85 group-hover:via-black/55" />
-              
+            <motion.li key={industry.slug} variants={fadeUp}>
               <Link
                 to={`/industries/${industry.slug}`}
-                className="absolute inset-0 p-8 md:p-10 flex flex-col justify-between z-10 text-white"
+                className="group block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4"
               >
-                <div>
-                  <h3 className="font-display text-3xl font-bold mb-3 drop-shadow-md">
-                    {industry.title}
-                  </h3>
-                  <p className="text-base text-white/95 leading-relaxed max-w-[95%] drop-shadow-sm">
-                    {industry.description}
-                  </p>
+                <div className="aspect-[4/3] overflow-hidden rounded-xl border border-neutral-900/[0.08] bg-neutral-100">
+                  {industry.image && (
+                    // Native lazy <img> so the photos only load near the viewport.
+                    <img
+                      src={industry.image}
+                      alt=""
+                      // Intrinsic size hint (photos are ~3:2); the box is a
+                      // fixed aspect with object-cover, so this only lets the
+                      // browser reserve space before the image decodes.
+                      width={1600}
+                      height={1067}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-opacity duration-fast ease-out group-hover:opacity-90"
+                    />
+                  )}
                 </div>
-                
-                <div className="mt-auto">
-                  <span className="inline-flex items-center justify-center rounded-xl bg-white px-6 py-2.5 text-xs font-bold uppercase tracking-widest text-heading shadow-sm transition-colors group-hover:bg-haze">
-                    Explore
-                  </span>
-                </div>
+                <h3 className="mt-4 font-display text-base font-medium text-heading underline-offset-4 group-hover:underline sm:text-lg">
+                  {industry.title}
+                </h3>
+                <p className="mt-1 text-sm leading-relaxed text-faint">{industry.description}</p>
               </Link>
-            </motion.div>
+            </motion.li>
           ))}
-        </motion.div>
+        </motion.ul>
       </Container>
     </section>
   );

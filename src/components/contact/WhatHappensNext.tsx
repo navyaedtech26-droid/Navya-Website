@@ -1,78 +1,42 @@
 import { motion } from "framer-motion";
-import { Network, SearchCode, FileStack, Rocket } from "lucide-react";
 import Container from "@/components/common/Container";
 import SectionHeading from "@/components/common/SectionHeading";
+import { sectionY } from "@/components/common/SplitSection";
 import { fadeUp, staggerContainer, viewportOnce } from "@/lib/animations";
+import { cn } from "@/lib/utils";
 
+// Built only from commitments the owner has confirmed (see src/data/commitments.ts).
 const steps = [
+  { step: "01", title: "We reply within 24 hours", text: "You hear back within a day with a time for a short discovery call" },
   {
-    icon: Network,
-    step: "01",
-    title: "Discovery & Strategy",
-    text: "We begin with a deep dive into your business objectives, target market, and operational challenges to align on the strategic vision.",
-  },
-  {
-    icon: SearchCode,
     step: "02",
-    title: "Technical Audit",
-    text: "Our architects review your existing infrastructure and processes to identify bottlenecks and map out the optimal technical approach.",
+    title: "A discovery call",
+    text: "We learn about your goals and answer your questions. No obligation, and we sign an NDA first if you need one",
   },
-  {
-    icon: FileStack,
-    step: "03",
-    title: "Implementation Plan",
-    text: "We deliver a comprehensive roadmap including architecture design, resource allocation, and a transparent project timeline.",
-  },
-  {
-    icon: Rocket,
-    step: "04",
-    title: "Execution & Scale",
-    text: "Our dedicated teams execute the plan with precision, ensuring scalable delivery and continuous support post-launch.",
-  },
+  { step: "03", title: "A plan with milestones", text: "You get a timeline broken into clear milestones before any work begins" },
+  { step: "04", title: "Build and support", text: "We build in steps you can see, then keep supporting it after launch" },
 ];
 
 export default function WhatHappensNext() {
   return (
-    <section className="relative bg-white py-20 md:py-28 overflow-hidden">
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-line to-transparent"></div>
-      
+    <section className={cn("relative bg-mist", sectionY)}>
       <Container>
-        <SectionHeading
-          eyebrow="Engagement Process"
-          title="From Inquiry to"
-          highlight="Execution"
-          subtitle="Our enterprise consultation process is designed to minimize risk and accelerate time-to-value from day one."
-        />
-
-        <motion.div
-          variants={staggerContainer(0.12)}
+        <SectionHeading align="left" title="What happens after you get in touch" />
+        <motion.ol
+          variants={staggerContainer(0.06)}
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
-          className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 relative"
+          className="mt-12 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4"
         >
-          {/* Connecting line for desktop */}
-          <div className="hidden lg:block absolute top-[44px] left-[10%] right-[10%] h-px bg-line"></div>
-
           {steps.map((s) => (
-            <motion.div
-              key={s.step}
-              variants={fadeUp}
-              className="relative z-10 flex flex-col items-center text-center group"
-            >
-              <div className="flex h-24 w-24 items-center justify-center rounded-2xl bg-slate-50 border border-line/80 shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:border-brand/30 group-hover:bg-white group-hover:shadow-md mb-6 relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-brand/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                <s.icon size={32} className="text-faint group-hover:text-brand transition-colors" strokeWidth={1.5} />
-                <div className="absolute top-2 left-2 text-[0.625rem] font-bold text-faint/50 group-hover:text-brand/30 transition-colors">
-                  {s.step}
-                </div>
-              </div>
-              
-              <h3 className="font-display text-lg font-bold text-heading">{s.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-faint max-w-[260px]">{s.text}</p>
-            </motion.div>
+            <motion.li key={s.step} variants={fadeUp} className="border-t border-neutral-900/[0.12] pt-5">
+              <span className="font-mono text-xs tabular-nums text-neutral-500">{s.step}</span>
+              <h3 className="mt-3 font-display text-base font-medium text-heading">{s.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-faint">{s.text}</p>
+            </motion.li>
           ))}
-        </motion.div>
+        </motion.ol>
       </Container>
     </section>
   );

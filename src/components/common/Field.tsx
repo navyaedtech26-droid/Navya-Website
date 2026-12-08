@@ -45,7 +45,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
 Textarea.displayName = "Textarea";
 
 type SelectProps = SelectHTMLAttributes<HTMLSelectElement> & { error?: boolean };
-const Select = forwardRef<HTMLSelectElement, SelectProps>(
+export const Select = forwardRef<HTMLSelectElement, SelectProps>(
   ({ error, className, ...props }, ref) => (
     <select
       ref={ref}

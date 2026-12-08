@@ -195,18 +195,23 @@ export async function getOverviewCharts(days = 30): Promise<Result<OverviewChart
   // --- contacts by day (zero-filled window) ---------------------------------
   const { series, index } = emptyDaySeries(days);
   const byStatus = { new: 0, read: 0, archived: 0 };
-  const serviceCounts = new Map<string, number>();
+  const serviceCounts = new Map<string, { label: string; count: number }>();
 
   for (const row of contacts.data ?? []) {
     const at = index.get(dayKey(new Date(row.created_at)));
     if (at !== undefined) series[at].count += 1;
     if (row.status in byStatus) byStatus[row.status as keyof typeof byStatus] += 1;
     const svc = row.service?.trim();
-    if (svc) serviceCounts.set(svc, (serviceCounts.get(svc) ?? 0) + 1);
+    if (svc) {
+      const key = svc.toLowerCase();
+      const existing = serviceCounts.get(key);
+      if (existing) existing.count += 1;
+      else serviceCounts.set(key, { label: svc, count: 1 });
+    }
   }
 
-  const contactsByService = [...serviceCounts.entries()]
-    .map(([service, count]) => ({ service, count }))
+  const contactsByService = [...serviceCounts.values()]
+    .map(({ label, count }) => ({ service: label, count }))
     .sort((a, b) => b.count - a.count)
     .slice(0, 6);
 

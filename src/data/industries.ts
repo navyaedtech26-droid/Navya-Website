@@ -28,7 +28,7 @@ export const industries: Industry[] = [
   {
     icon: Stethoscope,
     title: "Healthcare",
-    description: "Secure, compliant systems that streamline patient care and hospital operations.",
+    description: "Patient records, appointments and hospital operations in one secure system",
     solutions: ["Electronic Health Records (EHR)", "Telemedicine Platforms", "Hospital Management Systems"],
     color: "#2DD4BF",
     slug: "hospitals",
@@ -37,7 +37,7 @@ export const industries: Industry[] = [
   {
     icon: GraduationCap,
     title: "Education",
-    description: "Scalable learning platforms that connect administrators, educators, and students.",
+    description: "Learning platforms that connect school staff, teachers and students",
     solutions: ["Learning Management Systems (LMS)", "Student Information Systems", "Virtual Classrooms"],
     color: "#6366F1",
     slug: "schools",
@@ -45,8 +45,8 @@ export const industries: Industry[] = [
   },
   {
     icon: Landmark,
-    title: "Colleges & Universities",
-    description: "Enrollment, scheduling, and student-record systems built for institutional scale.",
+    title: "Colleges and universities",
+    description: "Admissions, scheduling and student records for large institutions",
     solutions: ["Student Information Systems (SIS)", "Course & Faculty Scheduling", "Admissions & Recruitment Platforms"],
     color: "#3B82F6",
     slug: "colleges",
@@ -55,7 +55,7 @@ export const industries: Industry[] = [
   {
     icon: Store,
     title: "Retail",
-    description: "Omnichannel retail systems that unify inventory, sales, and customer data.",
+    description: "Point of sale, stock and customer data kept in sync across stores and online",
     solutions: ["Point of Sale (POS) Systems", "Inventory Management", "Customer Loyalty Programs"],
     color: "#F5A623",
     slug: "retail",
@@ -63,8 +63,8 @@ export const industries: Industry[] = [
   },
   {
     icon: Home,
-    title: "Real Estate",
-    description: "Digital tools to manage properties, capture leads, and close deals faster.",
+    title: "Real estate",
+    description: "Tools to manage listings and properties and follow up on every lead",
     solutions: ["Real Estate CRM", "Property Management Systems", "Virtual Tour Platforms"],
     color: "#A78BFA",
     slug: "real-estate",
@@ -73,7 +73,7 @@ export const industries: Industry[] = [
   {
     icon: Factory,
     title: "Manufacturing",
-    description: "Data-driven systems to optimize production lines and supply chain visibility.",
+    description: "ERP and supply chain systems that show what is happening on the floor",
     solutions: ["Enterprise Resource Planning (ERP)", "Supply Chain Management", "IoT Monitoring"],
     color: "#F59E0B",
     slug: "manufacturing",
@@ -81,8 +81,8 @@ export const industries: Industry[] = [
   },
   {
     icon: Building2,
-    title: "Hotels & Resorts",
-    description: "Direct-booking engines and guest systems that keep more of every stay's value.",
+    title: "Hotels and resorts",
+    description: "Direct booking and guest systems that cut commission on every stay",
     solutions: ["Direct Booking Engines", "Property Management Systems (PMS)", "Guest CRM & Loyalty Programs"],
     color: "#10B981",
     slug: "hotels",
@@ -91,7 +91,7 @@ export const industries: Industry[] = [
   {
     icon: Plane,
     title: "Travel",
-    description: "Booking and itinerary platforms designed to elevate the traveler experience.",
+    description: "Booking, itinerary and CRM tools for travel agencies",
     solutions: ["Booking Engines", "Travel Agency CRM", "Itinerary Management"],
     color: "#F472B6",
     slug: "travel-agencies",
@@ -99,8 +99,8 @@ export const industries: Industry[] = [
   },
   {
     icon: UtensilsCrossed,
-    title: "Restaurants & Cafes",
-    description: "Ordering and reservation systems that protect margin from commission-heavy apps.",
+    title: "Restaurants and cafes",
+    description: "Your own ordering and reservations, instead of commission-heavy apps",
     solutions: ["Online Ordering Systems", "Table Reservation Platforms", "Kitchen & Inventory Management"],
     color: "#EC4899",
     slug: "restaurants",
@@ -108,8 +108,8 @@ export const industries: Industry[] = [
   },
   {
     icon: HeartHandshake,
-    title: "NGOs & Nonprofits",
-    description: "Donor, program, and reporting systems that prove impact without added overhead.",
+    title: "NGOs and nonprofits",
+    description: "Donor, program and reporting systems that make impact easy to show",
     solutions: ["Donor Management (CRM)", "Program & Grant Tracking", "Impact Reporting Dashboards"],
     color: "#64748B",
     slug: "ngos",

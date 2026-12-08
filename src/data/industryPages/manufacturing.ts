@@ -6,14 +6,14 @@ export const manufacturingIndustryPage: IndustryPage = {
   icon: Factory,
   color: "#F59E0B",
   title: "Manufacturing",
-  highlight: "Cut Waste, See Everything",
+  highlight: "Cut waste, see everything",
 
   heroSubtitle:
-    "Production floors run on tighter margins than almost any other business. And most still track inventory, orders, and output on spreadsheets that are already out of date by the time anyone reads them.",
+    "Production floors run on tighter margins than almost any other business. And most still track inventory, orders, and output on spreadsheets that are already out of date by the time anyone reads them. We build the inventory, production, and supplier systems that replace them for manufacturers in Nepal.",
 
   heroImage: "/industries section/manufacturing.avif",
 
-  seoTitle: "Digital Transformation for Manufacturing in Nepal | Navya EdTech",
+  seoTitle: "Software for Manufacturers in Nepal | Navya EdTech",
   seoDescription:
     "Inventory management, ERP, and production dashboards for manufacturers, cut material waste and replace spreadsheets with real-time data.",
   seoKeywords: [
@@ -28,8 +28,8 @@ export const manufacturingIndustryPage: IndustryPage = {
   ],
 
   challenges: {
-    title: "Where Does Margin Leak",
-    highlight: "Out of the Production Floor?",
+    title: "Where does margin leak out of the production floor?",
+    highlight: "",
     intro:
       "Manufacturing runs on thin margins, which means small inefficiencies compound fast. Most of the leaks below aren't visible until they're measured.",
     items: [
@@ -62,32 +62,32 @@ export const manufacturingIndustryPage: IndustryPage = {
   },
 
   solutions: {
-    title: "One System That Replaces",
-    highlight: "the Spreadsheet Sprawl",
+    title: "One system that replaces the spreadsheet sprawl",
+    highlight: "",
     intro:
       "We build the ERP, inventory, and reporting layer that gives a production floor one real-time source of truth instead of five disconnected ones.",
     items: [
       {
         icon: Boxes,
-        title: "Real-time inventory & materials tracking",
+        title: "Real-time inventory and materials tracking",
         description:
           "Stock levels update the moment materials move, so reorder points trigger automatically instead of being discovered after a production stall.",
       },
       {
         icon: Factory,
-        title: "Production & ERP system",
+        title: "Production and ERP system",
         description:
           "Orders, work-in-progress, and output tracked end to end, unifying sales, inventory, and production into one system everyone reads from.",
       },
       {
         icon: Truck,
-        title: "Supplier & purchase order management",
+        title: "Supplier and purchase order management",
         description:
           "Purchase orders, supplier terms, and delivery tracking in one place, replacing the email-thread approach to reordering.",
       },
       {
         icon: LineChart,
-        title: "Production & BI dashboards",
+        title: "Production and BI dashboards",
         description:
           "Live visibility into throughput, defect rates, and bottlenecks, so managers catch a problem the day it starts, not the week it's reported.",
       },
@@ -95,8 +95,8 @@ export const manufacturingIndustryPage: IndustryPage = {
   },
 
   roi: {
-    title: "Where Does the Return",
-    highlight: "Actually Come From?",
+    title: "Where does the return come from?",
+    highlight: "",
     intro:
       "In manufacturing, the return is measured directly in reduced waste, fewer stockouts, and faster decisions, numbers your floor managers already track.",
     points: [
@@ -109,8 +109,8 @@ export const manufacturingIndustryPage: IndustryPage = {
   },
 
   features: {
-    title: "What's Inside the",
-    highlight: "Platform?",
+    title: "What's inside the platform?",
+    highlight: "",
     intro: "Built around the actual flow of materials, orders, and output on a production floor.",
     items: [
       {
@@ -120,42 +120,32 @@ export const manufacturingIndustryPage: IndustryPage = {
       },
       {
         icon: Package,
-        title: "Order & production workflow",
+        title: "Order and production workflow",
         description: "Orders flow from sales through production to fulfillment in one system.",
       },
       {
         icon: Truck,
-        title: "Supplier & purchase order management",
+        title: "Supplier and purchase order management",
         description: "Reorder points, supplier terms, and delivery status in a single dashboard.",
       },
       {
         icon: BarChart3,
-        title: "Throughput & defect dashboards",
+        title: "Throughput and defect dashboards",
         description: "Real-time visibility into output, downtime, and quality metrics.",
       },
       {
         icon: Wrench,
-        title: "Maintenance & equipment logs",
+        title: "Maintenance and equipment logs",
         description: "Track servicing schedules and downtime causes against every machine.",
       },
       {
         icon: ShieldCheck,
-        title: "Compliance & batch records",
+        title: "Compliance and batch records",
         description: "Digital audit trails for quality, safety, and certification requirements.",
       },
     ],
   },
 
-  caseStudy: {
-    illustrative: true,
-    client: "A small-batch manufacturing operation",
-    challenge:
-      "Inventory, purchase orders, and production tracking were split across separate spreadsheets that regularly disagreed with each other, causing material shortages and duplicate orders.",
-    approach:
-      "We built a unified ERP covering inventory, purchase orders, and production tracking, paired with a live dashboard for throughput and stock levels.",
-    outcome:
-      "Material shortages and duplicate orders dropped substantially, and floor managers now see production bottlenecks the day they start instead of in a weekly report.",
-  },
 
   faqs: [
     {
@@ -181,9 +171,9 @@ export const manufacturingIndustryPage: IndustryPage = {
   ],
 
   cta: {
-    title: "Ready to Stop Losing Margin to Spreadsheets?",
+    title: "Ready to stop losing margin to spreadsheets?",
     subtitle: "Tell us how inventory, orders, and production are tracked today. We'll show you exactly where the waste is hiding.",
-    buttonLabel: "Book a Strategy Call",
+    buttonLabel: "Book a strategy call",
   },
 
   relatedIndustries: ["retail", "real-estate"],

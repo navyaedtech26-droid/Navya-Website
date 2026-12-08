@@ -5,15 +5,15 @@ export const realEstateIndustryPage: IndustryPage = {
   slug: "real-estate",
   icon: Home,
   color: "#A78BFA",
-  title: "Real Estate",
-  highlight: "Turn Listings Into Closings",
+  title: "Real estate",
+  highlight: "Turn listings into closings",
 
   heroSubtitle:
-    "A buyer's first impression of a listing happens online, long before an agent ever picks up the phone. We build the listing platforms and CRM systems that convert that first look into a scheduled viewing and a closed deal.",
+    "A buyer's first impression of a listing happens online, long before an agent ever picks up the phone. For real estate agencies in Nepal, we build the listing platforms and CRM systems that convert that first look into a scheduled viewing and a closed deal.",
 
   heroImage: "/industries section/real estate.avif",
 
-  seoTitle: "Digital Transformation for Real Estate in Nepal | Navya EdTech",
+  seoTitle: "Software for Real Estate in Nepal | Navya EdTech",
   seoDescription:
     "Property listing websites, real estate CRM, and lead management platforms, convert more browsers into buyers and track every lead to close.",
   seoKeywords: [
@@ -28,8 +28,8 @@ export const realEstateIndustryPage: IndustryPage = {
   ],
 
   challenges: {
-    title: "Why Do Leads Go Cold",
-    highlight: "Before an Agent Even Calls?",
+    title: "Why do leads go cold before an agent even calls?",
+    highlight: "",
     intro:
       "Real estate is a relationship business, but most of that relationship starts online. And most agencies aren't set up to capture it well.",
     items: [
@@ -62,8 +62,8 @@ export const realEstateIndustryPage: IndustryPage = {
   },
 
   solutions: {
-    title: "A System That Tracks Every Lead",
-    highlight: "From First Click to Closing",
+    title: "A system that tracks every lead from first click to closing",
+    highlight: "",
     intro:
       "We build the listing site and CRM layer that gives an agency one place to manage every property and every buyer relationship.",
     items: [
@@ -75,13 +75,13 @@ export const realEstateIndustryPage: IndustryPage = {
       },
       {
         icon: Users,
-        title: "Real estate CRM & lead tracking",
+        title: "Real estate CRM and lead tracking",
         description:
           "Every inquiry, call, and viewing request tracked in one pipeline, so no lead goes cold from being forgotten in a scattered inbox.",
       },
       {
         icon: Search,
-        title: "Smart property search & alerts",
+        title: "Smart property search and alerts",
         description:
           "Buyers filter by location, price, and features, with automated alerts when a new listing matches their saved search criteria.",
       },
@@ -95,8 +95,8 @@ export const realEstateIndustryPage: IndustryPage = {
   },
 
   roi: {
-    title: "Where Does the Return",
-    highlight: "Actually Come From?",
+    title: "Where does the return come from?",
+    highlight: "",
     intro:
       "For a real estate business, the return shows up as more qualified leads converted and less time lost to manual coordination.",
     points: [
@@ -109,8 +109,8 @@ export const realEstateIndustryPage: IndustryPage = {
   },
 
   features: {
-    title: "What's Inside the",
-    highlight: "Platform?",
+    title: "What's inside the platform?",
+    highlight: "",
     intro: "Every feature is built around a specific stage of the buyer journey, from search to signed contract.",
     items: [
       {
@@ -120,7 +120,7 @@ export const realEstateIndustryPage: IndustryPage = {
       },
       {
         icon: Users,
-        title: "Lead & inquiry pipeline",
+        title: "Lead and inquiry pipeline",
         description: "Every inquiry tracked from first contact through to closing.",
       },
       {
@@ -146,16 +146,6 @@ export const realEstateIndustryPage: IndustryPage = {
     ],
   },
 
-  caseStudy: {
-    illustrative: true,
-    client: "A regional real estate agency",
-    challenge:
-      "Listings were scattered across third-party portals with no central agency site, and inquiries came in through disconnected channels with no consistent follow-up process.",
-    approach:
-      "We built a searchable property listing website integrated with a CRM that tracks every lead from first inquiry to closing, plus automated alerts for buyer search matches.",
-    outcome:
-      "Lead follow-up became systematic instead of memory-dependent, buyers began inquiring directly through the agency's own site, and the team gained real visibility into which listings were driving demand.",
-  },
 
   faqs: [
     {
@@ -181,9 +171,9 @@ export const realEstateIndustryPage: IndustryPage = {
   ],
 
   cta: {
-    title: "Ready to Stop Losing Leads Between First Click and First Call?",
+    title: "Ready to stop losing leads between first click and first call?",
     subtitle: "Tell us how listings and leads are managed today. We'll show you exactly where the follow-up gap is.",
-    buttonLabel: "Book a Strategy Call",
+    buttonLabel: "Book a strategy call",
   },
 
   relatedIndustries: ["hotels", "manufacturing"],

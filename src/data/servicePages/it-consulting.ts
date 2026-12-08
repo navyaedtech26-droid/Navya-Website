@@ -1,15 +1,17 @@
-import { Compass, Map, ShieldCheck, LineChart, Layers3 } from "lucide-react";
+import { Compass } from "lucide-react";
 import type { ServicePage } from "@/types";
 
 export const itConsultingServicePage: ServicePage = {
   slug: "it-consulting",
   category: "service",
   icon: Compass,
-  title: "IT Consulting",
-  highlight: "A Technology Plan Tied to Business Outcomes",
+  title: "IT consulting",
+  highlight: "A technology plan tied to business outcomes",
 
   heroSubtitle:
     "Most IT spending decisions get made by whoever's loudest in the room, not by what actually moves the business. We bring an outside, technically fluent view that ties every technology decision back to a measurable business outcome.",
+
+  heroImage: "/vector/it-consulting.avif",
 
   seoDescription:
     "IT consulting that ties every technology decision to a measurable business outcome, audits, roadmaps, and independent vendor evaluation.",
@@ -26,7 +28,7 @@ export const itConsultingServicePage: ServicePage = {
 
   overview: {
     whatIsIt:
-      "Strategic technology guidance (audits, roadmaps, and vendor evaluation) that aligns your IT investment with actual business priorities.",
+      "Strategic technology guidance (audits, roadmaps, and vendor evaluation) that aligns your IT investment with actual business priorities. Navya EdTech provides it for businesses across Nepal.",
     whoNeedsIt:
       "Leadership teams making significant technology decisions without an in-house CTO, or businesses whose IT spend has grown without a coherent strategy behind it.",
     businessValue:
@@ -40,8 +42,8 @@ export const itConsultingServicePage: ServicePage = {
   },
 
   businessProblem: {
-    title: "Why Are Technology Decisions Without a Strategy",
-    highlight: "Quietly Expensive?",
+    title: "Why are technology decisions without a strategy quietly expensive?",
+    highlight: "",
     intro:
       "Most businesses accumulate technology decisions one urgent request at a time, without ever stepping back to see whether the whole picture serves the business.",
     painPoints: [
@@ -73,89 +75,9 @@ export const itConsultingServicePage: ServicePage = {
     ],
   },
 
-  businessImpact: {
-    title: "What Strategic Guidance",
-    highlight: "Actually Changes?",
-    intro:
-      "Independent, technically grounded advice changes how technology decisions get made, from reactive purchases to a deliberate plan tied to outcomes.",
-    points: [
-      {
-        icon: Map,
-        title: "Every decision ties back to a documented roadmap",
-        description:
-          "New technology investments get evaluated against a plan built around your actual priorities, instead of being decided in isolation under pressure.",
-      },
-      {
-        icon: ShieldCheck,
-        title: "Risk gets surfaced before it becomes an incident",
-        description:
-          "A structured audit identifies outdated systems, security gaps, and compliance exposure while they're still cheap and quiet to fix.",
-      },
-      {
-        icon: LineChart,
-        title: "IT spend gets justified, not just approved",
-        description:
-          "Every recommendation comes with a clear business case, so leadership can see exactly what a technology investment is expected to return.",
-      },
-      {
-        icon: Layers3,
-        title: "Vendor decisions get made on fit, not persuasion",
-        description:
-          "Independent evaluation compares tools against your actual requirements, removing the sales pressure that usually drives the decision.",
-      },
-    ],
-  },
-
-  roi: {
-    title: "Where Does the Return",
-    highlight: "Actually Come From?",
-    intro:
-      "Consulting's return shows up in avoided bad purchases, reduced risk exposure, and a technology budget that finally has a documented rationale.",
-    points: [
-      "Avoided wasted spend. Independent evaluation catches redundant or poorly fitting tools before the purchase, not after the contract is signed.",
-      "Reduced risk exposure. Identifying compliance and security gaps early avoids the far higher cost of a breach or violation discovered later.",
-      "Better negotiating position. An independent technical assessment gives your team leverage in vendor negotiations instead of taking the first offer.",
-      "Clearer budget justification. A documented roadmap ties every dollar of IT spend to a specific business outcome leadership can evaluate.",
-      "Faster, more confident decisions. A clear strategic plan means less time spent debating each new request in isolation.",
-    ],
-  },
-
-  workflow: [
-    {
-      step: "01",
-      title: "Business & Technology Audit",
-      description:
-        "We assess your current technology stack, spend, and risk posture against your actual business goals, not a generic checklist.",
-    },
-    {
-      step: "02",
-      title: "Gap & Risk Analysis",
-      description:
-        "We identify where technology is holding the business back or exposing it to risk, prioritized by impact and urgency.",
-    },
-    {
-      step: "03",
-      title: "Roadmap Development",
-      description:
-        "We build a phased technology roadmap tied to specific business outcomes, with clear ownership and timelines.",
-    },
-    {
-      step: "04",
-      title: "Vendor & Tool Evaluation",
-      description:
-        "Where new tools are needed, we run an independent evaluation against your requirements, free of vendor influence.",
-    },
-    {
-      step: "05",
-      title: "Implementation Support",
-      description:
-        "We stay engaged through execution, whether that's our own team building the recommended systems or supporting yours.",
-    },
-  ],
-
   implementation: {
-    title: "What Actually Happens",
-    highlight: "During the Engagement",
+    title: "What happens during the engagement",
+    highlight: "",
     intro:
       "No black box. Here's what you're involved in, and what you're handed at the end.",
     deliverables: [
@@ -185,29 +107,11 @@ export const itConsultingServicePage: ServicePage = {
       description: "A phased plan with clear ownership, timelines, and business cases.",
     },
     {
-      phase: "Ongoing Advisory",
+      phase: "Ongoing advisory",
       duration: "As needed",
       description: "Continued support through vendor evaluation and implementation.",
     },
   ],
-
-  technology: [
-    { category: "Assessment", items: ["Technology audits", "Risk & compliance review", "Cost analysis"] },
-    { category: "Strategy", items: ["Roadmap planning", "Vendor evaluation frameworks", "Digital transformation planning"] },
-    { category: "Governance", items: ["IT policy documentation", "Budget justification models"] },
-  ],
-
-  caseStudy: {
-    illustrative: true,
-    client: "A mid-sized professional services firm",
-    industry: "Professional Services",
-    challenge:
-      "The firm had accumulated over a dozen software subscriptions purchased reactively over several years, with significant overlap and no documented technology strategy.",
-    approach:
-      "We audited the full technology stack, identified redundant tools, and built a two-year roadmap tied to the firm's growth and compliance priorities.",
-    outcome:
-      "The firm consolidated overlapping subscriptions, redirected the savings toward a prioritized roadmap, and now evaluates every new tool against a documented strategy instead of ad hoc requests.",
-  },
 
   faqs: [
     {
@@ -238,10 +142,10 @@ export const itConsultingServicePage: ServicePage = {
   ],
 
   cta: {
-    title: "Ready for a Technology Plan Tied to Actual Business Outcomes?",
+    title: "Ready for a technology plan tied to actual business outcomes?",
     subtitle:
       "Tell us where your technology spend feels reactive. We'll show you exactly what a documented roadmap changes.",
-    buttonLabel: "Book a Strategy Call",
+    buttonLabel: "Book a strategy call",
   },
 
   relatedServices: ["custom-software-development", "dedicated-developers", "cloud-services"],

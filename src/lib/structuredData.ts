@@ -13,18 +13,22 @@ export const organizationSchema = {
   "@type": "Organization",
   "@id": `${SITE_URL}/#organization`,
   name: SITE_NAME,
+  alternateName: "NavyaEdTech",
   url: SITE_URL,
   email: SITE_EMAIL,
+  foundingDate: "2026",
   logo: {
     "@type": "ImageObject",
     url: `${SITE_URL}/logo.jpg`,
-    width: 1577,
-    height: 656,
+    width: 1254,
+    height: 1254,
   },
   image: `${SITE_URL}/og-image.jpg`,
   slogan: "Digital transformation that drives growth.",
+  // Owner-verified facts only (no outcomes or client claims): search engines
+  // and AI assistants quote this description directly.
   description:
-    "Navya EdTech turns digital investment into measurable growth, revenue-driving websites, cost-cutting business systems, and business intelligence for founders, schools, hospitals, and enterprises.",
+    "Navya EdTech is a software development and IT services company in Lalitpur, Nepal, started in 2026. It builds websites, mobile apps, custom software and business systems such as ERP, CRM, billing and inventory for businesses in Nepal.",
   address: {
     "@type": "PostalAddress",
     streetAddress: "Gwarko",
@@ -108,7 +112,7 @@ export function serviceSchema(service: {
  * understand exactly what the business does.
  */
 export function serviceListSchema(
-  services: { title: string; description: string }[]
+  services: { title: string; description: string; path?: string }[]
 ) {
   return {
     "@context": "https://schema.org",
@@ -118,6 +122,9 @@ export function serviceListSchema(
       position: i + 1,
       item: {
         "@type": "Service",
+        // With a path, reuse the detail page's Service @id (see serviceSchema)
+        // so the list entry and the page describe one entity, not two.
+        ...(s.path ? { "@id": `${SITE_URL}${s.path}#service`, url: `${SITE_URL}${s.path}` } : {}),
         name: s.title,
         description: s.description,
         provider: { "@id": `${SITE_URL}/#organization` },
@@ -195,49 +202,6 @@ export function webPageSchema(page: {
     isPartOf: { "@id": `${SITE_URL}/#website` },
     publisher: { "@id": `${SITE_URL}/#organization` },
     primaryImageOfPage: `${SITE_URL}/og-image.jpg`,
-  };
-}
-
-/**
- * Review + AggregateRating for the Organization, built from real published
- * testimonials — never fabricated, so this returns `null` (render nothing)
- * when there are none yet rather than emitting a zero-review AggregateRating,
- * which structured-data validators flag as invalid.
- *
- * Re-declares the Organization node under its existing `@id` rather than
- * inventing a new entity, so consumers that assemble the page's JSON-LD into
- * one graph merge these facts onto the same Organization described by
- * `organizationSchema` instead of treating it as an unrelated duplicate.
- */
-export function reviewsSchema(
-  items: { name: string; quote: string; rating: number }[]
-) {
-  if (items.length === 0) return null;
-  const ratingValue =
-    Math.round((items.reduce((sum, t) => sum + t.rating, 0) / items.length) * 10) /
-    10;
-  return {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": `${SITE_URL}/#organization`,
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue,
-      reviewCount: items.length,
-      bestRating: 5,
-      worstRating: 1,
-    },
-    review: items.map((t) => ({
-      "@type": "Review",
-      author: { "@type": "Person", name: t.name },
-      reviewRating: {
-        "@type": "Rating",
-        ratingValue: t.rating,
-        bestRating: 5,
-        worstRating: 1,
-      },
-      reviewBody: t.quote,
-    })),
   };
 }
 

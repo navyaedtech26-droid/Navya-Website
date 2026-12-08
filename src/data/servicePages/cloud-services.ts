@@ -1,20 +1,21 @@
-import { Cloud, ShieldCheck, Gauge, Wallet, RefreshCw } from "lucide-react";
+import { Cloud } from "lucide-react";
 import type { ServicePage } from "@/types";
 
 export const cloudServicesServicePage: ServicePage = {
   slug: "cloud-services",
   category: "service",
   icon: Cloud,
-  title: "Cloud Services",
-  highlight: "Infrastructure That Scales Without Drama",
+  title: "Cloud services",
+  highlight: "Infrastructure that scales without drama",
 
   heroSubtitle:
     "A server that goes down at the wrong moment doesn't just cost you uptime. It costs you the trust you spent months building. We design cloud infrastructure that stays invisible, because the best infrastructure is the kind nobody ever has to think about.",
 
   heroImage: "/vector/cloud-infrastructure.avif",
 
+  seoTitle: "Cloud Services & Migration in Nepal | Navya EdTech",
   seoDescription:
-    "Secure, scalable cloud services across AWS, Azure, and GCP, infrastructure that handles traffic spikes and bills for what you actually use.",
+    "Cloud migration, hosting and cost-controlled infrastructure on AWS, Azure or Google Cloud for businesses in Nepal, sized for your real traffic.",
 
   seoKeywords: [
     "cloud services for business",
@@ -28,7 +29,7 @@ export const cloudServicesServicePage: ServicePage = {
 
   overview: {
     whatIsIt:
-      "Secure, scalable cloud infrastructure (migration, architecture, and ongoing management across AWS, Azure, and Google Cloud) built for your actual traffic and compliance needs.",
+      "Secure, scalable cloud infrastructure (migration, architecture, and ongoing management across AWS, Azure, and Google Cloud) built for your actual traffic and compliance needs. Navya EdTech provides it for businesses across Nepal.",
     whoNeedsIt:
       "Businesses outgrowing shared hosting, facing unpredictable traffic, or needing the security posture their customers and regulators now expect.",
     businessValue:
@@ -36,14 +37,14 @@ export const cloudServicesServicePage: ServicePage = {
     benefits: [
       "Multi-region resilience that prevents costly downtime",
       "Serverless and auto-scaling architectures that match cost to real usage",
-      "Enterprise-grade encryption and compliance built in from the start",
+      "Encryption, access control and audit logging built in from the start",
       "Faster deployments through automated, repeatable infrastructure",
     ],
   },
 
   businessProblem: {
-    title: "Why Is Fragile Infrastructure a Risk",
-    highlight: "You Don't See Until It Fails?",
+    title: "Why is fragile infrastructure a risk you don't see until it fails?",
+    highlight: "",
     intro:
       "Most businesses only discover their infrastructure's weak points during an outage, a traffic spike, or a security audit, all moments when the cost of finding out is highest.",
     painPoints: [
@@ -80,89 +81,9 @@ export const cloudServicesServicePage: ServicePage = {
     ],
   },
 
-  businessImpact: {
-    title: "What Properly Architected Cloud",
-    highlight: "Actually Changes?",
-    intro:
-      "The right cloud architecture doesn't just prevent outages. It changes how your cost, deployment speed, and security posture behave under real conditions.",
-    points: [
-      {
-        icon: Gauge,
-        title: "Traffic spikes stop being a threat",
-        description:
-          "Auto-scaling infrastructure absorbs sudden demand automatically, so a viral moment becomes an opportunity instead of an outage.",
-      },
-      {
-        icon: Wallet,
-        title: "Cost tracks actual usage",
-        description:
-          "Serverless and right-sized architectures mean you stop paying for idle peak capacity. Cost scales with real demand, not worst-case provisioning.",
-      },
-      {
-        icon: RefreshCw,
-        title: "Releases become routine, not risky",
-        description:
-          "Automated CI/CD pipelines turn deployments into a repeatable, low-drama process, cutting both release time and the chance of human error.",
-      },
-      {
-        icon: ShieldCheck,
-        title: "Security and compliance are provable, not assumed",
-        description:
-          "Encryption, access controls, and audit logging are built into the architecture, so a compliance question gets a documented answer instead of a scramble.",
-      },
-    ],
-  },
-
-  roi: {
-    title: "Where Does the Return",
-    highlight: "Actually Come From?",
-    intro:
-      "The return on proper cloud architecture shows up in avoided downtime cost and a hosting bill that finally matches real usage.",
-    points: [
-      "Avoided downtime cost. Multi-region, auto-scaling infrastructure prevents the revenue and reputation loss a single outage causes.",
-      "Lower hosting spend. Serverless and right-sized provisioning eliminates paying around the clock for peak-only capacity.",
-      "Faster time-to-market. Automated deployment pipelines mean new features reach customers in hours, not the days a manual release process takes.",
-      "Reduced security risk exposure. Built-in encryption and access controls lower the likelihood and cost of a breach or compliance failure.",
-      "Less engineering time on infrastructure firefighting. A stable, monitored environment frees your team to build product instead of babysitting servers.",
-    ],
-  },
-
-  workflow: [
-    {
-      step: "01",
-      title: "Infrastructure Audit",
-      description:
-        "We assess your current hosting, traffic patterns, and failure points before recommending any architecture change.",
-    },
-    {
-      step: "02",
-      title: "Architecture Design",
-      description:
-        "We design the target environment (cloud provider, scaling model, and security controls) matched to your actual load and compliance needs.",
-    },
-    {
-      step: "03",
-      title: "Migration Planning & Execution",
-      description:
-        "We plan the cutover to minimize risk, migrating in stages with rollback points rather than a single high-stakes switch.",
-    },
-    {
-      step: "04",
-      title: "CI/CD & Monitoring Setup",
-      description:
-        "Automated deployment pipelines and monitoring/alerting are configured so releases and incidents are both handled predictably.",
-    },
-    {
-      step: "05",
-      title: "Handover & Ongoing Management",
-      description:
-        "We hand over a documented environment and offer ongoing management, so your infrastructure keeps improving after go-live.",
-    },
-  ],
-
   implementation: {
-    title: "What Actually Happens",
-    highlight: "During the Migration",
+    title: "What happens during the migration",
+    highlight: "",
     intro:
       "No black box. Here's what you're involved in, and what you're handed at the end.",
     deliverables: [
@@ -177,17 +98,17 @@ export const cloudServicesServicePage: ServicePage = {
 
   timeline: [
     {
-      phase: "Audit & Architecture",
+      phase: "Audit and architecture",
       duration: "1–2 weeks",
       description: "Current-state assessment and a target architecture design.",
     },
     {
-      phase: "Migration Prep",
+      phase: "Migration prep",
       duration: "1–2 weeks",
       description: "Staging environment setup, pipeline configuration, and a rollback plan.",
     },
     {
-      phase: "Migration & Cutover",
+      phase: "Migration and cutover",
       duration: "1–3 weeks",
       description: "Staged migration with monitoring at every checkpoint.",
     },
@@ -198,25 +119,6 @@ export const cloudServicesServicePage: ServicePage = {
     },
   ],
 
-  technology: [
-    { category: "Cloud Platforms", items: ["AWS", "Microsoft Azure", "Google Cloud Platform"] },
-    { category: "Architecture", items: ["Serverless (Lambda/Functions)", "Kubernetes & containers", "Auto-scaling groups"] },
-    { category: "DevOps & Monitoring", items: ["CI/CD pipelines", "Infrastructure as Code", "Centralized logging & alerting"] },
-    { category: "Security", items: ["End-to-end encryption", "IAM & access controls", "Automated backups"] },
-  ],
-
-  caseStudy: {
-    illustrative: true,
-    client: "A growing SaaS platform",
-    industry: "Software & Technology",
-    challenge:
-      "The platform was hosted on a single fixed server that repeatedly struggled during traffic spikes, with no automated deployment pipeline and manual, error-prone releases.",
-    approach:
-      "We migrated the platform to an auto-scaling cloud architecture with CI/CD pipelines and centralized monitoring, sized to real traffic patterns instead of guesswork.",
-    outcome:
-      "Traffic spikes are now absorbed automatically, deployments run through an automated pipeline instead of manual steps, and hosting cost tracks actual usage.",
-  },
-
   faqs: [
     {
       question: "Which cloud provider should we use (AWS, Azure, or GCP)?",
@@ -226,7 +128,7 @@ export const cloudServicesServicePage: ServicePage = {
     {
       question: "Can you migrate us without downtime?",
       answer:
-        "In most cases, yes, through a staged migration with rollback points. We'll be upfront if your specific setup requires a brief maintenance window.",
+        "We plan for it: a staged migration with rollback points keeps the old system serving traffic until the new one is verified. If your setup needs a brief maintenance window, we tell you before we start.",
     },
     {
       question: "Will moving to the cloud actually reduce our hosting cost?",
@@ -246,10 +148,10 @@ export const cloudServicesServicePage: ServicePage = {
   ],
 
   cta: {
-    title: "Ready to Stop Worrying About Your Infrastructure?",
+    title: "Ready to stop worrying about your infrastructure?",
     subtitle:
       "Tell us what's breaking under load or costing too much to run. We'll show you exactly what a properly architected environment fixes.",
-    buttonLabel: "Book a Strategy Call",
+    buttonLabel: "Book a strategy call",
   },
 
   relatedServices: ["devops", "custom-software-development"],

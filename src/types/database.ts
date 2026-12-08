@@ -21,13 +21,20 @@ export type ProfileRow = {
   updated_at: string;
 };
 
+export type ContactSubmissionSource = "contact_page" | "consultation_modal";
+
 export type ContactSubmissionRow = {
   id: string;
   name: string;
   email: string;
   phone: string | null;
+  company: string | null;
   service: string | null;
   budget: string | null;
+  timeline: string | null;
+  source: ContactSubmissionSource;
+  source_page: string | null;
+  industry: string | null;
   message: string;
   status: "new" | "read" | "archived";
   created_at: string;
@@ -113,7 +120,15 @@ export interface Database {
       };
       contact_submissions: {
         Row: ContactSubmissionRow;
-        Insert: Omit<ContactSubmissionRow, "id" | "status" | "created_at"> & {
+        Insert: Omit<
+          ContactSubmissionRow,
+          "id" | "status" | "created_at" | "company" | "timeline" | "source" | "source_page" | "industry"
+        > & {
+          company?: string | null;
+          timeline?: string | null;
+          source?: ContactSubmissionSource;
+          source_page?: string | null;
+          industry?: string | null;
           status?: ContactSubmissionRow["status"];
         };
         Update: Partial<ContactSubmissionRow>;

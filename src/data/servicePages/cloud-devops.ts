@@ -1,34 +1,35 @@
-import { GitBranch, Gauge, ShieldCheck, Wallet, Activity } from "lucide-react";
+import { GitBranch } from "lucide-react";
 import type { ServicePage } from "@/types";
 
 export const cloudDevOpsServicePage: ServicePage = {
   slug: "cloud-devops",
   category: "solution",
   icon: GitBranch,
-  title: "Cloud & DevOps",
-  highlight: "Infrastructure and Delivery, Unified",
+  title: "Cloud and DevOps",
+  highlight: "Infrastructure and delivery, unified",
 
   heroSubtitle:
     "Cloud infrastructure and deployment pipelines are usually solved by two different vendors who don't talk to each other. We deliver both as one coherent system, secure infrastructure and the automated delivery pipeline that ships to it.",
 
   heroImage: "/vectors1/cloudsoln-clean.avif",
 
+  seoTitle: "Cloud & DevOps as One Managed System | Navya EdTech",
   seoDescription:
-    "Cloud infrastructure and CI/CD delivered as one unified system, so releases stay fast, secure, and reliable instead of two disconnected setups.",
+    "Cloud infrastructure and delivery pipelines run as one managed system, so releases stay fast and reliable instead of two disconnected setups.",
 
   seoKeywords: [
     "cloud and DevOps solutions",
     "cloud infrastructure and CI/CD Nepal",
     "unified cloud deployment platform",
-    "infrastructure as code services",
+    "platform engineering services",
     "automated deployment pipeline",
-    "cloud cost and reliability optimization",
+    "managed cloud and DevOps for growing teams",
     "DevOps consulting and implementation",
   ],
 
   overview: {
     whatIsIt:
-      "A unified cloud infrastructure and delivery pipeline (hosting, scaling, security, and automated deployment) designed and run as one coherent system.",
+      "A unified cloud infrastructure and delivery pipeline (hosting, scaling, security, and automated deployment) designed and run as one coherent system. Navya EdTech designs and runs it for businesses across Nepal.",
     whoNeedsIt:
       "Growing engineering teams whose infrastructure and deployment process were bolted together over time by different people, with no single coherent design.",
     businessValue:
@@ -42,8 +43,8 @@ export const cloudDevOpsServicePage: ServicePage = {
   },
 
   businessProblem: {
-    title: "Why Do Disjointed Infrastructure and Delivery",
-    highlight: "Create Friction Nobody Owns?",
+    title: "Why do disjointed infrastructure and delivery create friction nobody owns?",
+    highlight: "",
     intro:
       "Most engineering teams end up with infrastructure and deployment tooling that were set up separately over time, and neither piece was designed with the other in mind.",
     painPoints: [
@@ -75,89 +76,9 @@ export const cloudDevOpsServicePage: ServicePage = {
     ],
   },
 
-  businessImpact: {
-    title: "What Does a Unified Cloud & DevOps",
-    highlight: "Approach Actually Change?",
-    intro:
-      "Designing infrastructure and delivery together (not as two separate projects) changes how reliably and quickly your team can ship.",
-    points: [
-      {
-        icon: Gauge,
-        title: "Infrastructure and pipeline changes stay in sync",
-        description:
-          "A single coherent design means a change on one side accounts for its effect on the other, eliminating the breakage that used to happen at the seams.",
-      },
-      {
-        icon: Activity,
-        title: "One team is accountable for the whole system",
-        description:
-          "Cross-cutting problems get resolved by a team that understands both infrastructure and delivery, instead of falling into a gap between vendors.",
-      },
-      {
-        icon: Wallet,
-        title: "Cost and reliability get optimized together",
-        description:
-          "Infrastructure sizing and deployment frequency are planned as one trade-off, avoiding the waste of decisions made in isolation.",
-      },
-      {
-        icon: ShieldCheck,
-        title: "Security is designed across the whole system",
-        description:
-          "Access control, secrets management, and infrastructure hardening are handled as one continuous responsibility, not two separate blind spots.",
-      },
-    ],
-  },
-
-  roi: {
-    title: "Where Does the Return",
-    highlight: "Actually Come From?",
-    intro:
-      "A unified approach pays back in fewer cross-system incidents, lower total infrastructure cost, and engineering time no longer spent untangling two disconnected setups.",
-    points: [
-      "Fewer deployment-breaking incidents. A coherent design prevents the seam failures that occur when infrastructure and pipeline are managed separately.",
-      "Lower total infrastructure spend. Cost and reliability trade-offs planned together avoid the waste of isolated, uncoordinated decisions.",
-      "Faster incident resolution. One team accountable for the whole system resolves cross-cutting issues faster than two separate vendors handing off blame.",
-      "Reduced security exposure. Unified access control and secrets management close the gaps that fall between infrastructure and pipeline ownership.",
-      "More engineering time spent building product. Less time is lost reconciling two systems that were never designed to work together.",
-    ],
-  },
-
-  workflow: [
-    {
-      step: "01",
-      title: "Current State Assessment",
-      description:
-        "We assess your existing infrastructure and deployment tooling together, mapping where the two currently create friction.",
-    },
-    {
-      step: "02",
-      title: "Unified Architecture Design",
-      description:
-        "We design infrastructure and CI/CD as one coherent system, sized and secured with both sides in mind from the start.",
-    },
-    {
-      step: "03",
-      title: "Implementation in Stages",
-      description:
-        "We roll out the unified design incrementally, starting with the highest-friction seam between infrastructure and delivery.",
-    },
-    {
-      step: "04",
-      title: "Monitoring & Security Hardening",
-      description:
-        "We implement monitoring and security controls across the whole system, closing the gaps that used to fall between teams.",
-    },
-    {
-      step: "05",
-      title: "Handoff & Ongoing Management",
-      description:
-        "We document the unified system and train your team, or continue managing it, so it stays coherent as it evolves.",
-    },
-  ],
-
   implementation: {
-    title: "What Actually Happens",
-    highlight: "During the Engagement",
+    title: "What happens during the engagement",
+    highlight: "",
     intro:
       "No black box. Here's what you're involved in, and what you're handed at the end.",
     deliverables: [
@@ -177,7 +98,7 @@ export const cloudDevOpsServicePage: ServicePage = {
       description: "Joint audit of infrastructure and deployment friction points.",
     },
     {
-      phase: "Architecture Design",
+      phase: "Architecture design",
       duration: "1–2 weeks",
       description: "Unified infrastructure and pipeline design.",
     },
@@ -192,24 +113,6 @@ export const cloudDevOpsServicePage: ServicePage = {
       description: "Documentation, training, and transition to ongoing ownership.",
     },
   ],
-
-  technology: [
-    { category: "Cloud Platforms", items: ["AWS", "Microsoft Azure", "Google Cloud Platform"] },
-    { category: "Delivery", items: ["CI/CD pipelines", "Infrastructure as Code", "Containerization & orchestration"] },
-    { category: "Operations", items: ["Unified monitoring & alerting", "Cost management", "Security & access controls"] },
-  ],
-
-  caseStudy: {
-    illustrative: true,
-    client: "A scaling e-commerce platform",
-    industry: "E-Commerce",
-    challenge:
-      "Infrastructure was managed by one contractor and the deployment pipeline by another, with releases regularly breaking due to infrastructure changes neither side had visibility into.",
-    approach:
-      "We took over both infrastructure and deployment as a single unified system, redesigning the CI/CD pipeline and hosting architecture together.",
-    outcome:
-      "Deployment-breaking incidents caused by infrastructure changes have stopped, and one team now owns the full system end to end instead of two disconnected vendors handing off blame.",
-  },
 
   faqs: [
     {
@@ -240,10 +143,10 @@ export const cloudDevOpsServicePage: ServicePage = {
   ],
 
   cta: {
-    title: "Ready to Stop Managing Infrastructure and Delivery Separately?",
+    title: "Ready to stop managing infrastructure and delivery separately?",
     subtitle:
       "Tell us where the friction shows up between your infrastructure and your releases. We'll show you what a unified system fixes.",
-    buttonLabel: "Book a Strategy Call",
+    buttonLabel: "Book a strategy call",
   },
 
   relatedServices: ["cloud-services", "devops"],

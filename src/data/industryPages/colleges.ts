@@ -5,17 +5,17 @@ export const collegesIndustryPage: IndustryPage = {
   slug: "colleges",
   icon: GraduationCap,
   color: "#6366F1",
-  title: "Colleges & Universities",
-  highlight: "Scale Without Losing Control",
+  title: "Colleges and universities",
+  highlight: "Scale without losing control",
 
   heroSubtitle:
-    "More programs, more faculty, more students, and more compliance paperwork than a single spreadsheet can track. We build the systems that let a growing institution scale enrollment without scaling admin headcount at the same rate.",
+    "More programs, more faculty, more students, and more compliance paperwork than a single spreadsheet can track. We build the systems that let a growing college or university in Nepal scale enrollment without scaling admin headcount at the same rate.",
 
   heroImage: "/industries section/colleges-and-universities.avif",
 
-  seoTitle: "Digital Transformation for Colleges & Universities in Nepal | Navya EdTech",
+  seoTitle: "Software for Colleges & Universities in Nepal | Navya EdTech",
   seoDescription:
-    "Student information systems, LMS platforms, and admissions websites for colleges and universities, scale enrollment without adding admin overhead.",
+    "Student information systems, LMS platforms and admissions websites for colleges and universities in Nepal, built around your academic calendar.",
   seoKeywords: [
     "college management system",
     "university ERP software",
@@ -33,8 +33,8 @@ export const collegesIndustryPage: IndustryPage = {
   ],
 
   challenges: {
-    title: "Why Does Growth Outpace",
-    highlight: "the Systems Behind It?",
+    title: "Why does growth outpace the systems behind it?",
+    highlight: "",
     intro:
       "A college that's grown past a single department finds that the tools which worked for 200 students break down at 2,000, not because the staff got worse, but because the process never scaled.",
     items: [
@@ -67,8 +67,8 @@ export const collegesIndustryPage: IndustryPage = {
   },
 
   solutions: {
-    title: "Infrastructure Built for",
-    highlight: "Institutional Scale",
+    title: "Infrastructure built for institutional scale",
+    highlight: "",
     intro:
       "We design systems around your faculties, programs, and academic calendar, not a one-size-fits-all student portal.",
     items: [
@@ -86,13 +86,13 @@ export const collegesIndustryPage: IndustryPage = {
       },
       {
         icon: CalendarClock,
-        title: "Course & faculty scheduling",
+        title: "Course and faculty scheduling",
         description:
           "Automated timetabling that flags clashes before they happen, so registration opens without a manual conflict-check across every department.",
       },
       {
         icon: Users,
-        title: "College & university website development",
+        title: "College and university website development",
         description:
           "A program-by-program admissions website built to convert research-stage visitors into applications, paired with the enrollment software that tracks each one through to registration.",
       },
@@ -100,8 +100,8 @@ export const collegesIndustryPage: IndustryPage = {
   },
 
   roi: {
-    title: "Where Does the Return Show Up",
-    highlight: "at Institutional Scale?",
+    title: "Where does the return show up at institutional scale?",
+    highlight: "",
     intro:
       "At a multi-program institution, small process fixes multiply. The same reduction in manual work happens every semester, across every department.",
     points: [
@@ -114,8 +114,8 @@ export const collegesIndustryPage: IndustryPage = {
   },
 
   features: {
-    title: "What's Inside the",
-    highlight: "Platform?",
+    title: "What's inside the platform?",
+    highlight: "",
     intro: "Built to reflect how a multi-program institution actually operates, department by department.",
     items: [
       {
@@ -125,7 +125,7 @@ export const collegesIndustryPage: IndustryPage = {
       },
       {
         icon: BookOpen,
-        title: "LMS with grading & assignments",
+        title: "LMS with grading and assignments",
         description: "Course delivery, submissions, and grading in a single faculty-facing workflow.",
       },
       {
@@ -135,7 +135,7 @@ export const collegesIndustryPage: IndustryPage = {
       },
       {
         icon: BarChart3,
-        title: "Registrar & compliance reporting",
+        title: "Registrar and compliance reporting",
         description: "Exportable reports built for accreditation bodies and internal review.",
       },
       {
@@ -151,16 +151,6 @@ export const collegesIndustryPage: IndustryPage = {
     ],
   },
 
-  caseStudy: {
-    illustrative: true,
-    client: "A multi-faculty private college",
-    challenge:
-      "Enrollment, scheduling, and results were managed on separate spreadsheets per department, causing scheduling clashes every semester and slow transcript turnaround for students.",
-    approach:
-      "We built a unified student information system with automated course scheduling and a self-service student portal, alongside a redesigned admissions website for prospective applicants.",
-    outcome:
-      "Registration clashes dropped sharply, transcript requests are now self-service, and the admissions team tracks every applicant across all faculties from a single dashboard.",
-  },
 
   faqs: [
     {
@@ -191,9 +181,9 @@ export const collegesIndustryPage: IndustryPage = {
   ],
 
   cta: {
-    title: "Ready to Scale Without Scaling Admin Overhead?",
+    title: "Ready to scale without scaling admin overhead?",
     subtitle: "Tell us how enrollment, scheduling, and records are managed today. We'll show you exactly where the system should absorb the load.",
-    buttonLabel: "Book a Strategy Call",
+    buttonLabel: "Book a strategy call",
   },
 
   relatedIndustries: ["schools", "ngos"],

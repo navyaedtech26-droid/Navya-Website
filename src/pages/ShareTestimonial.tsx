@@ -1,47 +1,43 @@
 import Seo from "@/components/common/Seo";
 import PageTransition from "@/components/effects/PageTransition";
-import ShareTestimonialHero from "@/components/heroes/ShareTestimonialHero";
+import PageIntro from "@/components/common/PageIntro";
 import Container from "@/components/common/Container";
-import Reveal from "@/components/effects/Reveal";
+import { sectionY } from "@/components/common/SplitSection";
 import TestimonialForm from "@/components/testimonials/TestimonialForm";
 import TestimonialInfo from "@/components/testimonials/TestimonialInfo";
 import CTASection from "@/components/common/CTASection";
+import { cn } from "@/lib/utils";
 
 export default function ShareTestimonial() {
   return (
     <PageTransition>
       <Seo
         title="Share Your Story | Navya EdTech"
-        description="Worked with Navya EdTech? Share your experience. We'd love to feature your story."
+        description="Worked with Navya EdTech? Tell us how it went. Approved reviews may appear on our website."
         path="/share-your-story"
         index={false}
       />
 
-      <ShareTestimonialHero />
+      <PageIntro
+        title="Share your experience"
+        subline="For clients we have worked with"
+        intro="If we have built something for you, tell us how it went. We read every review, and approved ones may appear on our website"
+      />
 
-      <section id="testimonial-form" className="relative scroll-mt-24 py-24 lg:py-32 bg-slate-50 overflow-hidden">
-        <div className="absolute top-0 inset-x-0 h-px bg-line/50"></div>
-        <div className="absolute -top-40 -right-40 w-96 h-96 bg-brand/5 rounded-full blur-3xl"></div>
-        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-brand/5 rounded-full blur-3xl"></div>
-        
-        <Container className="relative z-10">
-          <div className="grid grid-cols-1 gap-16 lg:grid-cols-[1fr_1.4fr] xl:gap-24 items-center">
-            <Reveal>
-              <TestimonialInfo />
-            </Reveal>
-            <Reveal delay={0.2}>
-              <TestimonialForm />
-            </Reveal>
+      <section id="testimonial-form" className={cn("relative scroll-mt-24 bg-paper", sectionY)}>
+        <Container>
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-16">
+            <TestimonialInfo />
+            <TestimonialForm />
           </div>
         </Container>
       </section>
 
       <CTASection
-        title="Ready to Build Something New?"
-        subtitle="Let's engineer your next digital transformation."
-        primaryButtonLabel="Book Free Consultation"
-        primaryButtonHref="/contact"
-        secondaryButtonLabel="View Our Portfolio"
+        title="Planning a new project?"
+        subtitle="Tell us what you want to build. We reply within 24 hours"
+        primaryButtonLabel="Book free consultation"
+        secondaryButtonLabel="View portfolio"
         secondaryButtonHref="/portfolio"
       />
     </PageTransition>

@@ -3,122 +3,75 @@
  *
  * Runs as a `prebuild` step. It pulls published blog posts from Supabase (when
  * configured) and writes all three files into `public/` so they ship with the
- * build. Without Supabase credentials it still emits the static routes, so the
- * build never breaks in environments that don't have the keys.
+ * build. Locally, without Supabase credentials, it still emits the static
+ * routes. In CI a missing key or a failed query fails the build instead: a
+ * sitemap/llms.txt silently missing every blog post and case study is worse
+ * than a red deploy.
  *
  *   node scripts/generate-feeds.mjs
  */
-import { createClient } from "@supabase/supabase-js";
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { dirname, resolve } from "node:path";
+import { writeFileSync } from "node:fs";
+import { resolve } from "node:path";
+import {
+  ROOT,
+  SITE_URL,
+  STATIC_ROUTES,
+  IS_CI,
+  loadEnv,
+  fetchDynamicContent,
+} from "./routes.mjs";
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const ROOT = resolve(__dirname, "..");
 const PUBLIC_DIR = resolve(ROOT, "public");
 
-const SITE_URL = "https://navyaedtech.com";
 const SITE_NAME = "Navya EdTech";
 const SITE_EMAIL = "navyaedtech26@gmail.com";
 const SITE_DESCRIPTION =
   "Insights on web development, performance, e-commerce, and business systems from the Navya EdTech team.";
 
-// Static, always-present routes with sensible crawl hints.
-const STATIC_ROUTES = [
-  { path: "/", changefreq: "weekly", priority: "1.0" },
-  { path: "/services", changefreq: "monthly", priority: "0.9" },
-  { path: "/services/websites", changefreq: "monthly", priority: "0.7" },
-  { path: "/services/custom-software-development", changefreq: "monthly", priority: "0.7" },
-  { path: "/services/mobile-app-development", changefreq: "monthly", priority: "0.7" },
-  { path: "/services/ai-solutions", changefreq: "monthly", priority: "0.7" },
-  { path: "/services/cloud-services", changefreq: "monthly", priority: "0.7" },
-  { path: "/services/ui-ux-design", changefreq: "monthly", priority: "0.7" },
-  { path: "/services/devops", changefreq: "monthly", priority: "0.7" },
-  { path: "/services/it-consulting", changefreq: "monthly", priority: "0.7" },
-  { path: "/services/dedicated-developers", changefreq: "monthly", priority: "0.7" },
-  { path: "/solutions/digital-transformation", changefreq: "monthly", priority: "0.7" },
-  { path: "/solutions/legacy-system-modernization", changefreq: "monthly", priority: "0.7" },
-  { path: "/solutions/erp-systems", changefreq: "monthly", priority: "0.7" },
-  { path: "/solutions/crm-systems", changefreq: "monthly", priority: "0.7" },
-  { path: "/solutions/billing-invoicing", changefreq: "monthly", priority: "0.7" },
-  { path: "/solutions/learning-management-systems", changefreq: "monthly", priority: "0.7" },
-  { path: "/solutions/inventory-management", changefreq: "monthly", priority: "0.7" },
-  { path: "/solutions/business-intelligence-analytics", changefreq: "monthly", priority: "0.7" },
-  { path: "/solutions/cloud-devops", changefreq: "monthly", priority: "0.7" },
-  { path: "/solutions/social-media-growth", changefreq: "monthly", priority: "0.7" },
-  { path: "/industries", changefreq: "monthly", priority: "0.9" },
-  { path: "/industries/schools", changefreq: "monthly", priority: "0.8" },
-  { path: "/industries/colleges", changefreq: "monthly", priority: "0.8" },
-  { path: "/industries/hospitals", changefreq: "monthly", priority: "0.8" },
-  { path: "/industries/manufacturing", changefreq: "monthly", priority: "0.8" },
-  { path: "/industries/hotels", changefreq: "monthly", priority: "0.8" },
-  { path: "/industries/restaurants", changefreq: "monthly", priority: "0.8" },
-  { path: "/industries/retail", changefreq: "monthly", priority: "0.8" },
-  { path: "/industries/ngos", changefreq: "monthly", priority: "0.8" },
-  { path: "/industries/real-estate", changefreq: "monthly", priority: "0.8" },
-  { path: "/industries/travel-agencies", changefreq: "monthly", priority: "0.8" },
-  { path: "/about", changefreq: "monthly", priority: "0.7" },
-  { path: "/contact", changefreq: "monthly", priority: "0.9" },
-  { path: "/blog", changefreq: "weekly", priority: "0.8" },
-  { path: "/privacy-policy", changefreq: "yearly", priority: "0.3" },
-  { path: "/terms", changefreq: "yearly", priority: "0.3" },
-];
-
-// One-line descriptions for llms.txt. Kept separate from src/data/servicePages
+// One-line descriptions for llms.txt: plain statements of what each page
+// covers, not marketing taglines, since a language model reading the file
+// learns nothing from a slogan. Kept separate from src/data/servicePages
 // and src/data/industryPages (which are .ts and import lucide-react icon
 // components) so this plain-JS build script doesn't need a TypeScript loader
-// just to read a title + tagline. Update alongside those files when a page's
+// just to read a title + note. Update alongside those files when a page's
 // title or core pitch changes.
 const SERVICE_LINKS = [
-  { path: "/services/websites", title: "Website Development", note: "Built to convert." },
-  { path: "/services/custom-software-development", title: "Custom Software Development", note: "Built around your workflow." },
-  { path: "/services/mobile-app-development", title: "Mobile App Development", note: "A permanent place on their screen." },
-  { path: "/services/ai-solutions", title: "AI Solutions", note: "Automation with a measurable return." },
-  { path: "/services/cloud-services", title: "Cloud Services", note: "Infrastructure that scales without drama." },
-  { path: "/services/ui-ux-design", title: "UI/UX Design", note: "Interfaces built to convert." },
-  { path: "/services/devops", title: "DevOps", note: "Deployments without the dread." },
-  { path: "/services/it-consulting", title: "IT Consulting", note: "A technology plan tied to business outcomes." },
-  { path: "/services/dedicated-developers", title: "Dedicated Developers", note: "Senior engineers, without the hiring cycle." },
+  { path: "/services/websites", title: "Website Development", note: "Marketing sites, e-commerce stores, and redesigns or migrations of existing sites, plus an admin dashboard for editing content on dynamic builds." },
+  { path: "/services/custom-software-development", title: "Custom Software Development", note: "Software built around your own processes instead of a generic template." },
+  { path: "/services/mobile-app-development", title: "Mobile App Development", note: "Native and cross-platform mobile apps built for offline gaps and low bandwidth." },
+  { path: "/services/ai-solutions", title: "AI Solutions", note: "Chatbots, document parsers, and predictive models that remove a specific manual task." },
+  { path: "/services/cloud-services", title: "Cloud Services", note: "Cloud migration, architecture, and ongoing management on AWS, Azure, and Google Cloud." },
+  { path: "/services/ui-ux-design", title: "UI/UX Design", note: "User research, wireframes, prototypes, and design systems." },
+  { path: "/services/devops", title: "DevOps", note: "CI/CD pipelines, infrastructure as code, and monitoring for your existing stack." },
+  { path: "/services/it-consulting", title: "IT Consulting", note: "Technology audits, roadmaps, and vendor evaluation." },
+  { path: "/services/dedicated-developers", title: "Dedicated Developers", note: "Vetted developers who join your team, without the hiring cycle." },
 ];
 
 const SOLUTION_LINKS = [
-  { path: "/solutions/digital-transformation", title: "Digital Transformation", note: "Modernize without the disruption." },
-  { path: "/solutions/legacy-system-modernization", title: "Legacy System Modernization", note: "Replace what's holding you back, not what works." },
-  { path: "/solutions/erp-systems", title: "Custom ERP Development", note: "One platform for every department." },
-  { path: "/solutions/crm-systems", title: "CRM Systems", note: "One source of truth for every lead." },
-  { path: "/solutions/billing-invoicing", title: "Billing & Invoicing", note: "Payments that accelerate cash flow." },
-  { path: "/solutions/learning-management-systems", title: "Learning Management Systems", note: "Training that scales and tracks itself." },
-  { path: "/solutions/inventory-management", title: "Inventory Management", note: "Real-time stock visibility." },
-  { path: "/solutions/business-intelligence-analytics", title: "Business Intelligence & Analytics", note: "Decisions backed by evidence." },
-  { path: "/solutions/cloud-devops", title: "Cloud & DevOps", note: "Infrastructure and delivery, unified." },
-  { path: "/solutions/social-media-growth", title: "Social Media & Growth", note: "Turn attention into pipeline." },
+  { path: "/solutions/digital-transformation", title: "Digital Transformation", note: "Replacing fragmented tools and manual processes with one connected set of systems." },
+  { path: "/solutions/legacy-system-modernization", title: "Legacy System Modernization", note: "Replacing outdated, unsupported, or fragile systems with a secure, maintainable platform." },
+  { path: "/solutions/erp-systems", title: "Custom ERP Development", note: "A custom ERP that unifies finance, HR, inventory, and operations in one system." },
+  { path: "/solutions/crm-systems", title: "CRM Systems", note: "A custom CRM that tracks every lead and customer, built around your sales process." },
+  { path: "/solutions/billing-invoicing", title: "Billing & Invoicing", note: "Automated invoicing and payment tracking against your own pricing and payment terms." },
+  { path: "/solutions/learning-management-systems", title: "Learning Management Systems", note: "Platforms for delivering, tracking, and certifying training for staff, students, or paying learners." },
+  { path: "/solutions/inventory-management", title: "Inventory Management", note: "Real-time stock levels, movement, and reorder points across locations and sales channels." },
+  { path: "/solutions/business-intelligence-analytics", title: "Business Intelligence & Analytics", note: "Custom dashboards on a unified data layer for real-time operational visibility." },
+  { path: "/solutions/cloud-devops", title: "Cloud & DevOps", note: "Hosting, scaling, security, and automated deployment run as one system." },
+  { path: "/solutions/social-media-growth", title: "Social Media & Growth", note: "Content creation, video production, and paid campaigns tied to measurable growth." },
 ];
 
 const INDUSTRY_LINKS = [
-  { path: "/industries/schools", title: "Schools", note: "Run smoother, enroll faster." },
-  { path: "/industries/colleges", title: "Colleges & Universities", note: "Scale without losing control." },
-  { path: "/industries/hospitals", title: "Hospitals & Clinics", note: "Less admin, better care." },
-  { path: "/industries/manufacturing", title: "Manufacturing", note: "Cut waste, see everything." },
-  { path: "/industries/hotels", title: "Hotels & Resorts", note: "Book direct, keep more margin." },
-  { path: "/industries/restaurants", title: "Restaurants & Cafes", note: "Fill tables, keep the margin." },
-  { path: "/industries/retail", title: "Retail", note: "Sell everywhere, track everything." },
-  { path: "/industries/ngos", title: "NGOs & Nonprofits", note: "More impact, less overhead." },
-  { path: "/industries/real-estate", title: "Real Estate", note: "Turn listings into closings." },
-  { path: "/industries/travel-agencies", title: "Travel Agencies", note: "Convert wanderlust into bookings." },
+  { path: "/industries/schools", title: "Schools", note: "School management systems, LMS, parent portals, online admissions and fee payment, and school websites." },
+  { path: "/industries/colleges", title: "Colleges & Universities", note: "Student information systems, LMS, course and faculty scheduling, and college websites." },
+  { path: "/industries/hospitals", title: "Hospitals & Clinics", note: "Online appointment booking, electronic patient records, billing and insurance workflows, and patient portals." },
+  { path: "/industries/manufacturing", title: "Manufacturing", note: "Inventory and materials tracking, production ERP, supplier and purchase order management, and BI dashboards." },
+  { path: "/industries/hotels", title: "Hotels & Resorts", note: "Direct booking websites, property management systems, digital check-in, and guest CRM." },
+  { path: "/industries/restaurants", title: "Restaurants & Cafes", note: "Direct online ordering, table reservations, kitchen display systems, and customer loyalty CRM." },
+  { path: "/industries/retail", title: "Retail", note: "E-commerce storefronts, unified inventory, POS integration, and sales dashboards." },
+  { path: "/industries/ngos", title: "NGOs & Nonprofits", note: "Donor CRM, online donations, program and beneficiary tracking, and nonprofit websites." },
+  { path: "/industries/real-estate", title: "Real Estate", note: "Property listing websites, real estate CRM, property search alerts, and listing dashboards." },
+  { path: "/industries/travel-agencies", title: "Travel Agencies", note: "Online booking engines, itinerary management, payment and deposit tracking, and travel websites." },
 ];
-
-/** Read .env (if present) without adding a dotenv dependency. */
-function loadEnv() {
-  const env = { ...process.env };
-  const file = resolve(ROOT, ".env");
-  if (existsSync(file)) {
-    for (const line of readFileSync(file, "utf8").split("\n")) {
-      const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/i);
-      if (m && !env[m[1]]) env[m[1]] = m[2].replace(/^["']|["']$/g, "");
-    }
-  }
-  return env;
-}
 
 function xmlEscape(value) {
   return String(value ?? "")
@@ -129,50 +82,23 @@ function xmlEscape(value) {
     .replace(/'/g, "&apos;");
 }
 
-async function fetchPublishedPosts(env) {
-  const url = env.VITE_SUPABASE_URL;
-  const key = env.VITE_SUPABASE_ANON_KEY;
-  if (!url || !key) {
-    console.warn("[feeds] Supabase not configured — emitting static routes only.");
-    return [];
-  }
-  try {
-    const supabase = createClient(url, key);
-    const { data, error } = await supabase
-      .from("blog_posts")
-      .select("slug, title, excerpt, author, published_at, updated_at")
-      .eq("status", "published")
-      .lte("published_at", new Date().toISOString())
-      .order("published_at", { ascending: false });
-    if (error) throw error;
-    return data ?? [];
-  } catch (err) {
-    console.warn("[feeds] Could not load posts:", err.message ?? err);
-    return [];
-  }
-}
-
-function buildSitemap(posts) {
-  // Static marketing pages don't carry their own timestamps, so stamp them with
-  // the build date — every deploy refreshes <lastmod>, which is a legitimate
-  // signal (the page genuinely shipped that day) and nudges re-crawls.
-  const buildDate = new Date().toISOString().slice(0, 10);
+function buildSitemap(posts, caseStudies) {
+  // Static marketing pages carry no reliable modification date, so they get no
+  // <lastmod> at all: stamping every URL with the build date on every deploy
+  // teaches Google to ignore the field. Posts and case studies use their real
+  // updated_at. changefreq/priority are omitted because Google ignores both.
+  const entry = (path, date) => {
+    const lastmod = (date ?? "").slice(0, 10);
+    return (
+      `  <url>\n    <loc>${SITE_URL}${xmlEscape(path)}</loc>\n` +
+      (lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : "") +
+      `  </url>`
+    );
+  };
   const urls = [
-    ...STATIC_ROUTES.map(
-      (r) =>
-        `  <url>\n    <loc>${SITE_URL}${r.path}</loc>\n` +
-        `    <lastmod>${buildDate}</lastmod>\n` +
-        `    <changefreq>${r.changefreq}</changefreq>\n` +
-        `    <priority>${r.priority}</priority>\n  </url>`
-    ),
-    ...posts.map((p) => {
-      const lastmod = (p.updated_at ?? p.published_at ?? "").slice(0, 10);
-      return (
-        `  <url>\n    <loc>${SITE_URL}/blog/${xmlEscape(p.slug)}</loc>\n` +
-        (lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : "") +
-        `    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>`
-      );
-    }),
+    ...STATIC_ROUTES.map((path) => entry(path)),
+    ...caseStudies.map((c) => entry(`/portfolio/${c.slug}`, c.updated_at ?? c.published_at)),
+    ...posts.map((p) => entry(`/blog/${p.slug}`, p.updated_at ?? p.published_at)),
   ];
   return (
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
@@ -192,7 +118,9 @@ function buildRss(posts) {
         `      <title>${xmlEscape(p.title)}</title>\n` +
         `      <link>${link}</link>\n` +
         `      <guid isPermaLink="true">${link}</guid>\n` +
-        (p.author ? `      <author>${xmlEscape(p.author)}</author>\n` : "") +
+        // RSS 2.0 <author> must be an email address; a display name goes in
+        // Dublin Core's dc:creator instead.
+        (p.author ? `      <dc:creator>${xmlEscape(p.author)}</dc:creator>\n` : "") +
         (date ? `      <pubDate>${date}</pubDate>\n` : "") +
         (p.excerpt ? `      <description>${xmlEscape(p.excerpt)}</description>\n` : "") +
         `    </item>`
@@ -202,7 +130,7 @@ function buildRss(posts) {
 
   return (
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
-    `<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n` +
+    `<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">\n` +
     `  <channel>\n` +
     `    <title>${xmlEscape(SITE_NAME)} — Blog</title>\n` +
     `    <link>${SITE_URL}/blog</link>\n` +
@@ -221,7 +149,7 @@ function buildRss(posts) {
  * full JS app the way Googlebot does. Markdown link list, not XML, so it's
  * built separately from the sitemap even though the input data overlaps.
  */
-function buildLlmsTxt(posts) {
+function buildLlmsTxt(posts, caseStudies) {
   const section = (heading, links) =>
     `## ${heading}\n\n` +
     links
@@ -236,6 +164,7 @@ function buildLlmsTxt(posts) {
   // first sentence so llms.txt stays a scannable one-liner per entry.
   const firstSentence = (text) => {
     if (!text) return "";
+    text = text.replace(/\s+/g, " ").trim();
     const match = text.match(/^.*?[.!?](?=\s|$)/);
     return (match ? match[0] : text).trim();
   };
@@ -244,31 +173,60 @@ function buildLlmsTxt(posts) {
     posts.length > 0
       ? section(
           "Blog",
-          posts.slice(0, 20).map((p) => ({
-            path: `/blog/${p.slug}`,
-            title: p.title,
-            note: firstSentence(p.excerpt),
-          }))
+          [
+            { path: "/blog", title: "All posts", note: "Articles on websites, software and business systems in Nepal." },
+            ...posts.slice(0, 20).map((p) => ({
+              path: `/blog/${p.slug}`,
+              title: p.title,
+              note: firstSentence(p.excerpt),
+            })),
+          ]
         )
       : "";
 
+  const portfolioSection = section("Portfolio", [
+    { path: "/portfolio", title: "Portfolio", note: "Case studies of projects we have delivered." },
+    ...caseStudies.map((c) => ({
+      path: `/portfolio/${c.slug}`,
+      title: `${c.client} case study`,
+      note: firstSentence(c.summary),
+    })),
+  ]);
+
+  // Only owner-verified facts belong here: AI assistants quote this file
+  // verbatim. No track-record numbers, seniority or SLA claims.
   return (
     `# ${SITE_NAME}\n\n` +
-    `> ${SITE_NAME} is an IT services agency in Nepal engineering revenue-driving websites, ` +
-    `custom software, and business systems (ERP, CRM, BI) for founders, schools, hospitals, ` +
-    `and enterprises.\n\n` +
-    `Remote-first, serving clients across Nepal. Contact: ${SITE_EMAIL}.\n\n` +
-    section("Services", SERVICE_LINKS) +
+    `> ${SITE_NAME} is a software development and IT services company in Lalitpur, Nepal, ` +
+    `started in 2026. Despite the name it is not an education product: it builds websites, ` +
+    `mobile apps, custom software and business systems (ERP, CRM, billing, inventory, BI) ` +
+    `for businesses in Nepal, including schools and colleges.\n\n` +
+    `Office in Gwarko, Lalitpur, working with clients across Nepal. We sign NDAs before ` +
+    `sensitive discussions, reply within 24 hours of a first message, share a milestone ` +
+    `timeline after the discovery call, and support systems after launch. ` +
+    `Contact: ${SITE_EMAIL}.\n\n` +
+    section("Services", [
+      { path: "/services", title: "All services", note: "Overview of the software, cloud and IT services we offer." },
+      ...SERVICE_LINKS,
+    ]) +
     "\n" +
-    section("Solutions", SOLUTION_LINKS) +
+    section("Solutions", [
+      { path: "/solutions", title: "All solutions", note: "Overview of the business systems we build." },
+      ...SOLUTION_LINKS,
+    ]) +
     "\n" +
-    section("Industries", INDUSTRY_LINKS) +
+    section("Industries", [
+      { path: "/industries", title: "All industries", note: "Overview of the sectors we build software for in Nepal." },
+      ...INDUSTRY_LINKS,
+    ]) +
     "\n" +
     section("Company", [
       { path: "/about", title: "About", note: "Who we are and how we work." },
       { path: "/contact", title: "Contact", note: "Get in touch or book a call." },
       { path: "/", title: "Home", note: "Overview of services and solutions." },
     ]) +
+    "\n" +
+    portfolioSection +
     "\n" +
     (blogSection ? blogSection + "\n" : "") +
     section("Optional", [
@@ -280,19 +238,37 @@ function buildLlmsTxt(posts) {
 
 async function main() {
   const env = loadEnv();
-  const posts = await fetchPublishedPosts(env);
+  const { status, error, posts, caseStudies } = await fetchDynamicContent(env);
 
-  writeFileSync(resolve(PUBLIC_DIR, "sitemap.xml"), buildSitemap(posts), "utf8");
+  if (status !== "ok") {
+    const reason =
+      status === "unconfigured" ? "Supabase keys are not set" : `Supabase query failed: ${error}`;
+    if (IS_CI) {
+      // Fail loudly: deploying a sitemap without the posts and case studies
+      // would drop them from search.
+      throw new Error(`${reason}. Refusing to write feeds without dynamic content.`);
+    }
+    if (status === "failed") {
+      // Keep the last good files rather than overwriting them with a partial set.
+      console.warn(`[feeds] ${reason} — keeping the existing sitemap.xml, rss.xml and llms.txt.`);
+      return;
+    }
+    console.warn(`[feeds] ${reason} — emitting static routes only.`);
+  }
+
+  writeFileSync(resolve(PUBLIC_DIR, "sitemap.xml"), buildSitemap(posts, caseStudies), "utf8");
   writeFileSync(resolve(PUBLIC_DIR, "rss.xml"), buildRss(posts), "utf8");
-  writeFileSync(resolve(PUBLIC_DIR, "llms.txt"), buildLlmsTxt(posts), "utf8");
+  writeFileSync(resolve(PUBLIC_DIR, "llms.txt"), buildLlmsTxt(posts, caseStudies), "utf8");
 
   console.log(
-    `[feeds] Wrote sitemap.xml (${STATIC_ROUTES.length + posts.length} urls), ` +
+    `[feeds] Wrote sitemap.xml (${STATIC_ROUTES.length + caseStudies.length + posts.length} urls), ` +
       `rss.xml (${posts.length} posts), and llms.txt.`
   );
 }
 
 main().catch((err) => {
-  console.error("[feeds] generation failed:", err);
-  process.exit(0); // never block the build over feeds
+  console.error("[feeds] generation failed:", err.message ?? err);
+  // Locally, never block a build over feeds; in CI, a broken feed must stop
+  // the deploy (see the status check above).
+  process.exit(IS_CI ? 1 : 0);
 });

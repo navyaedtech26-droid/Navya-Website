@@ -149,7 +149,7 @@ function Blockquote({ lines }: { lines: string[] }) {
   if (current.length) paras.push(current);
 
   return (
-    <blockquote className="my-6 border-l-4 border-primary/50 bg-mist py-1 pl-5 pr-4">
+    <blockquote className="my-6 border-l-2 border-neutral-900/15 py-1 pl-5 pr-4">
       {paras.map((p, i) => (
         <p key={i} className="my-2 leading-relaxed text-heading/80">
           {renderInline(p.join(" "))}

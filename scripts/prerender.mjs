@@ -13,65 +13,23 @@
  * snapshots the resulting HTML to dist/<route>/index.html. main.tsx detects the
  * baked markup and hydrates it instead of discarding it.
  *
- * Runs as a `postbuild` step. It NEVER fails the build: if Chromium is missing
- * or a route errors, it logs and moves on, leaving the plain SPA shell — the
- * site still works, it just isn't prerendered for that route.
+ * Runs as a `postbuild` step. Locally it never fails the build: if Chromium is
+ * missing or a route errors, it logs and moves on, leaving the plain SPA shell.
+ * In CI (CI=true) a missing Supabase connection or any route that fails to
+ * prerender fails the build, so a deploy can't silently ship unindexable pages.
  *
  *   node scripts/prerender.mjs
  */
 import { createServer } from "node:http";
-import { readFile, writeFile, mkdir } from "node:fs/promises";
-import { existsSync, readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { dirname, resolve, extname } from "node:path";
+import { readFile, writeFile, mkdir, copyFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import { resolve, extname } from "node:path";
+import { ROOT, SITE_URL, STATIC_ROUTES, IS_CI, loadEnv, fetchDynamicContent } from "./routes.mjs";
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const ROOT = resolve(__dirname, "..");
 const DIST = resolve(ROOT, "dist");
-const SITE_URL = "https://navyaedtech.com";
-
-// Public, indexable routes. Admin/legal-form routes are intentionally excluded
-// (they're noindex or behind auth). Blog post routes are discovered from
-// Supabase below when credentials are available.
-const STATIC_ROUTES = [
-  "/",
-  "/services",
-  "/services/websites",
-  "/services/custom-software-development",
-  "/services/mobile-app-development",
-  "/services/ai-solutions",
-  "/services/cloud-services",
-  "/services/ui-ux-design",
-  "/services/devops",
-  "/services/it-consulting",
-  "/services/dedicated-developers",
-  "/solutions/digital-transformation",
-  "/solutions/legacy-system-modernization",
-  "/solutions/erp-systems",
-  "/solutions/crm-systems",
-  "/solutions/billing-invoicing",
-  "/solutions/learning-management-systems",
-  "/solutions/inventory-management",
-  "/solutions/business-intelligence-analytics",
-  "/solutions/cloud-devops",
-  "/solutions/social-media-growth",
-  "/industries",
-  "/industries/schools",
-  "/industries/colleges",
-  "/industries/hospitals",
-  "/industries/manufacturing",
-  "/industries/hotels",
-  "/industries/restaurants",
-  "/industries/retail",
-  "/industries/ngos",
-  "/industries/real-estate",
-  "/industries/travel-agencies",
-  "/about",
-  "/contact",
-  "/blog",
-  "/privacy-policy",
-  "/terms",
-];
+// Untouched SPA shell, saved before "/" is prerendered over index.html. Also
+// GitHub Pages' 404 page (see main()).
+const SHELL = resolve(DIST, "404.html");
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -85,6 +43,8 @@ const MIME = {
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
   ".webp": "image/webp",
+  ".avif": "image/avif",
+  ".mp4": "video/mp4",
   ".ico": "image/x-icon",
   ".woff": "font/woff",
   ".woff2": "font/woff2",
@@ -92,49 +52,16 @@ const MIME = {
   ".txt": "text/plain; charset=utf-8",
 };
 
-/** Read .env (if present) so blog-post prerendering works locally too. */
-function loadEnv() {
-  const env = { ...process.env };
-  const file = resolve(ROOT, ".env");
-  if (existsSync(file)) {
-    for (const line of readFileSync(file, "utf8").split("\n")) {
-      const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/i);
-      if (m && !env[m[1]]) env[m[1]] = m[2].replace(/^["']|["']$/g, "");
-    }
-  }
-  return env;
-}
 
-/** Pull published blog-post slugs so each post page is prerendered too. */
-async function fetchPostRoutes(env) {
-  const url = env.VITE_SUPABASE_URL;
-  const key = env.VITE_SUPABASE_ANON_KEY;
-  if (!url || !key) return [];
-  try {
-    const { createClient } = await import("@supabase/supabase-js");
-    const supabase = createClient(url, key);
-    const { data, error } = await supabase
-      .from("blog_posts")
-      .select("slug")
-      .eq("status", "published")
-      .lte("published_at", new Date().toISOString());
-    if (error) throw error;
-    return (data ?? []).map((p) => `/blog/${p.slug}`);
-  } catch (err) {
-    console.warn("[prerender] Could not load post slugs:", err.message ?? err);
-    return [];
-  }
-}
-
-/** Minimal static file server for dist/, with SPA fallback to index.html. */
+/** Minimal static file server for dist/, with SPA fallback to the shell. */
 function startServer() {
   const server = createServer(async (req, res) => {
     try {
       const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
       let filePath = resolve(DIST, "." + urlPath);
-      // Directory or extensionless path → try index.html / SPA fallback.
-      if (!extname(filePath)) filePath = resolve(DIST, "index.html");
-      if (!existsSync(filePath)) filePath = resolve(DIST, "index.html");
+      // Extensionless path → the pristine shell, so every route renders from
+      // scratch instead of hydrating whatever route was prerendered last.
+      if (!extname(filePath) || !existsSync(filePath)) filePath = SHELL;
       const body = await readFile(filePath);
       res.writeHead(200, {
         "Content-Type": MIME[extname(filePath)] || "application/octet-stream",
@@ -165,7 +92,30 @@ async function main() {
   }
 
   const env = loadEnv();
-  const routes = [...STATIC_ROUTES, ...(await fetchPostRoutes(env))];
+  const dynamic = await fetchDynamicContent(env);
+  if (dynamic.status !== "ok") {
+    const reason =
+      dynamic.status === "unconfigured"
+        ? "Supabase keys are not set"
+        : `Supabase query failed: ${dynamic.error}`;
+    if (IS_CI) throw new Error(`${reason} — blog posts and case studies would not be prerendered.`);
+    console.warn(`[prerender] ${reason} — prerendering static routes only.`);
+  }
+  const routes = [
+    ...STATIC_ROUTES,
+    ...dynamic.caseStudies.map((c) => `/portfolio/${c.slug}`),
+    ...dynamic.posts.map((p) => `/blog/${p.slug}`),
+  ];
+
+  // Keep the untouched SPA shell (empty #root) as 404.html before "/" overwrites
+  // index.html. GitHub Pages serves 404.html, with HTTP 404, for any path that
+  // has no prerendered file: the shell lets the client render the right route
+  // (NotFound sets noindex) instead of hydrating the homepage's markup and
+  // canonical, which a copy of the prerendered index.html would do.
+  // `vite build` empties dist/, so the shell only exists already when this
+  // script is re-run on its own — by then index.html is prerendered, so keep
+  // the existing shell rather than copying the homepage over it.
+  if (!existsSync(SHELL)) await copyFile(resolve(DIST, "index.html"), SHELL);
 
   const { server, port } = await startServer();
   const base = `http://127.0.0.1:${port}`;
@@ -214,6 +164,11 @@ async function main() {
   }
 
   console.log(`[prerender] Prerendered ${ok}/${routes.length} routes.`);
+  if (IS_CI && ok < routes.length) {
+    // A route that silently ships as the empty shell is invisible to crawlers
+    // that don't run JS, so a partial prerender must not deploy.
+    throw new Error(`only ${ok}/${routes.length} routes prerendered`);
+  }
 }
 
 /** Render a single route in `page` and write its snapshot into dist/. */
@@ -225,7 +180,10 @@ async function renderRoute(page, base, route) {
   });
   // Footer is the last thing on every public page — its presence means the
   // route finished rendering rather than still showing the route spinner.
-  await page.waitForSelector("footer", { timeout: 15000 }).catch(() => {});
+  // No footer within the timeout means the route never finished rendering:
+  // throw so the route is retried, then reported as failed, rather than
+  // snapshotting a spinner.
+  await page.waitForSelector("footer", { timeout: 15000 });
 
   // Scroll top→bottom→top so every whileInView reveal block fires its
   // (once-only) entrance animation and settles at opacity:1 before we snapshot;
@@ -273,6 +231,14 @@ async function renderRoute(page, base, route) {
   const outDir = route === "/" ? DIST : resolve(DIST, "." + route);
   await mkdir(outDir, { recursive: true });
   await writeFile(resolve(outDir, "index.html"), html, "utf8");
+
+  // Canonicals and the sitemap use slash-less URLs (/about), but GitHub Pages
+  // answers a bare directory path with a 301 to /about/. A sibling about.html
+  // lets Pages serve /about directly with a 200, so every canonical URL is the
+  // final URL. /about/ still resolves (to index.html, same canonical).
+  if (route !== "/") {
+    await writeFile(resolve(DIST, "." + route + ".html"), html, "utf8");
+  }
 }
 
 /** Smoothly scroll to the bottom of the page in steps, then back to the top. */
@@ -298,5 +264,6 @@ async function autoScroll(page) {
 
 main().catch((err) => {
   console.error("[prerender] failed:", err);
-  process.exit(0); // never block the build over prerendering
+  // Locally, never block the build over prerendering; in CI, fail the deploy.
+  process.exit(IS_CI ? 1 : 0);
 });

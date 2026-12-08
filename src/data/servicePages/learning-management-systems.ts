@@ -1,12 +1,12 @@
-import { GraduationCap, BarChart3, Users, Award, Layers } from "lucide-react";
+import { GraduationCap } from "lucide-react";
 import type { ServicePage } from "@/types";
 
 export const learningManagementSystemsServicePage: ServicePage = {
   slug: "learning-management-systems",
   category: "solution",
   icon: GraduationCap,
-  title: "Learning Management Systems",
-  highlight: "Training That Scales and Tracks Itself",
+  title: "Learning management systems",
+  highlight: "Training that scales and tracks itself",
 
   heroSubtitle:
     "Training delivered over email and shared folders has no record of who actually completed it, or whether it worked. We build learning management systems that deliver, track, and prove training at scale.",
@@ -28,7 +28,7 @@ export const learningManagementSystemsServicePage: ServicePage = {
 
   overview: {
     whatIsIt:
-      "A custom learning management system for delivering, tracking, and certifying training, for employees, students, or paying learners.",
+      "A custom learning management system for delivering, tracking, and certifying training, for employees, students, or paying learners. Navya EdTech builds custom LMS platforms for schools, colleges, and businesses across Nepal.",
     whoNeedsIt:
       "Organizations delivering training through email, shared drives, or in-person sessions with no way to track completion or measure outcomes.",
     businessValue:
@@ -42,8 +42,8 @@ export const learningManagementSystemsServicePage: ServicePage = {
   },
 
   businessProblem: {
-    title: "Why Is Untracked Training a Risk",
-    highlight: "You Only Notice After It Fails?",
+    title: "Why is untracked training a risk you only notice after it fails?",
+    highlight: "",
     intro:
       "Most organizations don't lack training content. They lack a system that proves it was delivered, completed, and actually understood.",
     painPoints: [
@@ -80,89 +80,9 @@ export const learningManagementSystemsServicePage: ServicePage = {
     ],
   },
 
-  businessImpact: {
-    title: "What a Proper LMS",
-    highlight: "Actually Changes?",
-    intro:
-      "A learning management system turns training from a one-off event into a scalable, measurable, auditable process.",
-    points: [
-      {
-        icon: Layers,
-        title: "Training scales without repeating staff time",
-        description:
-          "Self-paced courses let every new hire or student go through the same consistent training without a live session repeated each time.",
-      },
-      {
-        icon: BarChart3,
-        title: "Completion and comprehension become measurable",
-        description:
-          "Built-in assessments and progress tracking show exactly who completed training and how well they understood it, not just that a session happened.",
-      },
-      {
-        icon: Award,
-        title: "Certifications are tracked and never quietly expire",
-        description:
-          "Automated tracking and renewal alerts remove the compliance risk of a certification lapsing unnoticed.",
-      },
-      {
-        icon: Users,
-        title: "Training content becomes a manageable, versioned asset",
-        description:
-          "Centralizing course content in one platform replaces scattered files with a single current version everyone learns from.",
-      },
-    ],
-  },
-
-  roi: {
-    title: "Where Does the Return",
-    highlight: "Actually Come From?",
-    intro:
-      "An LMS's return shows up in reclaimed training-delivery hours and a documented audit trail that protects against compliance risk.",
-    points: [
-      "Reduced repeat-training staff hours. Self-paced courses replace the need to deliver the same live session over and over.",
-      "Lower compliance risk. Automated certification tracking prevents the cost of an expired credential going unnoticed.",
-      "Faster onboarding. New hires or students complete structured training in days, not whatever gap exists until the next live session.",
-      "Measurable training effectiveness. Built-in assessments reveal exactly where knowledge gaps remain, rather than assuming training worked.",
-      "A potential new revenue stream. Valuable internal training content can be packaged and sold to external learners through the same platform.",
-    ],
-  },
-
-  workflow: [
-    {
-      step: "01",
-      title: "Training Needs & Audience Review",
-      description:
-        "We understand who's being trained, on what content, and what proof of completion or certification you actually need.",
-    },
-    {
-      step: "02",
-      title: "Platform & Course Structure Design",
-      description:
-        "We design the course structure, assessment model, and certification logic around your specific training requirements.",
-    },
-    {
-      step: "03",
-      title: "Content Migration & Course Build",
-      description:
-        "We migrate existing training material into structured courses and build out any new content the audit revealed was missing.",
-    },
-    {
-      step: "04",
-      title: "Testing & Pilot Rollout",
-      description:
-        "We pilot the platform with a small group first, refining the experience before a full-scale rollout.",
-    },
-    {
-      step: "05",
-      title: "Full Rollout & Ongoing Support",
-      description:
-        "We roll out to the full audience with training for administrators, and stay on to support new course additions.",
-    },
-  ],
-
   implementation: {
-    title: "What Actually Happens",
-    highlight: "During the Build",
+    title: "What happens during the build",
+    highlight: "",
     intro:
       "No black box. Here's what you're involved in, and what you're handed at the end.",
     deliverables: [
@@ -177,44 +97,26 @@ export const learningManagementSystemsServicePage: ServicePage = {
 
   timeline: [
     {
-      phase: "Needs Assessment",
+      phase: "Needs assessment",
       duration: "3–5 days",
       description: "Training audience, content, and certification requirements review.",
     },
     {
-      phase: "Platform Build",
+      phase: "Platform build",
       duration: "3–6 weeks",
       description: "Course structure, assessments, and certification logic development.",
     },
     {
-      phase: "Content Migration",
+      phase: "Content migration",
       duration: "1–2 weeks",
       description: "Existing training material restructured into the platform.",
     },
     {
-      phase: "Pilot & Full Rollout",
+      phase: "Pilot and full rollout",
       duration: "1–2 weeks",
       description: "Small-group pilot, refinement, then full-scale launch.",
     },
   ],
-
-  technology: [
-    { category: "Core Platform", items: ["Custom LMS architecture", "Course & module builder"] },
-    { category: "Assessment & Tracking", items: ["Quizzes & assessments", "Completion tracking", "Certification management"] },
-    { category: "Delivery", items: ["Video hosting", "Mobile-responsive learning", "SCORM/xAPI support where needed"] },
-  ],
-
-  caseStudy: {
-    illustrative: true,
-    client: "A regional healthcare provider network",
-    industry: "Healthcare",
-    challenge:
-      "Compliance training was delivered through in-person sessions with attendance tracked on paper sign-in sheets, making certification renewals difficult to monitor across multiple sites.",
-    approach:
-      "We built a learning management system with automated certification tracking, self-paced compliance courses, and renewal alerts for administrators.",
-    outcome:
-      "Compliance training now runs consistently across every site with a full digital completion record, and certification renewals are tracked automatically instead of on paper.",
-  },
 
   faqs: [
     {
@@ -245,10 +147,10 @@ export const learningManagementSystemsServicePage: ServicePage = {
   ],
 
   cta: {
-    title: "Ready to Prove Your Training Actually Happened?",
+    title: "Ready to prove your training actually happened?",
     subtitle:
       "Tell us how training is delivered today. We'll show you exactly what a tracked, scalable system would fix.",
-    buttonLabel: "Book a Strategy Call",
+    buttonLabel: "Book a strategy call",
   },
 
   relatedServices: ["custom-software-development", "mobile-app-development"],

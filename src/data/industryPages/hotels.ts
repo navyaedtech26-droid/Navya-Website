@@ -5,15 +5,15 @@ export const hotelsIndustryPage: IndustryPage = {
   slug: "hotels",
   icon: Hotel,
   color: "#FB7185",
-  title: "Hotels & Resorts",
-  highlight: "Book Direct, Keep More Margin",
+  title: "Hotels and resorts",
+  highlight: "Book direct, keep more margin",
 
   heroSubtitle:
-    "Every booking that comes through a third-party OTA instead of your own site hands away commission you didn't have to pay. We build the direct-booking engine and guest systems that keep more of every stay's value with you.",
+    "Every booking that comes through a third-party OTA instead of your own site hands away commission you didn't have to pay. For hotels and resorts in Nepal, we build the direct-booking engine and guest systems that keep more of every stay's value with you.",
 
   heroImage: "/industries section/hotela and resorts.avif",
 
-  seoTitle: "Digital Transformation for Hotels & Resorts in Nepal | Navya EdTech",
+  seoTitle: "Software for Hotels & Resorts in Nepal | Navya EdTech",
   seoDescription:
     "Direct booking engines, reservation systems, and guest platforms for hotels and resorts, reduce OTA commission and keep guests coming back.",
   seoKeywords: [
@@ -28,8 +28,8 @@ export const hotelsIndustryPage: IndustryPage = {
   ],
 
   challenges: {
-    title: "Why Do Hotels Give Away",
-    highlight: "Margin They Don't Have To?",
+    title: "Why do hotels give away margin they don't have to?",
+    highlight: "",
     intro:
       "Most of a hotel's revenue leakage isn't visible on a P&L line. It's baked into commission rates and manual processes nobody's had time to fix.",
     items: [
@@ -62,8 +62,8 @@ export const hotelsIndustryPage: IndustryPage = {
   },
 
   solutions: {
-    title: "Systems That Turn Guests",
-    highlight: "Into Direct Bookings",
+    title: "Systems that turn guests into direct bookings",
+    highlight: "",
     intro:
       "We build the booking, front-desk, and guest experience layer that shifts revenue away from commission-heavy channels and back to you.",
     items: [
@@ -81,13 +81,13 @@ export const hotelsIndustryPage: IndustryPage = {
       },
       {
         icon: ConciergeBell,
-        title: "Digital check-in & guest requests",
+        title: "Digital check-in and guest requests",
         description:
           "Guests check in and submit requests through an app or portal, cutting front-desk queues during peak arrival windows.",
       },
       {
         icon: Bell,
-        title: "Guest retention & CRM",
+        title: "Guest retention and CRM",
         description:
           "Automated post-stay outreach and loyalty offers that bring past guests back to book directly instead of through a third party.",
       },
@@ -95,8 +95,8 @@ export const hotelsIndustryPage: IndustryPage = {
   },
 
   roi: {
-    title: "Where Does the Return",
-    highlight: "Actually Come From?",
+    title: "Where does the return come from?",
+    highlight: "",
     intro:
       "For a hotel, the return is measured in commission avoided, occupancy improved, and repeat bookings recovered, all numbers your revenue team already tracks.",
     points: [
@@ -109,8 +109,8 @@ export const hotelsIndustryPage: IndustryPage = {
   },
 
   features: {
-    title: "What's Inside the",
-    highlight: "Platform?",
+    title: "What's inside the platform?",
+    highlight: "",
     intro: "Every feature is built around a specific point in the guest journey, from search to rebooking.",
     items: [
       {
@@ -120,12 +120,12 @@ export const hotelsIndustryPage: IndustryPage = {
       },
       {
         icon: BarChart3,
-        title: "Channel & rate management",
+        title: "Channel and rate management",
         description: "One dashboard to manage pricing and inventory across OTAs and your direct site.",
       },
       {
         icon: Smartphone,
-        title: "Mobile check-in & guest app",
+        title: "Mobile check-in and guest app",
         description: "Guests check in, request services, and view their stay details from their phone.",
       },
       {
@@ -135,7 +135,7 @@ export const hotelsIndustryPage: IndustryPage = {
       },
       {
         icon: Star,
-        title: "Loyalty & review management",
+        title: "Loyalty and review management",
         description: "Encourage repeat bookings and manage guest reviews from a single system.",
       },
       {
@@ -146,16 +146,6 @@ export const hotelsIndustryPage: IndustryPage = {
     ],
   },
 
-  caseStudy: {
-    illustrative: true,
-    client: "A boutique resort property",
-    challenge:
-      "The majority of bookings arrived through commission-charging OTAs, room inventory was updated manually across channels, and guest requests were handled entirely by phone.",
-    approach:
-      "We built a direct booking website integrated with a property management system for real-time inventory sync, plus a guest app for digital check-in and requests.",
-    outcome:
-      "Direct bookings now make up a meaningfully larger share of total reservations, double-booking incidents dropped to near zero, and front-desk queues shortened noticeably at check-in.",
-  },
 
   faqs: [
     {
@@ -181,9 +171,9 @@ export const hotelsIndustryPage: IndustryPage = {
   ],
 
   cta: {
-    title: "Ready to Stop Paying OTAs for Guests Who'd Book Direct?",
+    title: "Ready to stop paying OTAs for guests who'd book direct?",
     subtitle: "Tell us how bookings, check-in, and guest communication work today. We'll show you exactly where the commission leak is.",
-    buttonLabel: "Book a Strategy Call",
+    buttonLabel: "Book a strategy call",
   },
 
   relatedIndustries: ["restaurants", "travel-agencies"],

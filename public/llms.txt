@@ -1,46 +1,49 @@
 # Navya EdTech
 
-> Navya EdTech is an IT services agency in Nepal engineering revenue-driving websites, custom software, and business systems (ERP, CRM, BI) for founders, schools, hospitals, and enterprises.
+> Navya EdTech is a software development and IT services company in Lalitpur, Nepal, started in 2026. Despite the name it is not an education product: it builds websites, mobile apps, custom software and business systems (ERP, CRM, billing, inventory, BI) for businesses in Nepal, including schools and colleges.
 
-Remote-first, serving clients across Nepal. Contact: navyaedtech26@gmail.com.
+Office in Gwarko, Lalitpur, working with clients across Nepal. We sign NDAs before sensitive discussions, reply within 24 hours of a first message, share a milestone timeline after the discovery call, and support systems after launch. Contact: navyaedtech26@gmail.com.
 
 ## Services
 
-- [Website Development](https://navyaedtech.com/services/websites): Built to convert.
-- [Custom Software Development](https://navyaedtech.com/services/custom-software-development): Built around your workflow.
-- [Mobile App Development](https://navyaedtech.com/services/mobile-app-development): A permanent place on their screen.
-- [AI Solutions](https://navyaedtech.com/services/ai-solutions): Automation with a measurable return.
-- [Cloud Services](https://navyaedtech.com/services/cloud-services): Infrastructure that scales without drama.
-- [UI/UX Design](https://navyaedtech.com/services/ui-ux-design): Interfaces built to convert.
-- [DevOps](https://navyaedtech.com/services/devops): Deployments without the dread.
-- [IT Consulting](https://navyaedtech.com/services/it-consulting): A technology plan tied to business outcomes.
-- [Dedicated Developers](https://navyaedtech.com/services/dedicated-developers): Senior engineers, without the hiring cycle.
+- [All services](https://navyaedtech.com/services): Overview of the software, cloud and IT services we offer.
+- [Website Development](https://navyaedtech.com/services/websites): Marketing sites, e-commerce stores, and redesigns or migrations of existing sites, plus an admin dashboard for editing content on dynamic builds.
+- [Custom Software Development](https://navyaedtech.com/services/custom-software-development): Software built around your own processes instead of a generic template.
+- [Mobile App Development](https://navyaedtech.com/services/mobile-app-development): Native and cross-platform mobile apps built for offline gaps and low bandwidth.
+- [AI Solutions](https://navyaedtech.com/services/ai-solutions): Chatbots, document parsers, and predictive models that remove a specific manual task.
+- [Cloud Services](https://navyaedtech.com/services/cloud-services): Cloud migration, architecture, and ongoing management on AWS, Azure, and Google Cloud.
+- [UI/UX Design](https://navyaedtech.com/services/ui-ux-design): User research, wireframes, prototypes, and design systems.
+- [DevOps](https://navyaedtech.com/services/devops): CI/CD pipelines, infrastructure as code, and monitoring for your existing stack.
+- [IT Consulting](https://navyaedtech.com/services/it-consulting): Technology audits, roadmaps, and vendor evaluation.
+- [Dedicated Developers](https://navyaedtech.com/services/dedicated-developers): Vetted developers who join your team, without the hiring cycle.
 
 ## Solutions
 
-- [Digital Transformation](https://navyaedtech.com/solutions/digital-transformation): Modernize without the disruption.
-- [Legacy System Modernization](https://navyaedtech.com/solutions/legacy-system-modernization): Replace what's holding you back, not what works.
-- [Custom ERP Development](https://navyaedtech.com/solutions/erp-systems): One platform for every department.
-- [CRM Systems](https://navyaedtech.com/solutions/crm-systems): One source of truth for every lead.
-- [Billing & Invoicing](https://navyaedtech.com/solutions/billing-invoicing): Payments that accelerate cash flow.
-- [Learning Management Systems](https://navyaedtech.com/solutions/learning-management-systems): Training that scales and tracks itself.
-- [Inventory Management](https://navyaedtech.com/solutions/inventory-management): Real-time stock visibility.
-- [Business Intelligence & Analytics](https://navyaedtech.com/solutions/business-intelligence-analytics): Decisions backed by evidence.
-- [Cloud & DevOps](https://navyaedtech.com/solutions/cloud-devops): Infrastructure and delivery, unified.
-- [Social Media & Growth](https://navyaedtech.com/solutions/social-media-growth): Turn attention into pipeline.
+- [All solutions](https://navyaedtech.com/solutions): Overview of the business systems we build.
+- [Digital Transformation](https://navyaedtech.com/solutions/digital-transformation): Replacing fragmented tools and manual processes with one connected set of systems.
+- [Legacy System Modernization](https://navyaedtech.com/solutions/legacy-system-modernization): Replacing outdated, unsupported, or fragile systems with a secure, maintainable platform.
+- [Custom ERP Development](https://navyaedtech.com/solutions/erp-systems): A custom ERP that unifies finance, HR, inventory, and operations in one system.
+- [CRM Systems](https://navyaedtech.com/solutions/crm-systems): A custom CRM that tracks every lead and customer, built around your sales process.
+- [Billing & Invoicing](https://navyaedtech.com/solutions/billing-invoicing): Automated invoicing and payment tracking against your own pricing and payment terms.
+- [Learning Management Systems](https://navyaedtech.com/solutions/learning-management-systems): Platforms for delivering, tracking, and certifying training for staff, students, or paying learners.
+- [Inventory Management](https://navyaedtech.com/solutions/inventory-management): Real-time stock levels, movement, and reorder points across locations and sales channels.
+- [Business Intelligence & Analytics](https://navyaedtech.com/solutions/business-intelligence-analytics): Custom dashboards on a unified data layer for real-time operational visibility.
+- [Cloud & DevOps](https://navyaedtech.com/solutions/cloud-devops): Hosting, scaling, security, and automated deployment run as one system.
+- [Social Media & Growth](https://navyaedtech.com/solutions/social-media-growth): Content creation, video production, and paid campaigns tied to measurable growth.
 
 ## Industries
 
-- [Schools](https://navyaedtech.com/industries/schools): Run smoother, enroll faster.
-- [Colleges & Universities](https://navyaedtech.com/industries/colleges): Scale without losing control.
-- [Hospitals & Clinics](https://navyaedtech.com/industries/hospitals): Less admin, better care.
-- [Manufacturing](https://navyaedtech.com/industries/manufacturing): Cut waste, see everything.
-- [Hotels & Resorts](https://navyaedtech.com/industries/hotels): Book direct, keep more margin.
-- [Restaurants & Cafes](https://navyaedtech.com/industries/restaurants): Fill tables, keep the margin.
-- [Retail](https://navyaedtech.com/industries/retail): Sell everywhere, track everything.
-- [NGOs & Nonprofits](https://navyaedtech.com/industries/ngos): More impact, less overhead.
-- [Real Estate](https://navyaedtech.com/industries/real-estate): Turn listings into closings.
-- [Travel Agencies](https://navyaedtech.com/industries/travel-agencies): Convert wanderlust into bookings.
+- [All industries](https://navyaedtech.com/industries): Overview of the sectors we build software for in Nepal.
+- [Schools](https://navyaedtech.com/industries/schools): School management systems, LMS, parent portals, online admissions and fee payment, and school websites.
+- [Colleges & Universities](https://navyaedtech.com/industries/colleges): Student information systems, LMS, course and faculty scheduling, and college websites.
+- [Hospitals & Clinics](https://navyaedtech.com/industries/hospitals): Online appointment booking, electronic patient records, billing and insurance workflows, and patient portals.
+- [Manufacturing](https://navyaedtech.com/industries/manufacturing): Inventory and materials tracking, production ERP, supplier and purchase order management, and BI dashboards.
+- [Hotels & Resorts](https://navyaedtech.com/industries/hotels): Direct booking websites, property management systems, digital check-in, and guest CRM.
+- [Restaurants & Cafes](https://navyaedtech.com/industries/restaurants): Direct online ordering, table reservations, kitchen display systems, and customer loyalty CRM.
+- [Retail](https://navyaedtech.com/industries/retail): E-commerce storefronts, unified inventory, POS integration, and sales dashboards.
+- [NGOs & Nonprofits](https://navyaedtech.com/industries/ngos): Donor CRM, online donations, program and beneficiary tracking, and nonprofit websites.
+- [Real Estate](https://navyaedtech.com/industries/real-estate): Property listing websites, real estate CRM, property search alerts, and listing dashboards.
+- [Travel Agencies](https://navyaedtech.com/industries/travel-agencies): Online booking engines, itinerary management, payment and deposit tracking, and travel websites.
 
 ## Company
 
@@ -48,8 +51,15 @@ Remote-first, serving clients across Nepal. Contact: navyaedtech26@gmail.com.
 - [Contact](https://navyaedtech.com/contact): Get in touch or book a call.
 - [Home](https://navyaedtech.com/): Overview of services and solutions.
 
+## Portfolio
+
+- [Portfolio](https://navyaedtech.com/portfolio): Case studies of projects we have delivered.
+- [Suravi Sanitary Suppliers case study](https://navyaedtech.com/portfolio/suravi-sanitary-suppliers): A full-stack digital storefront and self-serve CMS for an 18-year-old Lalitpur sanitary hardware retailer, built to unify three offerings general hardware distribution, an authorised KENT RO dealership, and two house brands (Suravi Solar, Empire Commode) under one fast, mobile-first site, while routing every inquiry through the WhatsApp-first workflow Nepali customers already use to buy.
+- [Kabita Shooting Studio and Online Store Pvt. Ltd. case study](https://navyaedtech.com/portfolio/kabita-shooting-studio-and-online-store-pvt-ltd): A unified digital platform for a Bhaktapur-based photography and cultural retail studio, combining service booking, an online product store, a media-rich portfolio, and WhatsApp-driven inquiries into one fast, SEO-friendly website.
+
 ## Blog
 
+- [All posts](https://navyaedtech.com/blog): Articles on websites, software and business systems in Nepal.
 - [Digital Transformation in Nepali Schools: Where to Start](https://navyaedtech.com/blog/digital-transformation-in-nepali-schools-where-to-start): Walk into most Nepali schools today and you'll find a familiar scene: attendance registers filled in by hand, fee receipts written on carbon-copy books, and…
 - [Website vs Facebook Page: Which Is Better?](https://navyaedtech.com/blog/website-vs-facebook-page-which-is-better): When you're starting or growing a business, one of the earliest decisions you'll face is where to establish your online presence.
 - [Why Your Business Needs a Fast Website in 2026](https://navyaedtech.com/blog/why-your-business-needs-a-fast-website): Speed is no longer a nice-to-have.

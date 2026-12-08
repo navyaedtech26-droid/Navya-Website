@@ -33,6 +33,7 @@ const ServiceUiUxDesign = lazy(() => import("@/pages/services/UiUxDesign"));
 const ServiceDevOps = lazy(() => import("@/pages/services/DevOps"));
 const ServiceItConsulting = lazy(() => import("@/pages/services/ItConsulting"));
 const ServiceDedicatedDevelopers = lazy(() => import("@/pages/services/DedicatedDevelopers"));
+const Solutions = lazy(() => import("@/pages/Solutions"));
 const SolutionDigitalTransformation = lazy(() => import("@/pages/solutions/DigitalTransformation"));
 const SolutionLegacyModernization = lazy(() => import("@/pages/solutions/LegacySystemModernization"));
 const SolutionErpSystems = lazy(() => import("@/pages/solutions/ErpSystems"));
@@ -202,6 +203,7 @@ export default function App() {
               <Route path="/services/devops" element={<ServiceDevOps />} />
               <Route path="/services/it-consulting" element={<ServiceItConsulting />} />
               <Route path="/services/dedicated-developers" element={<ServiceDedicatedDevelopers />} />
+              <Route path="/solutions" element={<Solutions />} />
               <Route path="/solutions/digital-transformation" element={<SolutionDigitalTransformation />} />
               <Route path="/solutions/legacy-system-modernization" element={<SolutionLegacyModernization />} />
               <Route path="/solutions/erp-systems" element={<SolutionErpSystems />} />

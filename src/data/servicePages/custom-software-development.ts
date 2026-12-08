@@ -1,12 +1,12 @@
-import { Code2, ShieldCheck, Gauge, Layers, PlugZap } from "lucide-react";
+import { Code2 } from "lucide-react";
 import type { ServicePage } from "@/types";
 
 export const customSoftwareDevelopmentServicePage: ServicePage = {
   slug: "custom-software-development",
   category: "service",
   icon: Code2,
-  title: "Custom Software Development",
-  highlight: "Built Around Your Workflow",
+  title: "Custom software development",
+  highlight: "Built around your workflow",
 
   heroSubtitle:
     "Off-the-shelf software makes you adapt your business to its limits. We build the reverse, software shaped exactly around how your team actually works, so the tool disappears and the work just moves faster.",
@@ -27,7 +27,7 @@ export const customSoftwareDevelopmentServicePage: ServicePage = {
 
   overview: {
     whatIsIt:
-      "Software engineered from your actual processes and constraints, not configured from a template that assumes a generic business.",
+      "Software engineered from your actual processes and constraints, not configured from a template that assumes a generic business. Navya EdTech builds it for businesses across Nepal.",
     whoNeedsIt:
       "Businesses whose growth is capped by manual workarounds, spreadsheet chains, or off-the-shelf tools that almost fit but never quite do.",
     businessValue:
@@ -41,8 +41,8 @@ export const customSoftwareDevelopmentServicePage: ServicePage = {
   },
 
   businessProblem: {
-    title: "Why Is Generic Software",
-    highlight: "Quietly Taxing Your Operations?",
+    title: "Why is generic software quietly taxing your operations?",
+    highlight: "",
     intro:
       "Most businesses don't notice the cost of an ill-fitting tool. It shows up as small workarounds, repeated across every team, every day, for years.",
     painPoints: [
@@ -79,89 +79,9 @@ export const customSoftwareDevelopmentServicePage: ServicePage = {
     ],
   },
 
-  businessImpact: {
-    title: "What Purpose-Built Software",
-    highlight: "Actually Changes?",
-    intro:
-      "A system built around your real process removes friction at the exact points your team feels it daily, not the points a vendor's roadmap prioritized.",
-    points: [
-      {
-        icon: Gauge,
-        title: "Work moves at the speed of the process, not the tool",
-        description:
-          "Screens and workflows match how your team actually operates, so tasks that took workarounds now happen in the software directly, faster, with fewer handoffs.",
-      },
-      {
-        icon: Layers,
-        title: "One system replaces a stack of disconnected tools",
-        description:
-          "Data that used to live in five spreadsheets and three logins now lives in one place, so every report and every answer comes from a single source of truth.",
-      },
-      {
-        icon: PlugZap,
-        title: "It plugs into what you already run",
-        description:
-          "Payment gateways, accounting software, and existing databases connect through clean APIs, so the new system extends your operations instead of replacing them wholesale.",
-      },
-      {
-        icon: ShieldCheck,
-        title: "You control the roadmap, not a vendor",
-        description:
-          "Every future change (a new approval rule, a new report, a new integration) is a conversation with your own engineering partner, not a feature request in a public queue.",
-      },
-    ],
-  },
-
-  roi: {
-    title: "Where Does the Return",
-    highlight: "Actually Come From?",
-    intro:
-      "The return on custom software shows up in hours reclaimed and licenses no longer paid, both measurable against your current baseline.",
-    points: [
-      "Lower long-term cost than compounding SaaS subscriptions. You pay once to build the asset instead of forever to rent a partial fit.",
-      "Fewer manual reconciliation hours. One system means data is entered once and trusted everywhere, instead of re-typed across disconnected tools.",
-      "Faster process changes. An operational fix ships in days through your own engineering partner, not months through a vendor's backlog.",
-      "Reduced error rates. Validation and business rules are built into the workflow itself, catching mistakes before they become costly.",
-      "An asset that compounds. The system gets more valuable as it's extended, unlike a subscription that resets to zero the moment you cancel it.",
-    ],
-  },
-
-  workflow: [
-    {
-      step: "01",
-      title: "Process & Systems Audit",
-      description:
-        "We map exactly how your team works today (the tools, the workarounds, the handoffs) before proposing a single screen.",
-    },
-    {
-      step: "02",
-      title: "Architecture & Scope Definition",
-      description:
-        "We define the system's structure, data model, and integrations, scoped against your real constraints, not a generic feature list.",
-    },
-    {
-      step: "03",
-      title: "Iterative Design & Build",
-      description:
-        "We build in reviewable sprints, with working software you can click through and correct at every stage, not a single reveal at the end.",
-    },
-    {
-      step: "04",
-      title: "Integration & Data Migration",
-      description:
-        "Existing records and third-party tools are connected and migrated carefully, so day one runs on real data, not an empty system.",
-    },
-    {
-      step: "05",
-      title: "Launch, Training & Support",
-      description:
-        "We train your team, monitor the first weeks of real usage closely, and stay on to extend the system as your process evolves.",
-    },
-  ],
-
   implementation: {
-    title: "What Actually Happens",
-    highlight: "During the Build",
+    title: "What happens during the build",
+    highlight: "",
     intro:
       "No black box. Here's what you're involved in, and what you walk away owning.",
     deliverables: [
@@ -176,45 +96,26 @@ export const customSoftwareDevelopmentServicePage: ServicePage = {
 
   timeline: [
     {
-      phase: "Discovery & Architecture",
+      phase: "Discovery and architecture",
       duration: "1–2 weeks",
       description: "Process audit, data modeling, and a scoped technical plan.",
     },
     {
-      phase: "Core Build",
+      phase: "Core build",
       duration: "4–10 weeks",
       description: "The primary system, built and reviewed in shippable increments.",
     },
     {
-      phase: "Integration & Migration",
+      phase: "Integration and migration",
       duration: "1–3 weeks",
       description: "Connecting existing tools and moving historical data in safely.",
     },
     {
-      phase: "UAT & Launch",
+      phase: "UAT and launch",
       duration: "1–2 weeks",
       description: "Structured testing against real scenarios, staff training, and go-live.",
     },
   ],
-
-  technology: [
-    { category: "Backend", items: ["Node.js", "PHP", "Python", "PostgreSQL", "MySQL"] },
-    { category: "Frontend", items: ["React", "TypeScript", "Tailwind CSS"] },
-    { category: "Integration", items: ["REST & webhook APIs", "Payment gateways", "Accounting software sync"] },
-    { category: "Infrastructure", items: ["Cloud hosting", "Automated backups", "Role-based access control"] },
-  ],
-
-  caseStudy: {
-    illustrative: true,
-    client: "A regional logistics operator",
-    industry: "Logistics & Distribution",
-    challenge:
-      "Dispatch, driver assignments, and delivery confirmations were coordinated across phone calls and a shared spreadsheet, with no record either side could trust in a dispute.",
-    approach:
-      "We built a dispatch management system tailored to their exact routing rules, with a driver mobile view for real-time delivery confirmation.",
-    outcome:
-      "Dispatch decisions and delivery records now live in one auditable system, replacing phone-call coordination with a process the whole team can see and trust.",
-  },
 
   faqs: [
     {
@@ -245,10 +146,10 @@ export const customSoftwareDevelopmentServicePage: ServicePage = {
   ],
 
   cta: {
-    title: "Ready to Stop Adapting Your Business to Someone Else's Software?",
+    title: "Ready to stop adapting your business to someone else's software?",
     subtitle:
       "Tell us where the workarounds are. We'll show you exactly what a system built around your process would remove.",
-    buttonLabel: "Book a Strategy Call",
+    buttonLabel: "Book a strategy call",
   },
 
   relatedServices: ["dedicated-developers", "it-consulting", "cloud-services"],

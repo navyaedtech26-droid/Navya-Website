@@ -80,6 +80,61 @@ export function plainTextExcerpt(
 }
 
 /**
+ * Fit CMS-authored text (a case-study summary, a post excerpt) into a meta
+ * description: whole sentences up to `maxLen` when the first sentence fits,
+ * otherwise a word-boundary cut with an ellipsis. Search engines truncate
+ * around 155-160 characters, and a cut mid-word reads as broken.
+ */
+export function metaDescription(
+  text: string | null | undefined,
+  maxLen = 160
+): string | null {
+  if (!text) return null;
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (!clean) return null;
+  if (clean.length <= maxLen) return clean;
+  const sentences = clean.match(/[^.!?]+[.!?]+(?=\s|$)/g) ?? [];
+  let out = "";
+  for (const s of sentences) {
+    const next = (out + " " + s.trim()).trim();
+    if (next.length > maxLen) break;
+    out = next;
+  }
+  if (out.length >= 70) return out;
+  return clean.slice(0, maxLen - 1).replace(/\s+\S*$/, "").replace(/[,;:–—-]$/, "") + "…";
+}
+
+/**
+ * Ask an image CDN for a copy sized for where it's shown. Blog covers can be
+ * pasted in as raw Pexels URLs, which serve the full original (one is
+ * 5760x3840) to a ~400px card. Pexels resizes on the fly via query params;
+ * any other URL is returned unchanged.
+ */
+export function sizedImage(url: string, width: number): string {
+  try {
+    const u = new URL(url);
+    if (u.hostname !== "images.pexels.com") return url;
+    if (!u.searchParams.has("w")) {
+      u.searchParams.set("auto", "compress");
+      u.searchParams.set("cs", "tinysrgb");
+      u.searchParams.set("w", String(width));
+    }
+    return u.toString();
+  } catch {
+    return url;
+  }
+}
+
+/**
+ * "<name> | Navya EdTech", dropping the brand suffix when it would push the
+ * title past ~60 characters, the point where Google starts truncating it.
+ */
+export function pageTitle(name: string, brand = "Navya EdTech", maxLen = 60): string {
+  const full = `${name} | ${brand}`;
+  return full.length <= maxLen ? full : name;
+}
+
+/**
  * Render an email address for on-page display so simple bots that regex-scan
  * page text for `user@domain.tld` don't harvest it, while a human can still
  * read (and mentally reassemble) the real address. `mailto:` hrefs are left

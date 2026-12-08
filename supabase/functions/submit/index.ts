@@ -36,8 +36,13 @@ interface ContactPayload {
   name: string;
   email: string;
   phone?: string | null;
+  company?: string | null;
   service?: string | null;
   budget?: string | null;
+  timeline?: string | null;
+  source?: "contact_page" | "consultation_modal" | null;
+  source_page?: string | null;
+  industry?: string | null;
   message: string;
   company_website?: string | null;
 }
@@ -149,17 +154,23 @@ function notifyRecipients(): string[] {
 function renderVisitorConfirmationEmail(data: {
   name: string;
   email: string;
+  company?: string | null;
   service?: string | null;
   budget?: string | null;
+  timeline?: string | null;
   phone?: string | null;
+  source?: string | null;
   message: string;
 }): string {
   const safeName = escapeHtml(data.name);
+  const safeCompany = data.company ? escapeHtml(data.company) : null;
   const safeService = escapeHtml(data.service || "Enterprise Technology Services");
   const safeBudget = escapeHtml(data.budget || "To be discussed");
+  const safeTimeline = data.timeline ? escapeHtml(data.timeline) : null;
   const safePhone = escapeHtml(data.phone || "Not provided");
   const safeEmail = escapeHtml(data.email);
   const safeMessage = escapeHtml(data.message);
+  const isConsultation = data.source === "consultation_modal";
 
   return `<!doctype html>
 <html lang="en">
@@ -189,7 +200,7 @@ function renderVisitorConfirmationEmail(data: {
                     </td>
                     <td align="right">
                       <span style="display:inline-block; padding:6px 14px; font-size:11px; font-weight:700; letter-spacing:0.8px; text-transform:uppercase; color:#1E6BFF; background-color:#EFF6FF; border:1px solid #DBEAFE; border-radius:24px;">
-                        2-Hour Response SLA
+                        24-Hour Response SLA
                       </span>
                     </td>
                   </tr>
@@ -203,7 +214,7 @@ function renderVisitorConfirmationEmail(data: {
                   Thank you for reaching out, ${safeName}!
                 </h1>
                 <p style="margin:12px 0 0 0; font-size:15px; line-height:24px; color:#4A5568;">
-                  We have received your request regarding <strong>${safeService}</strong>. Our enterprise consulting and engineering team has been notified and is reviewing your requirements.
+                  We have received your ${isConsultation ? "consultation request" : "inquiry"} regarding <strong>${safeService}</strong>. Our consulting and engineering team has been notified and will reply within 24 hours.
                 </p>
               </td>
             </tr>
@@ -221,10 +232,26 @@ function renderVisitorConfirmationEmail(data: {
                           <td style="padding:4px 0; color:#64748B; width:130px; font-weight:500;">Service Required:</td>
                           <td style="padding:4px 0; color:#081E4D; font-weight:600;">${safeService}</td>
                         </tr>
+                        ${
+                          safeCompany
+                            ? `<tr>
+                          <td style="padding:4px 0; color:#64748B; font-weight:500;">Company:</td>
+                          <td style="padding:4px 0; color:#081E4D; font-weight:600;">${safeCompany}</td>
+                        </tr>`
+                            : ""
+                        }
                         <tr>
                           <td style="padding:4px 0; color:#64748B; font-weight:500;">Budget Range:</td>
                           <td style="padding:4px 0; color:#081E4D; font-weight:600;">${safeBudget}</td>
                         </tr>
+                        ${
+                          safeTimeline
+                            ? `<tr>
+                          <td style="padding:4px 0; color:#64748B; font-weight:500;">Timeline / Timing:</td>
+                          <td style="padding:4px 0; color:#081E4D; font-weight:600;">${safeTimeline}</td>
+                        </tr>`
+                            : ""
+                        }
                         <tr>
                           <td style="padding:4px 0; color:#64748B; font-weight:500;">Work Email:</td>
                           <td style="padding:4px 0; color:#081E4D; font-weight:600;">${safeEmail}</td>
@@ -299,8 +326,8 @@ function renderVisitorConfirmationEmail(data: {
                     <td>
                       <div style="font-size:13px; font-weight:700; color:#081E4D; margin-bottom:4px;">Navya EdTech</div>
                       <div style="font-size:12px; line-height:18px; color:#64748B;">
-                        Enterprise Software · Digital Transformation · Cloud & AI Solutions<br />
-                        Kathmandu, Nepal &nbsp;|&nbsp; <a href="mailto:hello@navyaedtech.com" style="color:#1E6BFF; text-decoration:none;">hello@navyaedtech.com</a> &nbsp;|&nbsp; <a href="https://navyaedtech.com" target="_blank" style="color:#1E6BFF; text-decoration:none;">navyaedtech.com</a>
+                        Custom Software · Websites &amp; Apps · Cloud &amp; Business Systems<br />
+                        Gwarko, Lalitpur, Nepal &nbsp;|&nbsp; <a href="mailto:navyaedtech26@gmail.com" style="color:#1E6BFF; text-decoration:none;">navyaedtech26@gmail.com</a> &nbsp;|&nbsp; <a href="https://navyaedtech.com" target="_blank" style="color:#1E6BFF; text-decoration:none;">navyaedtech.com</a>
                       </div>
                       <div style="font-size:11px; line-height:16px; color:#94A3B8; margin-top:12px;">
                         &copy; 2026 Navya EdTech. All rights reserved. You are receiving this because you submitted a consultation request on navyaedtech.com.
@@ -324,16 +351,26 @@ function renderVisitorConfirmationEmail(data: {
 function renderTeamNotificationEmail(data: {
   name: string;
   email: string;
+  company?: string | null;
   service?: string | null;
   budget?: string | null;
+  timeline?: string | null;
   phone?: string | null;
+  source?: string | null;
+  source_page?: string | null;
+  industry?: string | null;
   message: string;
 }): string {
   const safeName = escapeHtml(data.name);
+  const safeCompany = escapeHtml(data.company || "Not provided");
   const safeService = escapeHtml(data.service || "Unspecified Service");
   const safeBudget = escapeHtml(data.budget || "Unspecified Budget");
+  const safeTimeline = escapeHtml(data.timeline || "Not specified");
   const safePhone = escapeHtml(data.phone || "Not provided");
   const safeEmail = escapeHtml(data.email);
+  const safeSource = data.source === "consultation_modal" ? "Consultation Popup" : "Contact Form";
+  const safeSourcePage = data.source_page ? escapeHtml(data.source_page) : null;
+  const safeIndustry = data.industry ? escapeHtml(data.industry) : null;
   const safeMessage = escapeHtml(data.message);
   const replySubject = encodeURIComponent(`Re: Consultation inquiry with Navya EdTech (${data.service || "Project"})`);
 
@@ -379,7 +416,7 @@ function renderTeamNotificationEmail(data: {
                   New Consultation Request: ${safeName}
                 </h1>
                 <p style="margin:8px 0 0 0; font-size:14px; line-height:22px; color:#64748B;">
-                  A new client has submitted the contact form on <a href="https://navyaedtech.com" style="color:#1E6BFF; font-weight:600; text-decoration:none;">navyaedtech.com</a>.
+                  Submitted via <strong>${safeSource}</strong>${safeSourcePage ? ` (${safeSourcePage})` : ""} on <a href="https://navyaedtech.com" style="color:#1E6BFF; font-weight:600; text-decoration:none;">navyaedtech.com</a>.
                 </p>
               </td>
             </tr>
@@ -424,9 +461,25 @@ function renderTeamNotificationEmail(data: {
                           </td>
                         </tr>
                         <tr>
+                          <td style="padding:6px 0; color:#64748B; font-weight:500;">Company:</td>
+                          <td style="padding:6px 0; color:#081E4D; font-weight:600;">${safeCompany}</td>
+                        </tr>
+                        <tr>
                           <td style="padding:6px 0; color:#64748B; font-weight:500;">Service Needed:</td>
                           <td style="padding:6px 0; color:#081E4D; font-weight:700;">${safeService}</td>
                         </tr>
+                        <tr>
+                          <td style="padding:6px 0; color:#64748B; font-weight:500;">Timeline / Timing:</td>
+                          <td style="padding:6px 0; color:#081E4D; font-weight:600;">${safeTimeline}</td>
+                        </tr>
+                        ${
+                          safeIndustry
+                            ? `<tr>
+                          <td style="padding:6px 0; color:#64748B; font-weight:500;">Industry Context:</td>
+                          <td style="padding:6px 0; color:#081E4D; font-weight:600;">${safeIndustry}</td>
+                        </tr>`
+                            : ""
+                        }
                         <tr>
                           <td style="padding:6px 0; color:#64748B; font-weight:500;">Budget Range:</td>
                           <td style="padding:6px 0; color:#059669; font-weight:700;">${safeBudget}</td>
@@ -549,11 +602,24 @@ async function handleContact(payload: ContactPayload) {
   const email = payload.email?.trim();
   const message = payload.message?.trim();
   const phone = payload.phone?.trim() || null;
+  const company = payload.company?.trim() || null;
   const service = payload.service?.trim() || null;
   const budget = payload.budget?.trim() || null;
+  const timeline = payload.timeline?.trim() || null;
+  const source = payload.source === "consultation_modal" ? "consultation_modal" : "contact_page";
+  const source_page = payload.source_page?.trim() || null;
+  const industry = payload.industry?.trim() || null;
 
-  if (!name || !email || !message) {
-    return json({ ok: false, error: "Please fill in all required fields." }, 400);
+  if (!name || name.length < 2) {
+    return json({ ok: false, error: "Full Name is compulsory. Please enter your name." }, 400);
+  }
+
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return json({ ok: false, error: "Work Email is compulsory. Please provide a valid email." }, 400);
+  }
+
+  if (!message || message.length < 10) {
+    return json({ ok: false, error: "Project description is required (minimum 10 characters)." }, 400);
   }
 
   const { data, error } = await admin
@@ -562,8 +628,13 @@ async function handleContact(payload: ContactPayload) {
       name,
       email,
       phone,
+      company,
       service,
       budget,
+      timeline,
+      source,
+      source_page,
+      industry,
       message,
       status: "new",
     })
@@ -584,13 +655,18 @@ async function handleContact(payload: ContactPayload) {
       sendEmail({
         to,
         replyTo: email,
-        subject: `New Lead: ${name} (${service || "Consultation"})`,
+        subject: `${source === "consultation_modal" ? "New Consultation" : "New Lead"}: ${name} (${service || "Consultation"})`,
         html: renderTeamNotificationEmail({
           name,
           email,
           phone,
+          company,
           service,
           budget,
+          timeline,
+          source,
+          source_page,
+          industry,
           message,
         }),
       })
@@ -607,8 +683,11 @@ async function handleContact(payload: ContactPayload) {
           name,
           email,
           phone,
+          company,
           service,
           budget,
+          timeline,
+          source,
           message,
         }),
       })

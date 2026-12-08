@@ -1,12 +1,12 @@
-import { Rocket, RefreshCw, Layers, Wallet, Users } from "lucide-react";
+import { Rocket } from "lucide-react";
 import type { ServicePage } from "@/types";
 
 export const digitalTransformationServicePage: ServicePage = {
   slug: "digital-transformation",
   category: "solution",
   icon: Rocket,
-  title: "Digital Transformation",
-  highlight: "Modernize Without the Disruption",
+  title: "Digital transformation",
+  highlight: "Modernize without the disruption",
 
   heroSubtitle:
     "Legacy systems don't fail all at once. They fail quietly, one manual workaround at a time, until the whole operation is held together by institutional memory. We modernize the core of the business without stopping it mid-operation.",
@@ -27,7 +27,7 @@ export const digitalTransformationServicePage: ServicePage = {
 
   overview: {
     whatIsIt:
-      "A structured modernization of the systems and processes your operations actually run on, replacing fragmented tools with one coherent digital layer.",
+      "A structured modernization of the systems and processes your operations actually run on, replacing fragmented tools with one coherent digital layer. Navya EdTech plans and delivers it for businesses across Nepal.",
     whoNeedsIt:
       "Established businesses whose operations have grown faster than their systems, leaving departments running on disconnected spreadsheets, legacy software, and manual handoffs.",
     businessValue:
@@ -41,8 +41,8 @@ export const digitalTransformationServicePage: ServicePage = {
   },
 
   businessProblem: {
-    title: "Why Are Legacy Operations",
-    highlight: "Quietly Capping What's Possible?",
+    title: "Why are legacy operations quietly capping what's possible?",
+    highlight: "",
     intro:
       "Most businesses don't decide to run on fragmented systems. It happens gradually, one urgent fix at a time, until modernizing feels too risky to attempt.",
     painPoints: [
@@ -79,89 +79,9 @@ export const digitalTransformationServicePage: ServicePage = {
     ],
   },
 
-  businessImpact: {
-    title: "What a Structured Transformation",
-    highlight: "Actually Changes?",
-    intro:
-      "Digital transformation done in phases changes how the business runs day to day, not just the technology underneath it.",
-    points: [
-      {
-        icon: Layers,
-        title: "Departments finally share one source of truth",
-        description:
-          "A unified system replaces the reconciliation work between disconnected tools, so every team is working from the same accurate data.",
-      },
-      {
-        icon: Users,
-        title: "Operations stop depending on any one person",
-        description:
-          "Processes get encoded into the system itself, so institutional knowledge becomes documented workflow instead of a risk tied to one employee.",
-      },
-      {
-        icon: Wallet,
-        title: "Licensing and maintenance costs consolidate",
-        description:
-          "Replacing a patchwork of point solutions with a unified platform typically reduces the total software spend, not just the operational friction.",
-      },
-      {
-        icon: RefreshCw,
-        title: "Leadership gets real-time visibility",
-        description:
-          "Dashboards pulling from one unified system replace the manual, stale reporting that used to take days to assemble.",
-      },
-    ],
-  },
-
-  roi: {
-    title: "Where Does the Return",
-    highlight: "Actually Come From?",
-    intro:
-      "Transformation's return shows up in reduced manual reconciliation hours, consolidated software spend, and decisions made on current data instead of week-old numbers.",
-    points: [
-      "Fewer reconciliation hours. A unified data layer removes the manual cross-checking that fragmented systems currently require.",
-      "Lower total software cost. Consolidating point solutions into one platform typically reduces combined licensing spend.",
-      "Reduced key-person risk. Documented, system-encoded processes stop depending on any single employee's institutional knowledge.",
-      "Faster, more confident decisions. Real-time dashboards replace reporting that used to take days to manually assemble.",
-      "Lower long-term security risk. Retiring unsupported legacy software removes a growing and often invisible liability.",
-    ],
-  },
-
-  workflow: [
-    {
-      step: "01",
-      title: "Operational & Systems Audit",
-      description:
-        "We map every system currently in use, how data moves between them, and where the manual gaps actually are.",
-    },
-    {
-      step: "02",
-      title: "Phased Transformation Roadmap",
-      description:
-        "We design a staged modernization plan that prioritizes the highest-friction gaps first, so value shows up early, not only at the end.",
-    },
-    {
-      step: "03",
-      title: "System Consolidation & Build",
-      description:
-        "We build or integrate the unified systems needed, migrating data carefully at each phase rather than in one high-risk cutover.",
-    },
-    {
-      step: "04",
-      title: "Change Management & Training",
-      description:
-        "We support your team through the transition with training and documentation, since a modernization only works if people actually adopt it.",
-    },
-    {
-      step: "05",
-      title: "Continuous Optimization",
-      description:
-        "After each phase, we review real usage and refine the system, treating transformation as an ongoing process rather than a single project.",
-    },
-  ],
-
   implementation: {
-    title: "What Actually Happens",
-    highlight: "During the Transformation",
+    title: "What happens during the transformation",
+    highlight: "",
     intro:
       "No black box. Here's what you're involved in, and what a phased modernization actually looks like.",
     deliverables: [
@@ -176,17 +96,17 @@ export const digitalTransformationServicePage: ServicePage = {
 
   timeline: [
     {
-      phase: "Audit & Roadmap",
+      phase: "Audit and roadmap",
       duration: "2–3 weeks",
       description: "Full systems audit and a prioritized, phased transformation plan.",
     },
     {
-      phase: "Phase One Build",
+      phase: "Phase one build",
       duration: "4–8 weeks",
       description: "The highest-impact system consolidation, built and rolled out first.",
     },
     {
-      phase: "Subsequent Phases",
+      phase: "Subsequent phases",
       duration: "Ongoing",
       description: "Additional phases executed on the agreed roadmap timeline.",
     },
@@ -196,24 +116,6 @@ export const digitalTransformationServicePage: ServicePage = {
       description: "Continuous review and refinement based on real usage data.",
     },
   ],
-
-  technology: [
-    { category: "Integration", items: ["API-based system integration", "Data migration tooling", "Middleware & sync layers"] },
-    { category: "Core Systems", items: ["Custom ERP/CRM platforms", "Unified reporting dashboards"] },
-    { category: "Infrastructure", items: ["Cloud hosting", "Automated backups", "Role-based access control"] },
-  ],
-
-  caseStudy: {
-    illustrative: true,
-    client: "A multi-branch distribution business",
-    industry: "Distribution & Wholesale",
-    challenge:
-      "Each branch tracked inventory and sales in its own spreadsheet, with head office reconciling numbers manually every month and no real-time view of stock across locations.",
-    approach:
-      "We ran a phased transformation, starting with a unified inventory system across branches, then layering in centralized sales reporting and finance integration.",
-    outcome:
-      "Head office now has real-time visibility across every branch, monthly manual reconciliation has been eliminated, and each phase shipped without disrupting daily branch operations.",
-  },
 
   faqs: [
     {
@@ -244,10 +146,10 @@ export const digitalTransformationServicePage: ServicePage = {
   ],
 
   cta: {
-    title: "Ready to Modernize Without Stopping the Business?",
+    title: "Ready to modernize without stopping the business?",
     subtitle:
       "Tell us where your systems feel most fragmented. We'll show you exactly what a phased transformation would prioritize first.",
-    buttonLabel: "Book a Strategy Call",
+    buttonLabel: "Book a strategy call",
   },
 
   relatedServices: ["custom-software-development", "it-consulting", "cloud-services"],

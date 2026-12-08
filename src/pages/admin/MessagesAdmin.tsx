@@ -33,6 +33,7 @@ import { useToast } from "@/components/common/Toast";
 import { formatDate, cn } from "@/lib/utils";
 
 type Filter = "all" | ContactStatus;
+type SourceFilter = "all" | "contact_page" | "consultation_modal";
 
 const FILTERS: { key: Filter; label: string }[] = [
   { key: "all", label: "All" },
@@ -41,12 +42,25 @@ const FILTERS: { key: Filter; label: string }[] = [
   { key: "archived", label: "Archived" },
 ];
 
+const SOURCE_FILTERS: { key: SourceFilter; label: string }[] = [
+  { key: "all", label: "All sources" },
+  { key: "consultation_modal", label: "Consultation" },
+  { key: "contact_page", label: "Contact form" },
+];
+
+function resolveSource(m: ContactSubmissionRow): "contact_page" | "consultation_modal" {
+  if (m.source === "consultation_modal") return "consultation_modal";
+  if (m.message.includes("Source: Navbar Consultation Modal")) return "consultation_modal";
+  return "contact_page";
+}
+
 export default function MessagesAdmin() {
   const toast = useToast();
   const [items, setItems] = useState<ContactSubmissionRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [filter, setFilter] = useState<Filter>("all");
+  const [sourceFilter, setSourceFilter] = useState<SourceFilter>("all");
 
   const [open, setOpen] = useState<ContactSubmissionRow | null>(null);
   const [deleting, setDeleting] = useState<ContactSubmissionRow | null>(null);
@@ -62,13 +76,24 @@ export default function MessagesAdmin() {
   }, []);
 
   const visible = useMemo(
-    () => (filter === "all" ? items : items.filter((m) => m.status === filter)),
-    [items, filter]
+    () =>
+      items.filter((m) => {
+        if (filter !== "all" && m.status !== filter) return false;
+        if (sourceFilter !== "all" && resolveSource(m) !== sourceFilter) return false;
+        return true;
+      }),
+    [items, filter, sourceFilter]
   );
 
   const counts = useMemo(() => {
     const c = { all: items.length, new: 0, read: 0, archived: 0 } as Record<Filter, number>;
     for (const m of items) c[m.status] += 1;
+    return c;
+  }, [items]);
+
+  const sourceCounts = useMemo(() => {
+    const c = { all: items.length, contact_page: 0, consultation_modal: 0 } as Record<SourceFilter, number>;
+    for (const m of items) c[resolveSource(m)] += 1;
     return c;
   }, [items]);
 
@@ -124,28 +149,50 @@ export default function MessagesAdmin() {
     <div className="space-y-8">
       <PageHeader
         title="Messages"
-        subtitle="Submissions from the public contact form."
+        subtitle="Submissions from the public contact form and consultation popup."
       />
 
       {error && <Alert kind="error">{error}</Alert>}
 
       {/* Filter tabs */}
-      <div className="flex flex-wrap gap-2">
-        {FILTERS.map((f) => (
-          <button
-            key={f.key}
-            onClick={() => setFilter(f.key)}
-            className={cn(
-              "rounded-[3px] border px-3.5 py-2 text-sm font-medium transition-colors",
-              filter === f.key
-                ? "border-[#007bff] bg-[#e7f1ff] text-[#007bff]"
-                : "border-[#ced4da] text-[#495057] hover:bg-[#f4f6f9]"
-            )}
-          >
-            {f.label}
-            <span className="ml-2 text-xs text-[#6c757d]">{counts[f.key]}</span>
-          </button>
-        ))}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap gap-2">
+          {FILTERS.map((f) => (
+            <button
+              key={f.key}
+              onClick={() => setFilter(f.key)}
+              className={cn(
+                "rounded-[3px] border px-3.5 py-2 text-sm font-medium transition-colors",
+                filter === f.key
+                  ? "border-[#007bff] bg-[#e7f1ff] text-[#007bff]"
+                  : "border-[#ced4da] text-[#495057] hover:bg-[#f4f6f9]"
+              )}
+            >
+              {f.label}
+              <span className="ml-2 text-xs text-[#6c757d]">{counts[f.key]}</span>
+            </button>
+          ))}
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          {SOURCE_FILTERS.map((sf) => (
+            <button
+              key={sf.key}
+              onClick={() => setSourceFilter(sf.key)}
+              className={cn(
+                "rounded-[3px] border px-3 py-1.5 text-xs font-medium transition-colors",
+                sourceFilter === sf.key
+                  ? "border-[#081E4D] bg-[#081E4D] text-white"
+                  : "border-[#ced4da] text-[#495057] hover:bg-[#f4f6f9]"
+              )}
+            >
+              {sf.label}
+              <span className={cn("ml-1.5", sourceFilter === sf.key ? "text-white/75" : "text-[#6c757d]")}>
+                {sourceCounts[sf.key]}
+              </span>
+            </button>
+          ))}
+        </div>
       </div>
 
       {loading ? (
@@ -171,12 +218,14 @@ export default function MessagesAdmin() {
                   onClick={() => openMessage(m)}
                   className="min-w-0 flex-1 text-left"
                 >
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <p className="truncate text-sm font-semibold text-[#212529]">{m.name}</p>
                     <StatusBadge status={m.status} />
+                    <SourceBadge source={resolveSource(m)} />
                   </div>
                   <p className="truncate text-xs text-[#6c757d]">
                     {m.email}
+                    {m.company ? ` · ${m.company}` : ""}
                     {m.service ? ` · ${m.service}` : ""}
                   </p>
                   <p className="mt-1.5 line-clamp-2 text-sm text-[#495057]">{m.message}</p>
@@ -234,16 +283,23 @@ export default function MessagesAdmin() {
                   {open.email}
                 </a>
               </div>
-              <StatusBadge status={open.status} />
+              <div className="flex items-center gap-2">
+                <SourceBadge source={resolveSource(open)} />
+                <StatusBadge status={open.status} />
+              </div>
             </div>
 
-            <dl className="grid grid-cols-2 gap-3 rounded-[3px] border border-[#dee2e6] bg-[#f4f6f9] p-4 text-sm">
+            <dl className="grid grid-cols-2 gap-3 rounded-[3px] border border-[#dee2e6] bg-[#f4f6f9] p-4 text-sm sm:grid-cols-3">
               <Detail label="Phone" icon={<Phone size={13} />}>
                 {open.phone || "N/A"}
               </Detail>
+              <Detail label="Company">{open.company || "N/A"}</Detail>
               <Detail label="Received">{formatDate(open.created_at)}</Detail>
               <Detail label="Service">{open.service || "N/A"}</Detail>
+              <Detail label="Timeline / Timing">{open.timeline || "N/A"}</Detail>
               <Detail label="Budget">{open.budget || "N/A"}</Detail>
+              {open.source_page && <Detail label="Submitted from">{open.source_page}</Detail>}
+              {open.industry && <Detail label="Industry context">{open.industry}</Detail>}
             </dl>
 
             <div>
@@ -297,6 +353,11 @@ function StatusBadge({ status }: { status: ContactStatus }) {
   if (status === "new") return <Badge tone="green">New</Badge>;
   if (status === "archived") return <Badge tone="neutral">Archived</Badge>;
   return <Badge tone="amber">Read</Badge>;
+}
+
+function SourceBadge({ source }: { source: "contact_page" | "consultation_modal" }) {
+  if (source === "consultation_modal") return <Badge tone="blue">Consultation</Badge>;
+  return <Badge tone="neutral">Contact form</Badge>;
 }
 
 function Detail({

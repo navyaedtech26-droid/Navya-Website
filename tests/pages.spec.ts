@@ -10,7 +10,7 @@ const routes: { path: string; title: RegExp }[] = [
   { path: '/about', title: /About \| Navya EdTech/ },
   { path: '/services', title: /Custom Software & Enterprise Solutions in Nepal \| Navya EdTech/ },
   { path: '/blog', title: /Insights \| Navya EdTech/ },
-  { path: '/contact', title: /Enterprise Consultation \| Navya EdTech/ },
+  { path: '/contact', title: /Contact \| Navya EdTech/ },
   { path: '/share-your-story', title: /Share Your Story \| Navya EdTech/ },
   { path: '/privacy-policy', title: /Privacy Policy \| Navya EdTech/ },
   { path: '/terms', title: /Terms of Service \| Navya EdTech/ },

@@ -1,19 +1,24 @@
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useMemo, useState } from "react";
+import { motion } from "framer-motion";
 import Container from "@/components/common/Container";
+import { sectionY } from "@/components/common/SplitSection";
+import { Skeleton, SkeletonGroup } from "@/components/common/Skeleton";
+import { cn } from "@/lib/utils";
+import { fadeUp, staggerContainer } from "@/lib/animations";
 import CaseStudyCard from "./CaseStudyCard";
 import { getPublishedCaseStudies, type CaseStudy } from "@/services/caseStudies";
 
+// Candidate filters. Only the ones that actually narrow the list are shown
+// (see `useFilters`), so the bar grows on its own as more work is published.
 const FILTERS = [
-  "All",
-  "Web Development",
-  "Mobile Apps",
-  "AI Solutions",
+  "Web development",
+  "Mobile apps",
+  "AI solutions",
   "Cloud",
   "ERP",
   "CRM",
   "UI/UX",
-  "Digital Transformation",
+  "Digital transformation",
   "SaaS",
   "Healthcare",
   "Education",
@@ -22,159 +27,102 @@ const FILTERS = [
   "Manufacturing",
 ];
 
+/** Free-text match, since case studies aren't tagged against this exact list. */
+function matches(study: CaseStudy, filter: string) {
+  const text = [study.category, study.industry, study.tags.join(" "), study.summary, study.challenge, study.solution_short]
+    .join(" ")
+    .toLowerCase();
+  const term = filter.toLowerCase();
+  if (term === "web development" && /website|react|next\.js/.test(text)) return true;
+  if (term === "cloud" && /aws|azure|cloud/.test(text)) return true;
+  return text.includes(term);
+}
+
+/** Filters that match some projects but not all of them; empty when fewer than two qualify. */
+function useFilters(studies: CaseStudy[]) {
+  return useMemo(() => {
+    const useful = FILTERS.filter((f) => {
+      const n = studies.filter((s) => matches(s, f)).length;
+      return n > 0 && n < studies.length;
+    });
+    return useful.length >= 2 ? useful : [];
+  }, [studies]);
+}
+
 export default function CaseStudyGrid() {
-  const [activeFilter, setActiveFilter] = useState("All");
-  const [caseStudies, setCaseStudies] = useState<CaseStudy[]>([]);
+  const [active, setActive] = useState<string | null>(null);
+  const [studies, setStudies] = useState<CaseStudy[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    async function load() {
-      const data = await getPublishedCaseStudies(50);
-      setCaseStudies(data);
+    getPublishedCaseStudies(50).then((data) => {
+      setStudies(data);
       setLoading(false);
-    }
-    load();
+    });
   }, []);
 
-  // A robust text-matching approach to filtering, since the case study data 
-  // might not have explicit tags for every single one of these enterprise filters.
-  const filteredStudies = caseStudies.filter((study) => {
-    if (activeFilter === "All") return true;
-
-    const searchString = `
-      ${study.category} 
-      ${study.industry} 
-      ${study.tags.join(" ")} 
-      ${study.summary} 
-      ${study.challenge} 
-      ${study.solution_short}
-    `.toLowerCase();
-
-    const term = activeFilter.toLowerCase();
-
-    // Some specific mapping aliases for broad terms
-    if (term === "web development" && (searchString.includes("website") || searchString.includes("react") || searchString.includes("next.js"))) return true;
-    if (term === "cloud" && (searchString.includes("aws") || searchString.includes("azure") || searchString.includes("cloud"))) return true;
-
-    return searchString.includes(term);
-  });
+  const filters = useFilters(studies);
+  const visible = active ? studies.filter((s) => matches(s, active)) : studies;
 
   return (
-    <section id="case-studies-grid" className="py-24 lg:py-32 bg-mist overflow-hidden">
+    <section id="case-studies-grid" className={cn("relative bg-paper", sectionY)}>
       <Container>
-        <div className="text-center max-w-3xl mx-auto mb-12 lg:mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand/5 px-4 py-2 text-sm font-semibold text-brand mb-6 shadow-sm backdrop-blur-md"
-          >
-            Proven Results
-          </motion.div>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="font-display text-4xl sm:text-5xl font-extrabold text-heading tracking-tight mb-6"
-          >
-            Featured Case Studies
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="text-lg text-faint leading-relaxed"
-          >
-            Discover how we've helped global enterprises and disruptive startups overcome complex technical challenges and achieve measurable business impact.
-          </motion.p>
-        </div>
-
-        {/* Filter Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
-          className="mb-16 lg:mb-24 flex flex-wrap justify-center gap-3 max-w-5xl mx-auto"
-        >
-          {FILTERS.map((filter) => {
-            const isActive = activeFilter === filter;
-            return (
-              <button
-                key={filter}
-                onClick={() => setActiveFilter(filter)}
-                className={`relative px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 ease-out overflow-hidden shadow-sm ${isActive
-                    ? "text-white shadow-primary-sm"
-                    : "bg-white text-faint border border-line hover:border-brand/50 hover:text-heading"
-                  }`}
-              >
-                {isActive && (
-                  <motion.div
-                    layoutId="activeFilterBg"
-                    className="absolute inset-0 bg-primary"
-                    initial={false}
-                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                  />
-                )}
-                <span className="relative z-10">{filter}</span>
-              </button>
-            );
-          })}
-        </motion.div>
-
-        {/* Case Studies Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10 relative min-h-[500px]">
-          {loading ? (
-            <div className="col-span-full flex justify-center py-20 text-faint">
-              <span className="animate-pulse">Loading case studies...</span>
-            </div>
-          ) : (
-            <AnimatePresence mode="popLayout">
-              {filteredStudies.length > 0 ? (
-                filteredStudies.map((study, idx) => (
-                  <motion.div
-                    key={study.id || study.client}
-                    layout
-                    initial={{ opacity: 0, scale: 0.95, y: 20 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                    transition={{
-                      duration: 0.5,
-                      type: "spring",
-                      stiffness: 300,
-                      damping: 30
-                    }}
-                  >
-                    <CaseStudyCard study={study} index={idx} />
-                  </motion.div>
-                ))
-              ) : (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  className="col-span-full w-full flex flex-col items-center justify-center py-20 text-center bg-white rounded-3xl border border-line border-dashed"
+        {filters.length > 0 && (
+          <div role="group" aria-label="Filter projects" className="mb-10 flex flex-wrap gap-2">
+            {[null, ...filters].map((f) => {
+              const isActive = active === f;
+              return (
+                <button
+                  key={f ?? "all"}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => setActive(f)}
+                  className={cn(
+                    "h-9 rounded-lg border px-3 text-sm transition-colors duration-fast ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                    isActive
+                      ? "border-primary bg-primary text-white"
+                      : "border-neutral-900/[0.08] bg-paper text-heading hover:bg-neutral-50"
+                  )}
                 >
-                  <div className="w-16 h-16 bg-slate-50 rounded-2xl flex items-center justify-center mb-4 border border-line">
-                    <span className="text-2xl">🔍</span>
-                  </div>
-                  <h3 className="text-xl font-bold text-heading mb-2">No Case Studies Found</h3>
-                  <p className="text-faint max-w-md">
-                    We're currently documenting our work in the <strong>{activeFilter}</strong> sector. Check back soon or contact us to see relevant examples.
-                  </p>
-                  <button
-                    onClick={() => setActiveFilter("All")}
-                    className="mt-6 font-semibold text-brand hover:text-brand-light transition-colors"
-                  >
-                    Clear filters
-                  </button>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          )}
-        </div>
+                  {f ?? "All"}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {loading ? (
+          <SkeletonGroup label="Loading projects" className="grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+            {[0, 1, 2].map((i) => (
+              <div key={i} className="space-y-4">
+                <Skeleton className="aspect-[16/10] w-full rounded-2xl" />
+                <Skeleton className="h-4 w-32" />
+                <Skeleton className="h-6 w-2/3" />
+                <Skeleton className="h-4 w-full" />
+              </div>
+            ))}
+          </SkeletonGroup>
+        ) : visible.length > 0 ? (
+          <motion.ul
+            key={active ?? "all"}
+            variants={staggerContainer(0.05)}
+            initial="hidden"
+            animate="visible"
+            className={cn(
+              "grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2",
+              // Two columns until there are enough projects to fill three.
+              visible.length >= 3 && "lg:grid-cols-3"
+            )}
+          >
+            {visible.map((study, idx) => (
+              <motion.li key={study.id || study.slug} variants={fadeUp}>
+                <CaseStudyCard study={study} index={idx} />
+              </motion.li>
+            ))}
+          </motion.ul>
+        ) : (
+          <p className="text-base text-faint">No published projects yet. Check back soon</p>
+        )}
       </Container>
     </section>
   );

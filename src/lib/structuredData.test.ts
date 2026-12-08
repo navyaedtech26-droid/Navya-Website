@@ -161,3 +161,14 @@ describe("breadcrumbSchema", () => {
     expect(schema.itemListElement[1].item).toBe(`${SITE_URL}/blog`);
   });
 });
+
+describe("serviceListSchema with paths", () => {
+  it("links each entry to its detail page's Service @id", () => {
+    const schema = serviceListSchema([
+      { title: "ERP", description: "One platform", path: "/solutions/erp-systems" },
+    ]);
+    const item = schema.itemListElement[0].item as Record<string, unknown>;
+    expect(item["@id"]).toBe(serviceSchema({ title: "ERP", description: "x", path: "/solutions/erp-systems" })["@id"]);
+    expect(item.url).toBe(`${SITE_URL}/solutions/erp-systems`);
+  });
+});

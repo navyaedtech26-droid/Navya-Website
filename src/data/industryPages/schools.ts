@@ -6,14 +6,14 @@ export const schoolsIndustryPage: IndustryPage = {
   icon: School,
   color: "#38BDF8",
   title: "Schools",
-  highlight: "Run Smoother, Enroll Faster",
+  highlight: "Run smoother, enroll faster",
 
   heroSubtitle:
-    "Between admissions, attendance, fees, and parent communication, most school offices run on spreadsheets, paper registers, and phone calls. We replace the manual layer with software built around your academic calendar.",
+    "Between admissions, attendance, fees, and parent communication, most school offices run on spreadsheets, paper registers, and phone calls. We replace the manual layer for schools in Nepal with software built around your academic calendar.",
 
   heroImage: "/industries section/education.avif",
 
-  seoTitle: "Digital Transformation for Schools in Nepal | Navya EdTech",
+  seoTitle: "Software for Schools in Nepal | Navya EdTech",
   seoDescription:
     "School management systems, admissions websites, and parent communication platforms for K-12 schools, cut admin hours, enroll faster.",
   seoKeywords: [
@@ -32,8 +32,8 @@ export const schoolsIndustryPage: IndustryPage = {
   ],
 
   challenges: {
-    title: "Where Does School Admin",
-    highlight: "Quietly Break Down?",
+    title: "Where does school admin quietly break down?",
+    highlight: "",
     intro:
       "Most schools don't lack effort. They lack systems. The same problems repeat every term because the tools weren't built for a school's rhythm.",
     items: [
@@ -66,8 +66,8 @@ export const schoolsIndustryPage: IndustryPage = {
   },
 
   solutions: {
-    title: "A Digital Layer Built",
-    highlight: "Around the School Calendar",
+    title: "A digital layer built around the school calendar",
+    highlight: "",
     intro:
       "We don't sell generic software. We build or configure the specific systems a school's admissions, academic, and finance cycle actually needs.",
     items: [
@@ -91,7 +91,7 @@ export const schoolsIndustryPage: IndustryPage = {
       },
       {
         icon: FileText,
-        title: "Online admissions & fee payment",
+        title: "Online admissions and fee payment",
         description:
           "Parents apply, upload documents, and pay fees online, with your office tracking every application's status on a dashboard instead of a paper stack.",
       },
@@ -105,8 +105,8 @@ export const schoolsIndustryPage: IndustryPage = {
   },
 
   roi: {
-    title: "What This Is Actually",
-    highlight: "Worth to a School?",
+    title: "What this is worth to a school",
+    highlight: "",
     intro:
       "The return isn't hypothetical. It shows up in staff hours, enrollment numbers, and fee collection cycles you can already measure.",
     points: [
@@ -119,18 +119,18 @@ export const schoolsIndustryPage: IndustryPage = {
   },
 
   features: {
-    title: "What's Inside the",
-    highlight: "Platform?",
+    title: "What's inside the platform?",
+    highlight: "",
     intro: "Every feature is scoped to a job your admin, academic, or finance team already does by hand.",
     items: [
       {
         icon: Users,
-        title: "Admissions & enrollment tracking",
+        title: "Admissions and enrollment tracking",
         description: "A pipeline view of every applicant, from inquiry to enrolled student.",
       },
       {
         icon: FileText,
-        title: "Attendance & gradebook",
+        title: "Attendance and gradebook",
         description: "Teachers mark attendance and grades once; parents and admin see it immediately.",
       },
       {
@@ -140,7 +140,7 @@ export const schoolsIndustryPage: IndustryPage = {
       },
       {
         icon: BarChart3,
-        title: "Fee & finance dashboard",
+        title: "Fee and finance dashboard",
         description: "Real-time visibility into collections, dues, and outstanding balances by class.",
       },
       {
@@ -156,16 +156,6 @@ export const schoolsIndustryPage: IndustryPage = {
     ],
   },
 
-  caseStudy: {
-    illustrative: true,
-    client: "A mid-sized private school",
-    challenge:
-      "Admissions, attendance, and fee records were split across paper forms, a shared spreadsheet, and a separate accounting notebook, with no way for parents to check status without calling the office.",
-    approach:
-      "We built a school management system covering admissions, attendance, and fee tracking, paired with a parent portal and a redesigned admissions website.",
-    outcome:
-      "The front office now spends a fraction of the time on status calls, fee reminders go out automatically, and prospective parents can apply and track their application entirely online.",
-  },
 
   faqs: [
     {
@@ -201,9 +191,9 @@ export const schoolsIndustryPage: IndustryPage = {
   ],
 
   cta: {
-    title: "Ready to Give Your School Office Its Time Back?",
+    title: "Ready to give your school office its time back?",
     subtitle: "Tell us how admissions, attendance, and fees are handled today. We'll show you exactly what a digital layer removes.",
-    buttonLabel: "Book a Strategy Call",
+    buttonLabel: "Book a strategy call",
   },
 
   relatedIndustries: ["colleges", "ngos"],

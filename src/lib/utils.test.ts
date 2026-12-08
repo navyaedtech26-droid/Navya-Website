@@ -1,5 +1,14 @@
 import { describe, it, expect } from "vitest";
-import { cn, safeUrl, formatDate, plainTextExcerpt, obfuscateEmail } from "@/lib/utils";
+import {
+  cn,
+  safeUrl,
+  formatDate,
+  plainTextExcerpt,
+  obfuscateEmail,
+  metaDescription,
+  pageTitle,
+  sizedImage,
+} from "@/lib/utils";
 
 describe("cn", () => {
   it("joins truthy class values", () => {
@@ -121,5 +130,59 @@ describe("plainTextExcerpt", () => {
 
   it("returns null when the markdown strips down to nothing", () => {
     expect(plainTextExcerpt("![alt](cover.png)")).toBeNull();
+  });
+});
+
+describe("metaDescription", () => {
+  it("returns short text unchanged, with whitespace collapsed", () => {
+    expect(metaDescription("A  short\nsummary.")).toBe("A short summary.");
+  });
+
+  it("keeps whole sentences that fit within the limit", () => {
+    const text =
+      "We rebuilt the storefront as a fast, mobile-first site for a Lalitpur retailer. " +
+      "Every inquiry now routes to WhatsApp. " +
+      "The owner edits products from a self-serve admin without calling a developer.";
+    const out = metaDescription(text)!;
+    expect(out.length).toBeLessThanOrEqual(160);
+    expect(out.endsWith("WhatsApp.")).toBe(true);
+  });
+
+  it("falls back to a word-boundary cut with an ellipsis", () => {
+    const out = metaDescription("word ".repeat(60))!;
+    expect(out.length).toBeLessThanOrEqual(160);
+    expect(out.endsWith("word…")).toBe(true);
+  });
+
+  it("returns null for empty input", () => {
+    expect(metaDescription(null)).toBeNull();
+    expect(metaDescription("   ")).toBeNull();
+  });
+});
+
+describe("pageTitle", () => {
+  it("appends the brand when it fits in 60 characters", () => {
+    expect(pageTitle("Suravi Sanitary Suppliers Case Study")).toBe(
+      "Suravi Sanitary Suppliers Case Study | Navya EdTech"
+    );
+  });
+
+  it("drops the brand when the title would run past 60 characters", () => {
+    const name = "Kabita Shooting Studio and Online Store Pvt. Ltd. Case Study";
+    expect(pageTitle(name)).toBe(name);
+  });
+});
+
+describe("sizedImage", () => {
+  it("adds resize params to Pexels URLs", () => {
+    const out = sizedImage("https://images.pexels.com/photos/1/pexels-photo-1.jpeg", 800);
+    expect(out).toContain("w=800");
+    expect(out).toContain("auto=compress");
+  });
+
+  it("keeps an explicit Pexels width and leaves other hosts alone", () => {
+    expect(sizedImage("https://images.pexels.com/p.jpeg?w=400", 800)).toContain("w=400");
+    expect(sizedImage("https://example.com/a.jpg", 800)).toBe("https://example.com/a.jpg");
+    expect(sizedImage("/local.avif", 800)).toBe("/local.avif");
   });
 });

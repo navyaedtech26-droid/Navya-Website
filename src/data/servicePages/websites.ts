@@ -1,11 +1,11 @@
-import { Globe, TrendingUp, Wallet, Clock3, Search } from "lucide-react";
+import { Globe } from "lucide-react";
 import type { ServicePage } from "@/types";
 
 export const websitesServicePage: ServicePage = {
   slug: "websites",
   icon: Globe,
-  title: "Website Development",
-  highlight: "Built to Convert",
+  title: "Website development",
+  highlight: "Built to convert",
 
   heroSubtitle:
     "Your website is running a shift you can't see, deciding, before you ever get a call, whether a prospect trusts you enough to buy. We build it to win that shift.",
@@ -31,13 +31,13 @@ export const websitesServicePage: ServicePage = {
   ],
 
   overview: {
-    whatIsIt: "A complete reimagining of your digital presence, engineered for performance, security, and measurable conversion.",
+    whatIsIt: "Business websites, from marketing sites and e-commerce stores to redesigns and migrations of an existing site, engineered for speed, security, and measurable conversion. Navya EdTech builds them for businesses across Nepal.",
     whoNeedsIt: "Growing enterprises and established businesses, from e-commerce brands to hotels and resorts still paying commission to third-party booking platforms, whose current website is creating friction for sales, marketing, or customer trust.",
     businessValue: "Transforms a passive digital brochure into an active lead-generation engine that works 24/7.",
     benefits: [
       "Higher conversion rates through data-driven UX",
-      "Sub-second load times that retain visitors",
-      "Enterprise-grade security and compliance",
+      "Pages built to pass Core Web Vitals, so visitors don't leave while they load",
+      "SSL hosting and maintained, up-to-date frameworks",
       "Seamless integration with your existing CRM",
       "Mobile-responsive design that performs identically on phones, tablets, and desktop",
       "Progressive Web App capability for app-like speed and offline reliability, no app store required"
@@ -45,8 +45,8 @@ export const websitesServicePage: ServicePage = {
   },
 
   businessProblem: {
-    title: "Why Is the Website",
-    highlight: "Quietly Losing You Deals?",
+    title: "Why is the website quietly losing you deals?",
+    highlight: "",
     intro:
       "Most business owners think of their website as a cost center they settled once, years ago. In practice, it's working (or failing) every single hour, without anyone in the room to notice.",
     painPoints: [
@@ -83,89 +83,9 @@ export const websitesServicePage: ServicePage = {
     ],
   },
 
-  businessImpact: {
-    title: "What a Site Built for Business",
-    highlight: "Actually Changes?",
-    intro:
-      "A website engineered around your sales process (not just your brand) shifts what happens after someone finds you. Here's where the impact shows up.",
-    points: [
-      {
-        icon: TrendingUp,
-        title: "More of your existing traffic converts",
-        description:
-          "The same visitors you already get from search, ads, and referrals move further down the funnel instead of bouncing, because the path to a form, call, or purchase is obvious.",
-      },
-      {
-        icon: Search,
-        title: "You earn traffic instead of renting it",
-        description:
-          "A technically sound, fast, structured site is what search engines can actually rank. Over time, that reduces how much of your pipeline depends on ad spend.",
-      },
-      {
-        icon: Clock3,
-        title: "Your team stops answering the same questions",
-        description:
-          "Pricing, process, FAQs, and proof are all on the site, pre-qualifying visitors before they ever reach a salesperson, shortening the sales cycle for every lead that does convert.",
-      },
-      {
-        icon: Wallet,
-        title: "Marketing spend gets more efficient",
-        description:
-          "When the destination page converts better, every dollar spent driving traffic to it (ads, social, referrals) goes further, without changing the campaign at all.",
-      },
-    ],
-  },
-
-  roi: {
-    title: "Where Does the Return",
-    highlight: "Actually Come From?",
-    intro:
-      "We won't hand you an invented percentage. Every business's baseline is different. What we can tell you precisely is which levers a rebuild pulls, so you can judge the return against your own numbers.",
-    points: [
-      "Lower cost per lead. A site that converts better turns the same ad and marketing spend into more qualified inquiries, without increasing the budget.",
-      "Shorter sales cycle. Pricing, proof, and answers to common objections live on the site, so your team spends less time on questions the website should already have handled.",
-      "Reduced dependency on paid acquisition. An SEO-sound technical foundation compounds organic visibility over months, lowering how much growth has to be bought.",
-      "Fewer abandoned admin hours. A dynamic site your team can update directly removes the recurring cost of paying a developer for every content or price change.",
-      "Higher perceived value at the same price point. Credibility built into the site lets you compete on trust instead of discounting to close the gap.",
-    ],
-  },
-
-  workflow: [
-    {
-      step: "01",
-      title: "Business & Audience Review",
-      description:
-        "We start with who you're actually trying to convert (their objections, their buying triggers), not a template's idea of your industry.",
-    },
-    {
-      step: "02",
-      title: "Competitor & Market Analysis",
-      description:
-        "We audit the sites already winning your searches and your customers' attention, so the rebuild starts ahead, not from a blank page.",
-    },
-    {
-      step: "03",
-      title: "Conversion-Path & Content Mapping",
-      description:
-        "Every page is planned around one job: move a specific visitor to a specific next action. Content and layout follow that map, not the other way round.",
-    },
-    {
-      step: "04",
-      title: "Design, Build & QA",
-      description:
-        "We design and build in parallel sprints, with staging links you can click through at every stage, and test across real devices before anything ships.",
-    },
-    {
-      step: "05",
-      title: "Launch & Growth Support",
-      description:
-        "After launch we stay on to monitor performance, tune what the data shows, and keep the site compounding results instead of quietly aging.",
-    },
-  ],
-
   implementation: {
-    title: "What Actually Happens",
-    highlight: "During the Build",
+    title: "What happens during the build",
+    highlight: "",
     intro:
       "No black box. Here's what you're involved in, and what we hand you at the end.",
     deliverables: [
@@ -181,7 +101,7 @@ export const websitesServicePage: ServicePage = {
 
   timeline: [
     {
-      phase: "Discovery & Strategy",
+      phase: "Discovery and strategy",
       duration: "3–5 days",
       description: "Business review, competitor analysis, and the conversion-path map.",
     },
@@ -196,18 +116,10 @@ export const websitesServicePage: ServicePage = {
       description: "The site is built against the approved design, with a live staging link throughout.",
     },
     {
-      phase: "QA & Launch",
+      phase: "QA and launch",
       duration: "2–4 days",
       description: "Device testing, performance tuning, and a monitored go-live.",
     },
-  ],
-
-  technology: [
-    { category: "Frontend", items: ["React", "Next.js", "Tailwind CSS", "Framer Motion", "Progressive Web Apps (PWA)"] },
-    { category: "Backend & CMS", items: ["Node.js", "PHP", "MySQL", "Custom admin dashboards"] },
-    { category: "E-Commerce & Booking", items: ["Custom online storefronts", "Payment gateway integration", "Hotel & resort direct-booking engines"] },
-    { category: "Performance & SEO", items: ["Structured data", "Core Web Vitals tuning", "Semantic markup"] },
-    { category: "Infrastructure", items: ["Hosting & domain setup", "SSL", "Continuous deployment"] },
   ],
 
   caseStudy: {
@@ -235,7 +147,7 @@ export const websitesServicePage: ServicePage = {
     {
       question: "Can you redesign or migrate our existing website without losing our SEO rankings?",
       answer:
-        "Yes. We audit what's already working (traffic sources, ranking pages, backlinks, brand assets) and carry that equity forward with a mapped 301 redirect plan, so a redesign or platform migration improves the site instead of resetting years of SEO progress, typically without downtime.",
+        "Yes. We audit what's already working (traffic sources, ranking pages, backlinks, brand assets) and carry that equity forward with a mapped 301 redirect plan, so a redesign or platform migration improves the site instead of resetting years of SEO progress.",
     },
     {
       question: "Will my new website actually be mobile-responsive, not just \"mobile-friendly\"?",
@@ -255,10 +167,10 @@ export const websitesServicePage: ServicePage = {
   ],
 
   cta: {
-    title: "Ready to Stop Losing Deals to Your Own Website?",
+    title: "Ready to stop losing deals to your own website?",
     subtitle:
       "Tell us what's not converting. We'll show you exactly where the gap is and what fixing it is worth.",
-    buttonLabel: "Book a Strategy Call",
+    buttonLabel: "Book a strategy call",
   },
 
   relatedServices: ["ui-ux-design", "custom-software-development"],

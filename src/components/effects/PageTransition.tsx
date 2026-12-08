@@ -6,8 +6,11 @@ import { skipEnterAnimation } from "@/lib/hydration";
 export default function PageTransition({ children }: { children: ReactNode }) {
   const [skipEnter] = useState(skipEnterAnimation);
 
+  // A div, not <main>: App.tsx already wraps every route in
+  // <main id="main-content">, and two main landmarks per page confuse screen
+  // readers and agents that navigate by landmark.
   return (
-    <motion.main
+    <motion.div
       variants={pageTransition}
       initial={skipEnter ? false : "initial"}
       animate="animate"
@@ -21,6 +24,6 @@ export default function PageTransition({ children }: { children: ReactNode }) {
       className="relative overflow-x-clip"
     >
       {children}
-    </motion.main>
+    </motion.div>
   );
 }

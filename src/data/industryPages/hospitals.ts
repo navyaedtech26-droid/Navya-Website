@@ -5,17 +5,17 @@ export const hospitalsIndustryPage: IndustryPage = {
   slug: "hospitals",
   icon: Stethoscope,
   color: "#2DD4BF",
-  title: "Hospitals & Clinics",
-  highlight: "Less Admin, Better Care",
+  title: "Hospitals and clinics",
+  highlight: "Less admin, better care",
 
   heroSubtitle:
-    "Every hour spent on paper charts, phone-booked appointments, and manual billing is an hour not spent on patients. We build the booking, records, and billing systems that give that time back, securely.",
+    "Every hour spent on paper charts, phone-booked appointments, and manual billing is an hour not spent on patients. We build the booking, records, and billing systems that give that time back to hospitals and clinics in Nepal, securely.",
 
   heroImage: "/industries section/healthcare.avif",
 
-  seoTitle: "Digital Transformation for Hospitals & Clinics in Nepal | Navya EdTech",
+  seoTitle: "Software for Hospitals & Clinics in Nepal | Navya EdTech",
   seoDescription:
-    "Patient management, appointment booking, and billing systems for hospitals and clinics, cut admin load, reduce wait times, secure records.",
+    "Patient management, appointment, billing and records systems for hospitals and clinics in Nepal, built to cut front-desk paperwork.",
   seoKeywords: [
     "hospital management system",
     "clinic appointment booking software",
@@ -28,8 +28,8 @@ export const hospitalsIndustryPage: IndustryPage = {
   ],
 
   challenges: {
-    title: "Why Does Patient Care",
-    highlight: "Get Slowed by Admin?",
+    title: "Why does patient care get slowed by admin?",
+    highlight: "",
     intro:
       "The clinical work is hard enough on its own. Most hospitals and clinics lose additional hours every day to admin processes that were never designed for the patient volume they now handle.",
     items: [
@@ -62,8 +62,8 @@ export const hospitalsIndustryPage: IndustryPage = {
   },
 
   solutions: {
-    title: "Systems That Protect",
-    highlight: "Time for Patient Care",
+    title: "Systems that protect time for patient care",
+    highlight: "",
     intro:
       "We build the specific systems that remove admin friction from booking through to billing, designed around clinical workflow, not generic office software.",
     items: [
@@ -81,13 +81,13 @@ export const hospitalsIndustryPage: IndustryPage = {
       },
       {
         icon: Bell,
-        title: "Automated billing & insurance workflows",
+        title: "Automated billing and insurance workflows",
         description:
           "Charges, payments, and insurance claims processed through one system, cutting reconciliation time and billing errors at checkout.",
       },
       {
         icon: HeartPulse,
-        title: "Patient portal & results access",
+        title: "Patient portal and results access",
         description:
           "A secure portal where patients view results, book follow-ups, and message the clinic, reducing inbound calls for routine requests.",
       },
@@ -95,8 +95,8 @@ export const hospitalsIndustryPage: IndustryPage = {
   },
 
   roi: {
-    title: "Where Does the Return",
-    highlight: "Actually Come From?",
+    title: "Where does the return come from?",
+    highlight: "",
     intro:
       "The return is measured in staff hours freed for patient-facing work and revenue recovered from processes that used to leak it.",
     points: [
@@ -109,13 +109,13 @@ export const hospitalsIndustryPage: IndustryPage = {
   },
 
   features: {
-    title: "What's Inside the",
-    highlight: "Platform?",
+    title: "What's inside the platform?",
+    highlight: "",
     intro: "Every feature maps to a specific admin bottleneck slowing down your front desk or back office today.",
     items: [
       {
         icon: CalendarCheck,
-        title: "Online & app-based booking",
+        title: "Online and app-based booking",
         description: "Patients self-schedule across departments, with automatic conflict checks.",
       },
       {
@@ -130,7 +130,7 @@ export const hospitalsIndustryPage: IndustryPage = {
       },
       {
         icon: BarChart3,
-        title: "Billing & insurance dashboard",
+        title: "Billing and insurance dashboard",
         description: "Real-time visibility into claims, payments, and outstanding balances.",
       },
       {
@@ -146,16 +146,6 @@ export const hospitalsIndustryPage: IndustryPage = {
     ],
   },
 
-  caseStudy: {
-    illustrative: true,
-    client: "A multi-department private clinic",
-    challenge:
-      "Booking ran entirely through phone calls, patient history was kept on paper, and billing was reconciled manually at the end of each day, creating long queues and frequent errors.",
-    approach:
-      "We built an online booking system with automated reminders, a digital patient records system, and an integrated billing dashboard for the front desk.",
-    outcome:
-      "No-shows dropped, reception call volume fell sharply, and billing reconciliation that used to take hours at day's end is now a live, continuously updated dashboard.",
-  },
 
   faqs: [
     {
@@ -181,9 +171,9 @@ export const hospitalsIndustryPage: IndustryPage = {
   ],
 
   cta: {
-    title: "Ready to Give Your Staff Back Their Time?",
+    title: "Ready to give your staff back their time?",
     subtitle: "Tell us how booking, records, and billing work today. We'll show you exactly where the admin load can be removed.",
-    buttonLabel: "Book a Strategy Call",
+    buttonLabel: "Book a strategy call",
   },
 
   relatedIndustries: ["ngos", "retail"],

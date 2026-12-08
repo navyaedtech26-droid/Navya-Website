@@ -5,15 +5,15 @@ export const travelAgenciesIndustryPage: IndustryPage = {
   slug: "travel-agencies",
   icon: Plane,
   color: "#F472B6",
-  title: "Travel Agencies",
-  highlight: "Convert Wanderlust Into Bookings",
+  title: "Travel agencies",
+  highlight: "Convert wanderlust into bookings",
 
   heroSubtitle:
-    "Travelers now research and compare trips almost entirely online before ever contacting an agency. We build the booking platforms and itinerary systems that turn that research phase into a confirmed, paid booking.",
+    "Travelers now research and compare trips almost entirely online before ever contacting an agency. For travel agencies in Nepal, we build the booking platforms and itinerary systems that turn that research phase into a confirmed, paid booking.",
 
   heroImage: "/industries section/travel.avif",
 
-  seoTitle: "Digital Transformation for Travel Agencies in Nepal | Navya EdTech",
+  seoTitle: "Software for Travel Agencies in Nepal | Navya EdTech",
   seoDescription:
     "Booking engines, itinerary systems, and travel websites for agencies and tour operators, convert more inquiries into confirmed bookings.",
   seoKeywords: [
@@ -28,8 +28,8 @@ export const travelAgenciesIndustryPage: IndustryPage = {
   ],
 
   challenges: {
-    title: "Why Do Bookings Slip Away",
-    highlight: "During the Research Phase?",
+    title: "Why do bookings slip away during the research phase?",
+    highlight: "",
     intro:
       "Most travelers compare several agencies and packages before booking. And most of that comparison happens without an agency even knowing a prospect exists.",
     items: [
@@ -62,8 +62,8 @@ export const travelAgenciesIndustryPage: IndustryPage = {
   },
 
   solutions: {
-    title: "Systems That Convert Research",
-    highlight: "Into Confirmed Trips",
+    title: "Systems that convert research into confirmed trips",
+    highlight: "",
     intro:
       "We build the booking, itinerary, and CRM layer that captures a traveler's interest online and carries it through to a paid, confirmed trip.",
     items: [
@@ -81,7 +81,7 @@ export const travelAgenciesIndustryPage: IndustryPage = {
       },
       {
         icon: CreditCard,
-        title: "Payment & deposit tracking",
+        title: "Payment and deposit tracking",
         description:
           "Automated tracking of deposits, balances, and due dates across every booking, with reminders that reduce missed follow-ups.",
       },
@@ -95,8 +95,8 @@ export const travelAgenciesIndustryPage: IndustryPage = {
   },
 
   roi: {
-    title: "Where Does the Return",
-    highlight: "Actually Come From?",
+    title: "Where does the return come from?",
+    highlight: "",
     intro:
       "For a travel agency, the return shows up in more inquiries converted, faster quote turnaround, and fewer bookings lost to slow follow-up.",
     points: [
@@ -109,8 +109,8 @@ export const travelAgenciesIndustryPage: IndustryPage = {
   },
 
   features: {
-    title: "What's Inside the",
-    highlight: "Platform?",
+    title: "What's inside the platform?",
+    highlight: "",
     intro: "Every feature is built around a specific stage, research, quoting, booking, or repeat travel.",
     items: [
       {
@@ -120,22 +120,22 @@ export const travelAgenciesIndustryPage: IndustryPage = {
       },
       {
         icon: MapPin,
-        title: "Itinerary builder & templates",
+        title: "Itinerary builder and templates",
         description: "Assemble custom trip itineraries faster with reusable building blocks.",
       },
       {
         icon: CreditCard,
-        title: "Deposit & payment tracking",
+        title: "Deposit and payment tracking",
         description: "Automated reminders for balances and due dates across every booking.",
       },
       {
         icon: BarChart3,
-        title: "Booking & revenue dashboard",
+        title: "Booking and revenue dashboard",
         description: "Real-time visibility into bookings, revenue, and popular packages.",
       },
       {
         icon: Users,
-        title: "Traveler CRM & repeat outreach",
+        title: "Traveler CRM and repeat outreach",
         description: "Track past travelers and automate outreach for their next trip.",
       },
       {
@@ -146,16 +146,6 @@ export const travelAgenciesIndustryPage: IndustryPage = {
     ],
   },
 
-  caseStudy: {
-    illustrative: true,
-    client: "A boutique tour operator",
-    challenge:
-      "Bookings were handled entirely through phone and email, itineraries were built from scratch for every inquiry, and payment balances were tracked manually across a growing number of trips.",
-    approach:
-      "We built an online booking engine with a reusable itinerary template system, integrated with automated payment and deposit tracking, plus a redesigned travel website.",
-    outcome:
-      "Online bookings began converting inquiries that previously required a callback, itinerary turnaround time dropped substantially, and missed balance follow-ups became rare instead of routine.",
-  },
 
   faqs: [
     {
@@ -181,9 +171,9 @@ export const travelAgenciesIndustryPage: IndustryPage = {
   ],
 
   cta: {
-    title: "Ready to Stop Losing Bookings to Slow Follow-Up?",
+    title: "Ready to stop losing bookings to slow follow-up?",
     subtitle: "Tell us how inquiries, itineraries, and payments are handled today. We'll show you exactly where the booking gap is.",
-    buttonLabel: "Book a Strategy Call",
+    buttonLabel: "Book a strategy call",
   },
 
   relatedIndustries: ["hotels", "restaurants"],

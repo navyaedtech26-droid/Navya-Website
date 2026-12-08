@@ -1,8 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { X, ArrowUpRight, ChevronDown } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
-import { navLinks, contactInfo } from "@/data/navigation";
+import { X, ChevronDown } from "lucide-react";
+import { motion } from "framer-motion";
+import { navLinks } from "@/data/navigation";
+import SocialIconRow from "@/components/common/SocialIcons";
 import { cn } from "@/lib/utils";
 
 interface MobileMenuProps {
@@ -11,9 +12,10 @@ interface MobileMenuProps {
   /** Receives focus back when the menu closes, so it isn't dropped from a
    *  now `aria-hidden` panel (see the layout effect below). */
   triggerRef?: RefObject<HTMLButtonElement | null>;
+  onBookConsultation: () => void;
 }
 
-export default function MobileMenu({ open, onClose, triggerRef }: MobileMenuProps) {
+export default function MobileMenu({ open, onClose, triggerRef, onBookConsultation }: MobileMenuProps) {
   const location = useLocation();
   const [expandedMenus, setExpandedMenus] = useState<string[]>([]);
   const asideRef = useRef<HTMLElement>(null);
@@ -58,7 +60,7 @@ export default function MobileMenu({ open, onClose, triggerRef }: MobileMenuProp
         aria-hidden={!open}
         onClick={onClose}
         className={cn(
-          "fixed inset-0 z-[60] bg-heading/40 backdrop-blur-sm transition-opacity ease-out lg:hidden",
+          "fixed inset-0 z-[60] bg-heading/40 transition-opacity ease-out lg:hidden",
           open ? "pointer-events-auto opacity-100 duration-base" : "pointer-events-none opacity-0 duration-fast"
         )}
       />
@@ -66,7 +68,7 @@ export default function MobileMenu({ open, onClose, triggerRef }: MobileMenuProp
         ref={asideRef}
         aria-hidden={!open}
         className={cn(
-          "fixed right-0 top-0 z-[70] flex h-[100dvh] w-[82%] max-w-sm flex-col card-light border-l border-line px-7 py-7 lg:hidden overflow-y-auto",
+          "fixed right-0 top-0 z-[70] flex h-[100dvh] w-[86%] max-w-sm flex-col overflow-y-auto border-l border-neutral-900/[0.08] bg-paper px-6 py-6 lg:hidden",
           "transition-[transform,opacity] ease-drawer",
           open
             ? "translate-x-0 opacity-100 duration-base"
@@ -99,51 +101,67 @@ export default function MobileMenu({ open, onClose, triggerRef }: MobileMenuProp
             onClick={onClose}
             aria-label="Close menu"
             tabIndex={open ? 0 : -1}
-            className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-paper text-faint transition-[background-color,transform] duration-fast ease-out hover:bg-haze hover:text-heading active:scale-[0.97]"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-neutral-900/10 bg-paper text-heading transition-[background-color,transform] duration-fast ease-out hover:bg-neutral-50 active:scale-[0.97]"
           >
-            <X size={20} />
+            <X size={20} strokeWidth={1.75} />
           </button>
         </div>
 
-        <nav className="mt-10 flex flex-col gap-2">
+        <nav aria-label="Mobile" className="mt-8 flex flex-col divide-y divide-neutral-900/[0.08] border-y border-neutral-900/[0.08]">
           {navLinks.map((link) => {
-            const isMegaMenu = !!link.children;
-            const isExpanded = expandedMenus.includes(link.label);
-
-            if (isMegaMenu) {
+            if (link.children) {
+              const isExpanded = expandedMenus.includes(link.label);
               return (
-                <div key={link.label} className="flex flex-col">
+                <div key={link.label}>
                   <button
+                    type="button"
                     onClick={() => toggleMenu(link.label)}
+                    aria-expanded={isExpanded}
                     tabIndex={open ? 0 : -1}
-                    className="flex items-center justify-between rounded-2xl px-4 py-4 font-display text-2xl font-medium transition-[color,transform] duration-fast ease-out active:scale-[0.98] text-heading hover:text-primary"
+                    className="flex w-full items-center justify-between py-4 font-display text-xl font-medium text-heading"
                   >
                     {link.label}
-                    <ChevronDown size={20} className={cn("text-faint transition-transform duration-300", isExpanded && "rotate-180")} />
+                    <ChevronDown
+                      size={18}
+                      strokeWidth={1.75}
+                      aria-hidden
+                      className={cn("text-neutral-500 transition-transform duration-fast ease-out", isExpanded && "rotate-180")}
+                    />
                   </button>
-                  <AnimatePresence>
-                    {isExpanded && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: "easeInOut" }}
-                        className="overflow-hidden px-4 flex flex-col gap-3"
-                      >
-                        {link.children?.map(child => (
+                  {/* Opacity only: animating height stutters on low-end phones. */}
+                  {isExpanded && (
+                    <motion.ul
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ duration: 0.16 }}
+                      className="flex flex-col pb-3"
+                    >
+                      {link.children.map((child) => (
+                        <li key={child.label}>
                           <Link
-                            key={child.label}
                             to={child.href}
                             onClick={onClose}
                             tabIndex={open ? 0 : -1}
-                            className="font-medium text-faint hover:text-primary py-2 border-l-2 border-line pl-4"
+                            className="block py-2 text-[15px] text-neutral-600 hover:text-heading"
                           >
                             {child.label}
                           </Link>
-                        ))}
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                        </li>
+                      ))}
+                      {link.href && (
+                        <li>
+                          <Link
+                            to={link.href}
+                            onClick={onClose}
+                            tabIndex={open ? 0 : -1}
+                            className="block py-2 text-[15px] font-medium text-heading"
+                          >
+                            View all {link.label.toLowerCase()}
+                          </Link>
+                        </li>
+                      )}
+                    </motion.ul>
+                  )}
                 </div>
               );
             }
@@ -155,28 +173,32 @@ export default function MobileMenu({ open, onClose, triggerRef }: MobileMenuProp
                 to={link.href!}
                 onClick={onClose}
                 tabIndex={open ? 0 : -1}
+                aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex items-center justify-between rounded-2xl px-4 py-4 font-display text-2xl font-medium transition-[color,transform] duration-fast ease-out active:scale-[0.98]",
-                  active ? "text-primary" : "text-heading hover:text-primary"
+                  "flex items-center justify-between py-4 font-display text-xl font-medium",
+                  active ? "text-heading underline underline-offset-4" : "text-heading"
                 )}
               >
                 {link.label}
-                <ArrowUpRight size={20} className="text-faint" />
               </Link>
             );
           })}
         </nav>
 
-        <div className="mt-12 space-y-3 border-t border-line pt-6 text-sm text-faint">
-          <a
-            href={`mailto:${contactInfo.email}`}
-            tabIndex={open ? 0 : -1}
-            className="block hover:text-primary font-medium"
-          >
-            {contactInfo.email}
-          </a>
-          <p>Facebook <a href={contactInfo.facebookUrl} className="hover:text-primary transition-colors underline decoration-line underline-offset-4">{contactInfo.facebook}</a></p>
-          <p>LinkedIn <a href={contactInfo.linkedinUrl} className="hover:text-primary transition-colors underline decoration-line underline-offset-4">{contactInfo.linkedin}</a></p>
+        <button
+          type="button"
+          onClick={() => {
+            onClose();
+            onBookConsultation();
+          }}
+          tabIndex={open ? 0 : -1}
+          className="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-[15px] font-medium text-white transition-colors duration-fast ease-out hover:bg-primary-light"
+        >
+          Book free consultation
+        </button>
+
+        <div className="mt-8 space-y-3 text-sm text-neutral-600">
+          <SocialIconRow includeEmail className="-ml-2" tabIndex={open ? 0 : -1} />
         </div>
       </aside>
     </>

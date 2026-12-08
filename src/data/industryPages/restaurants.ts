@@ -5,15 +5,15 @@ export const restaurantsIndustryPage: IndustryPage = {
   slug: "restaurants",
   icon: UtensilsCrossed,
   color: "#FB923C",
-  title: "Restaurants & Cafes",
-  highlight: "Fill Tables, Keep the Margin",
+  title: "Restaurants and cafes",
+  highlight: "Fill tables, keep the margin",
 
   heroSubtitle:
-    "Between delivery-app commissions, walk-in-only reservations, and a kitchen running on verbal orders, most restaurants are leaving both revenue and margin on the table. We build the ordering and booking systems that keep both with you.",
+    "Between delivery-app commissions, walk-in-only reservations, and a kitchen running on verbal orders, most restaurants are leaving both revenue and margin on the table. We build the ordering and booking systems that keep both with restaurants and cafes in Nepal.",
 
   heroImage: "/industries section/cafe and restaurants.avif",
 
-  seoTitle: "Digital Transformation for Restaurants & Cafes in Nepal | Navya EdTech",
+  seoTitle: "Software for Restaurants & Cafes in Nepal | Navya EdTech",
   seoDescription:
     "Online ordering, table reservations, and POS integrations for restaurants and cafes, cut delivery commission and speed up kitchen operations.",
   seoKeywords: [
@@ -28,8 +28,8 @@ export const restaurantsIndustryPage: IndustryPage = {
   ],
 
   challenges: {
-    title: "Where Do Restaurants Lose Revenue",
-    highlight: "Without Noticing?",
+    title: "Where do restaurants lose revenue without noticing?",
+    highlight: "",
     intro:
       "Restaurant margins are already thin. Every process below quietly narrows them further, one order and one table at a time.",
     items: [
@@ -62,8 +62,8 @@ export const restaurantsIndustryPage: IndustryPage = {
   },
 
   solutions: {
-    title: "Systems That Keep Orders",
-    highlight: "and Margin With You",
+    title: "Systems that keep orders and margin with you",
+    highlight: "",
     intro:
       "We build the ordering, booking, and kitchen systems that reduce dependency on commission-heavy platforms and speed up service.",
     items: [
@@ -81,13 +81,13 @@ export const restaurantsIndustryPage: IndustryPage = {
       },
       {
         icon: ChefHat,
-        title: "Kitchen display & order management",
+        title: "Kitchen display and order management",
         description:
           "Orders route digitally from front-of-house to kitchen, reducing mistakes and speeding up ticket times during peak hours.",
       },
       {
         icon: Bell,
-        title: "Customer loyalty & CRM",
+        title: "Customer loyalty and CRM",
         description:
           "Automated offers and reminders that turn a first-time visitor into a repeat customer, without relying on word of mouth alone.",
       },
@@ -95,8 +95,8 @@ export const restaurantsIndustryPage: IndustryPage = {
   },
 
   roi: {
-    title: "Where Does the Return",
-    highlight: "Actually Come From?",
+    title: "Where does the return come from?",
+    highlight: "",
     intro:
       "The return shows up directly in commission avoided, table turnover improved, and repeat visits recovered, numbers a restaurant owner already watches closely.",
     points: [
@@ -109,8 +109,8 @@ export const restaurantsIndustryPage: IndustryPage = {
   },
 
   features: {
-    title: "What's Inside the",
-    highlight: "Platform?",
+    title: "What's inside the platform?",
+    highlight: "",
     intro: "Every feature maps to a moment in service, ordering, booking, kitchen, or follow-up.",
     items: [
       {
@@ -130,7 +130,7 @@ export const restaurantsIndustryPage: IndustryPage = {
       },
       {
         icon: BarChart3,
-        title: "Sales & menu performance dashboard",
+        title: "Sales and menu performance dashboard",
         description: "See which dishes and times drive the most revenue, in real time.",
       },
       {
@@ -140,22 +140,12 @@ export const restaurantsIndustryPage: IndustryPage = {
       },
       {
         icon: Star,
-        title: "Loyalty & repeat-visit automation",
+        title: "Loyalty and repeat-visit automation",
         description: "Automated offers and reminders that bring customers back.",
       },
     ],
   },
 
-  caseStudy: {
-    illustrative: true,
-    client: "A multi-location casual dining restaurant",
-    challenge:
-      "Most delivery orders came through commission-charging apps, reservations were taken entirely by phone, and kitchen tickets were relayed verbally during peak hours.",
-    approach:
-      "We built a direct online ordering website, an automated table reservation system, and a digital kitchen order flow connected to front-of-house.",
-    outcome:
-      "A meaningful share of delivery volume shifted to the commission-free direct site, no-shows dropped with automated reminders, and kitchen order errors during peak hours fell noticeably.",
-  },
 
   faqs: [
     {
@@ -181,9 +171,9 @@ export const restaurantsIndustryPage: IndustryPage = {
   ],
 
   cta: {
-    title: "Ready to Stop Paying Commission on Orders You Could Keep?",
+    title: "Ready to stop paying commission on orders you could keep?",
     subtitle: "Tell us how ordering, reservations, and the kitchen run today. We'll show you exactly where the margin is leaking.",
-    buttonLabel: "Book a Strategy Call",
+    buttonLabel: "Book a strategy call",
   },
 
   relatedIndustries: ["hotels", "retail"],

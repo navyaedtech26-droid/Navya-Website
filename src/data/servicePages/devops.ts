@@ -1,4 +1,4 @@
-import { Wrench, Rocket, ShieldAlert, Boxes, Activity } from "lucide-react";
+import { Wrench } from "lucide-react";
 import type { ServicePage } from "@/types";
 
 export const devopsServicePage: ServicePage = {
@@ -6,15 +6,16 @@ export const devopsServicePage: ServicePage = {
   category: "service",
   icon: Wrench,
   title: "DevOps",
-  highlight: "Deployments Without the Dread",
+  highlight: "Deployments without the dread",
 
   heroSubtitle:
     "If every release feels like a small emergency, the problem isn't your team. It's the absence of a pipeline built to catch mistakes before they reach production. We build the CI/CD, infrastructure, and monitoring that make shipping routine again.",
 
   heroImage: "/vector/devopps.avif",
 
+  seoTitle: "DevOps & CI/CD Pipelines in Nepal | Navya EdTech",
   seoDescription:
-    "DevOps services (CI/CD, infrastructure as code, and monitoring) that turn risky manual releases into routine, low-drama deployments.",
+    "CI/CD pipelines, infrastructure as code and monitoring for teams in Nepal, turning risky manual releases into routine deployments.",
 
   seoKeywords: [
     "DevOps services",
@@ -28,7 +29,7 @@ export const devopsServicePage: ServicePage = {
 
   overview: {
     whatIsIt:
-      "CI/CD pipelines, infrastructure as code, and monitoring built around your existing stack, engineered to make deployments fast, repeatable, and safe.",
+      "CI/CD pipelines, infrastructure as code, and monitoring built around your existing stack, engineered to make deployments fast, repeatable, and safe. Navya EdTech sets them up for businesses across Nepal.",
     whoNeedsIt:
       "Engineering teams whose releases are manual, whose incidents take too long to detect, or whose infrastructure is defined only in someone's memory.",
     businessValue:
@@ -42,8 +43,8 @@ export const devopsServicePage: ServicePage = {
   },
 
   businessProblem: {
-    title: "Why Are Manual Releases a Risk",
-    highlight: "Your Team Absorbs Every Time?",
+    title: "Why are manual releases a risk your team absorbs every time?",
+    highlight: "",
     intro:
       "Most engineering teams don't lack skill. They lack a pipeline that catches mistakes before they ship, and the manual gap keeps costing time and trust every release.",
     painPoints: [
@@ -80,89 +81,9 @@ export const devopsServicePage: ServicePage = {
     ],
   },
 
-  businessImpact: {
-    title: "What a Proper DevOps Pipeline",
-    highlight: "Actually Changes?",
-    intro:
-      "A well-built pipeline doesn't just make engineers happier. It changes how fast the business can respond and how much confidence customers can place in uptime.",
-    points: [
-      {
-        icon: Rocket,
-        title: "Releases become routine, not risky",
-        description:
-          "Automated CI/CD pipelines test and deploy code the same way every time, turning what used to be a stressful event into a background process.",
-      },
-      {
-        icon: Boxes,
-        title: "Environments are reproducible in minutes",
-        description:
-          "Infrastructure as code means a new environment (staging, testing, disaster recovery) spins up identically to production in minutes, not days.",
-      },
-      {
-        icon: Activity,
-        title: "Problems get caught before customers notice",
-        description:
-          "Centralized monitoring and alerting surface issues the moment they start, giving your team a head start on resolving them quietly.",
-      },
-      {
-        icon: ShieldAlert,
-        title: "Rollbacks take seconds, not hours",
-        description:
-          "A proper deployment pipeline makes reverting to the last known-good release a one-command action, cutting incident duration dramatically.",
-      },
-    ],
-  },
-
-  roi: {
-    title: "Where Does the Return",
-    highlight: "Actually Come From?",
-    intro:
-      "DevOps investment pays back in deployment frequency, incident duration, and engineering hours no longer spent firefighting, all measurable against your current baseline.",
-    points: [
-      "Shorter incident duration. Automated rollback and monitoring cut the time between something breaking and it being fixed.",
-      "More frequent, lower-risk releases. Automated pipelines let your team ship smaller, safer changes more often instead of large, risky batches.",
-      "Reduced key-person dependency. Infrastructure as code documents your environment in a repository, not in one engineer's memory.",
-      "Faster new environment setup. Reproducible infrastructure turns a multi-day provisioning task into a scripted, minutes-long process.",
-      "Fewer engineering hours lost to firefighting. Proactive monitoring frees your team to build product instead of chasing undetected issues.",
-    ],
-  },
-
-  workflow: [
-    {
-      step: "01",
-      title: "Current State Assessment",
-      description:
-        "We audit your existing deployment process, infrastructure, and monitoring gaps before recommending any change.",
-    },
-    {
-      step: "02",
-      title: "Pipeline & Architecture Design",
-      description:
-        "We design the CI/CD pipeline and infrastructure-as-code approach matched to your stack and team's workflow, not a generic template.",
-    },
-    {
-      step: "03",
-      title: "Implementation in Stages",
-      description:
-        "We build and roll out incrementally (starting with the highest-risk gap) so your team adapts without disruption to ongoing work.",
-    },
-    {
-      step: "04",
-      title: "Monitoring & Alerting Setup",
-      description:
-        "Centralized logging, monitoring, and alerting are configured so your team has visibility from day one, not just after the first incident.",
-    },
-    {
-      step: "05",
-      title: "Team Handoff & Ongoing Support",
-      description:
-        "We document everything and train your team on the new pipeline, staying on to support it as your infrastructure evolves.",
-    },
-  ],
-
   implementation: {
-    title: "What Actually Happens",
-    highlight: "During the Engagement",
+    title: "What happens during the engagement",
+    highlight: "",
     intro:
       "No black box. Here's what you're involved in, and what you're handed at the end.",
     deliverables: [
@@ -182,7 +103,7 @@ export const devopsServicePage: ServicePage = {
       description: "Audit of current deployment process, infrastructure, and monitoring gaps.",
     },
     {
-      phase: "Pipeline Design",
+      phase: "Pipeline design",
       duration: "1 week",
       description: "CI/CD and infrastructure-as-code architecture matched to your stack.",
     },
@@ -192,30 +113,11 @@ export const devopsServicePage: ServicePage = {
       description: "Staged rollout of pipelines, infrastructure code, and monitoring.",
     },
     {
-      phase: "Handoff & Training",
+      phase: "Handoff and training",
       duration: "1 week",
       description: "Documentation, team training, and a transition to ongoing ownership.",
     },
   ],
-
-  technology: [
-    { category: "CI/CD", items: ["GitHub Actions", "GitLab CI", "Jenkins"] },
-    { category: "Infrastructure as Code", items: ["Terraform", "Ansible", "CloudFormation"] },
-    { category: "Containers & Orchestration", items: ["Docker", "Kubernetes"] },
-    { category: "Monitoring", items: ["Centralized logging", "Alerting & on-call tooling", "Performance dashboards"] },
-  ],
-
-  caseStudy: {
-    illustrative: true,
-    client: "A growing fintech engineering team",
-    industry: "Financial Technology",
-    challenge:
-      "Releases were manual, deployed by a single senior engineer who understood the server setup, with no monitoring to catch issues before customers reported them.",
-    approach:
-      "We built an automated CI/CD pipeline, moved infrastructure into version-controlled code, and set up centralized monitoring and alerting.",
-    outcome:
-      "Deployments no longer depend on one person, releases ship more frequently with less risk, and the team now catches issues before customers notice them.",
-  },
 
   faqs: [
     {
@@ -246,10 +148,10 @@ export const devopsServicePage: ServicePage = {
   ],
 
   cta: {
-    title: "Ready to Make Deployments Boring Again?",
+    title: "Ready to make deployments boring again?",
     subtitle:
       "Tell us what breaks during your releases. We'll show you exactly what a proper pipeline removes.",
-    buttonLabel: "Book a Strategy Call",
+    buttonLabel: "Book a strategy call",
   },
 
   relatedServices: ["cloud-services", "it-consulting"],

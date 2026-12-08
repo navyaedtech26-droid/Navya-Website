@@ -7,6 +7,7 @@
  */
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 import { logger } from "@/lib/logger";
+import type { ContactSubmissionSource } from "@/types/database";
 
 const log = logger.scope("contact");
 
@@ -14,8 +15,13 @@ export interface ContactInput {
   name: string;
   email: string;
   phone?: string;
+  company?: string;
   service?: string;
   budget?: string;
+  timeline?: string;
+  source?: ContactSubmissionSource;
+  source_page?: string;
+  industry?: string;
   message: string;
   /** Honeypot — must always be empty for a real human. */
   company_website?: string;
@@ -38,6 +44,22 @@ export async function submitContact(
     return { ok: true };
   }
 
+  const name = input.name?.trim() || "";
+  const email = input.email?.trim() || "";
+  const message = input.message?.trim() || "";
+
+  if (!name || name.length < 2) {
+    return { ok: false, error: "Full Name is compulsory. Please enter your name." };
+  }
+
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return { ok: false, error: "Work Email is compulsory. Please provide a valid email." };
+  }
+
+  if (!message || message.length < 10) {
+    return { ok: false, error: "Project description is required (minimum 10 characters)." };
+  }
+
   if (!isSupabaseConfigured || !supabase) {
     // No backend configured (e.g. local dev without env) — don't hard-fail the UI.
     log.warn("Supabase is not configured; message was not sent.");
@@ -48,8 +70,13 @@ export async function submitContact(
     name: input.name.trim(),
     email: input.email.trim(),
     phone: input.phone?.trim() || null,
+    company: input.company?.trim() || null,
     service: input.service || null,
     budget: input.budget || null,
+    timeline: input.timeline?.trim() || null,
+    source: input.source ?? ("contact_page" as const),
+    source_page: input.source_page?.trim() || null,
+    industry: input.industry?.trim() || null,
     message: input.message.trim(),
   };
 

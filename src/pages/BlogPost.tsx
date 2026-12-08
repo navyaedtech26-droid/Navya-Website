@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, Calendar, Clock } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import Seo from "@/components/common/Seo";
 import PageTransition from "@/components/effects/PageTransition";
 import Container from "@/components/common/Container";
@@ -17,7 +17,7 @@ import {
   type BlogPostSummary,
 } from "@/services/blogs";
 import { articleSchema, breadcrumbSchema, SITE_URL } from "@/lib/structuredData";
-import { formatDate, plainTextExcerpt } from "@/lib/utils";
+import { formatDate, metaDescription, pageTitle, plainTextExcerpt, sizedImage } from "@/lib/utils";
 
 export default function BlogPostPage() {
   const { slug = "" } = useParams();
@@ -63,7 +63,7 @@ export default function BlogPostPage() {
           </p>
           <Link
             to="/blog"
-            className="mt-7 inline-flex items-center gap-2 rounded-xl border border-line bg-white px-5 py-2.5 text-sm font-medium text-heading shadow-sm transition-colors hover:bg-mist"
+            className="mt-7 inline-flex h-11 items-center gap-2 rounded-xl border border-neutral-900/10 bg-white px-5 text-[15px] font-medium text-heading transition-colors hover:bg-neutral-50"
           >
             <ArrowLeft size={16} />
             Back to blog
@@ -76,13 +76,13 @@ export default function BlogPostPage() {
   return (
     <PageTransition>
       <Seo
-        title={`${post.title} | Navya EdTech`}
+        title={pageTitle(post.title)}
         description={
-          post.excerpt ?? plainTextExcerpt(post.content) ?? post.title
+          metaDescription(post.excerpt) ?? plainTextExcerpt(post.content) ?? post.title
         }
         path={`/blog/${post.slug}`}
         type="article"
-        image={post.cover_image ?? undefined}
+        image={post.cover_image ? sizedImage(post.cover_image, 1200) : undefined}
         imageAlt={post.title}
         article={{
           publishedTime: post.published_at,
@@ -101,46 +101,37 @@ export default function BlogPostPage() {
         ]}
       />
 
-      <article className="relative pb-12 pt-28">
-        <div className="absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-primary/[0.07] blur-[120px]" />
+      <article className="relative bg-paper pb-16 pt-28 lg:pt-36">
         <Container className="relative max-w-5xl">
           <Link
             to="/blog"
-            data-cursor="hover"
-            className="inline-flex items-center gap-2 text-sm font-medium text-faint transition-colors hover:text-heading"
+            className="inline-flex items-center gap-2 text-sm text-neutral-600 underline-offset-4 hover:text-heading hover:underline"
           >
-            <ArrowLeft size={16} />
-            All articles
+            <ArrowLeft size={16} strokeWidth={1.75} aria-hidden />
+            Insights
           </Link>
 
-          <header className="mt-6">
+          <header className="mt-8 max-w-3xl border-b border-neutral-900/[0.08] pb-8">
             {post.category && (
               <Link
                 to={`/blog?category=${encodeURIComponent(post.category)}`}
-                data-cursor="hover"
-                className="rounded-full border border-line bg-white px-3 py-1 text-xs font-medium text-primary shadow-sm transition-colors hover:text-primary-dark"
+                className="text-sm text-neutral-600 underline-offset-4 hover:text-heading hover:underline"
               >
                 {post.category}
               </Link>
             )}
-            <h1 className="mt-5 type-heading-l text-heading">
+            <h1 className="mt-3 font-display text-[2rem] font-medium leading-[1.12] tracking-[-0.02em] text-heading sm:text-[2.75rem]">
               {post.title}
             </h1>
-            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-faint">
-              {post.author && <span>By {post.author}</span>}
-              {post.published_at && (
-                <span className="inline-flex items-center gap-1.5">
-                  <Calendar size={14} />
-                  {formatDate(post.published_at)}
-                </span>
-              )}
-              {post.read_minutes != null && (
-                <span className="inline-flex items-center gap-1.5">
-                  <Clock size={14} />
-                  {post.read_minutes} min read
-                </span>
-              )}
-            </div>
+            <p className="mt-5 text-sm text-neutral-600">
+              {[
+                post.author ? `By ${post.author}` : null,
+                post.published_at ? formatDate(post.published_at) : null,
+                post.read_minutes != null ? `${post.read_minutes} min read` : null,
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            </p>
           </header>
 
           {/* Editorial two-column body: readable prose on the left, a sticky
@@ -167,12 +158,12 @@ export default function BlogPostPage() {
       </article>
 
       {related.length > 0 && (
-        <section className="relative py-12">
+        <section className="relative border-t border-neutral-900/[0.08] bg-paper py-16 md:py-20">
           <Container className="max-w-5xl">
-            <h2 className="mb-8 font-display text-2xl font-semibold text-heading">
+            <h2 className="mb-8 font-display text-2xl font-medium text-heading">
               Related articles
             </h2>
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((item, i) => (
                 <Reveal key={item.id} delay={i * 0.05}>
                   <BlogCard post={item} />
@@ -184,9 +175,9 @@ export default function BlogPostPage() {
       )}
 
       <CTASection
-        title="Like What You're Reading?"
-        subtitle="Let's build something just as thoughtful for your business."
-        primaryButtonLabel="Get in Touch"
+        title="Have a project in mind?"
+        subtitle="Tell us what you want to build. We reply within 24 hours"
+        primaryButtonLabel="Book free consultation"
       />
     </PageTransition>
   );

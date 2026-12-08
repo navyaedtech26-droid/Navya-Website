@@ -5,15 +5,15 @@ export const ngosIndustryPage: IndustryPage = {
   slug: "ngos",
   icon: HeartHandshake,
   color: "#34D399",
-  title: "NGOs & Nonprofits",
-  highlight: "More Impact, Less Overhead",
+  title: "NGOs and nonprofits",
+  highlight: "More impact, less overhead",
 
   heroSubtitle:
-    "Donor trust is earned through transparency, and transparency is hard to deliver from a spreadsheet. We build the donor, program, and reporting systems that let a lean team prove impact without a full-time admin hire.",
+    "Donor trust is earned through transparency, and transparency is hard to deliver from a spreadsheet. We build the donor, program, and reporting systems that let a lean NGO team in Nepal prove impact without a full-time admin hire.",
 
   heroImage: "/industries section/ngo.avif",
 
-  seoTitle: "Digital Transformation for NGOs & Nonprofits in Nepal | Navya EdTech",
+  seoTitle: "Software for NGOs & Nonprofits in Nepal | Navya EdTech",
   seoDescription:
     "Donor management, program tracking, and nonprofit websites for NGOs, build donor trust, track impact accurately, and cut admin overhead.",
   seoKeywords: [
@@ -28,8 +28,8 @@ export const ngosIndustryPage: IndustryPage = {
   ],
 
   challenges: {
-    title: "Where Do Small Teams Lose Time",
-    highlight: "They Could Spend on Impact?",
+    title: "Where do small teams lose time they could spend on impact?",
+    highlight: "",
     intro:
       "Most NGOs run lean by necessity. Every hour spent reconciling donor records or assembling a report by hand is an hour not spent on the program itself.",
     items: [
@@ -62,8 +62,8 @@ export const ngosIndustryPage: IndustryPage = {
   },
 
   solutions: {
-    title: "Systems Sized for a",
-    highlight: "Lean, Mission-Driven Team",
+    title: "Systems sized for a lean, mission-driven team",
+    highlight: "",
     intro:
       "We build the donor, program, and reporting systems that let a small team operate with the transparency and rigor larger organizations have.",
     items: [
@@ -81,7 +81,7 @@ export const ngosIndustryPage: IndustryPage = {
       },
       {
         icon: FileText,
-        title: "Program & beneficiary tracking",
+        title: "Program and beneficiary tracking",
         description:
           "Digital data collection for field programs, replacing paper forms and reducing the delay between data collection and reporting.",
       },
@@ -95,8 +95,8 @@ export const ngosIndustryPage: IndustryPage = {
   },
 
   roi: {
-    title: "Where Does the Return",
-    highlight: "Actually Come From?",
+    title: "Where does the return come from?",
+    highlight: "",
     intro:
       "For an NGO, the return isn't measured in revenue alone. It's measured in donor retention, grant readiness, and staff hours returned to mission work.",
     points: [
@@ -109,28 +109,28 @@ export const ngosIndustryPage: IndustryPage = {
   },
 
   features: {
-    title: "What's Inside the",
-    highlight: "Platform?",
+    title: "What's inside the platform?",
+    highlight: "",
     intro: "Every feature is scoped to what a lean nonprofit team actually needs to run donor relations and programs well.",
     items: [
       {
         icon: Users,
-        title: "Donor & supporter CRM",
+        title: "Donor and supporter CRM",
         description: "Giving history, communication log, and program interest in one record.",
       },
       {
         icon: Handshake,
-        title: "Online donation & payment processing",
+        title: "Online donation and payment processing",
         description: "Secure giving pages connected directly to your donor database.",
       },
       {
         icon: FileText,
-        title: "Program & beneficiary data collection",
+        title: "Program and beneficiary data collection",
         description: "Digital forms for field teams, replacing paper-based data collection.",
       },
       {
         icon: BarChart3,
-        title: "Impact & grant reporting dashboard",
+        title: "Impact and grant reporting dashboard",
         description: "Live, exportable reports built for donors, boards, and grant bodies.",
       },
       {
@@ -146,16 +146,6 @@ export const ngosIndustryPage: IndustryPage = {
     ],
   },
 
-  caseStudy: {
-    illustrative: true,
-    client: "A community-focused nonprofit organization",
-    challenge:
-      "Donor records were spread across spreadsheets and email, online donations couldn't be accepted directly, and impact reports for funders took days to assemble by hand each quarter.",
-    approach:
-      "We built a donor management CRM connected to an online donation platform, alongside a program tracking system with an exportable impact reporting dashboard.",
-    outcome:
-      "Donor follow-up became timely and personal instead of generic, online giving is now tracked automatically, and quarterly funder reports are now a same-day export.",
-  },
 
   faqs: [
     {
@@ -181,9 +171,9 @@ export const ngosIndustryPage: IndustryPage = {
   ],
 
   cta: {
-    title: "Ready to Spend Less Time Reporting and More Time on Mission?",
+    title: "Ready to spend less time reporting and more time on mission?",
     subtitle: "Tell us how donor records, programs, and reporting work today. We'll show you exactly where the admin load can be lifted.",
-    buttonLabel: "Book a Strategy Call",
+    buttonLabel: "Book a strategy call",
   },
 
   relatedIndustries: ["schools", "hospitals"],
