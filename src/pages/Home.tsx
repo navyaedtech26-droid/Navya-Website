@@ -6,6 +6,7 @@ import HeroSection from "@/components/home/HeroSection";
 import { HOME_HERO_VIDEO, heroPoster } from "@/components/common/VideoHero";
 import TechStack from "@/components/home/TechStack";
 import ServicesOverview from "@/components/home/ServicesOverview";
+import EbillBanner from "@/components/home/EbillBanner";
 import SolutionsSection from "@/components/home/SolutionsSection";
 import IndustriesSection from "@/components/home/IndustriesSection";
 import CaseStudiesSection from "@/components/home/CaseStudiesSection";
@@ -71,6 +72,7 @@ export default function Home() {
       <HeroSection />
       <TechStack />
       <ServicesOverview />
+      <EbillBanner />
       {/* Section treatments and surfaces alternate (paper ↔ mist): light card
           grid → image-left/text-right → photo grid. */}
       <SolutionsSection />

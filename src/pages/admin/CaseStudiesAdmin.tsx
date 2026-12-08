@@ -35,6 +35,9 @@ import {
   EmptyState,
   FormActions,
   AdminTable,
+  Card,
+  primaryBtnCls,
+  secondaryBtnCls,
   type Column,
 } from "@/components/admin/ui";
 import { Skeleton } from "@/components/common/Skeleton";
@@ -156,8 +159,8 @@ export default function CaseStudiesAdmin() {
       header: "Client",
       cell: (study) => (
         <>
-          <p className="font-medium text-[#212529]">{study.client}</p>
-          <p className="text-xs text-[#6c757d]">/{study.slug}</p>
+          <p className="font-semibold text-heading">{study.client}</p>
+          <p className="text-xs text-muted-foreground">/{study.slug}</p>
           <div className="mt-1 sm:hidden">
             <StatusBadge status={study.status} />
           </div>
@@ -173,7 +176,7 @@ export default function CaseStudiesAdmin() {
     {
       key: "updated",
       header: "Updated",
-      className: "hidden text-[#6c757d] md:table-cell",
+      className: "hidden text-muted-foreground md:table-cell",
       cell: (study) => formatDate(study.updated_at),
     },
     {
@@ -194,14 +197,15 @@ export default function CaseStudiesAdmin() {
   ];
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <PageHeader
         title="Case Studies"
         subtitle="Manage portfolio case studies shown on the website."
         action={
           <button
+            type="button"
             onClick={() => setCreating(true)}
-            className="inline-flex items-center gap-2 rounded-[3px] bg-[#007bff] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#0069d9]"
+            className={primaryBtnCls}
           >
             <Plus size={16} />
             New case study
@@ -220,8 +224,9 @@ export default function CaseStudiesAdmin() {
           description="Add your first case study to showcase your portfolio."
           action={
             <button
+              type="button"
               onClick={() => setCreating(true)}
-              className="inline-flex items-center gap-2 rounded-[3px] bg-[#007bff] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#0069d9]"
+              className={primaryBtnCls}
             >
               <Plus size={16} />
               New case study
@@ -229,18 +234,19 @@ export default function CaseStudiesAdmin() {
           }
         />
       ) : (
-        <div className="space-y-4">
+        <Card title="All case studies" bodyClassName="space-y-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex rounded-[3px] border border-[#ced4da] bg-white p-1">
+            <div className="inline-flex rounded-xl border border-border bg-white p-1">
               {STATUS_FILTERS.map((s) => (
                 <button
                   key={s}
+                  type="button"
                   onClick={() => setStatus(s)}
                   className={cn(
-                    "rounded-[2px] px-3 py-1.5 text-sm font-medium capitalize transition-colors",
+                    "rounded-lg px-3 py-1.5 text-sm font-medium capitalize transition-colors",
                     status === s
-                      ? "bg-[#e2e8f0] text-[#212529]"
-                      : "text-[#6c757d] hover:bg-[#f8f9fa] hover:text-[#212529]"
+                      ? "bg-[#081E4D] text-white"
+                      : "text-slate-600 hover:bg-slate-100 hover:text-heading"
                   )}
                 >
                   {s}
@@ -251,20 +257,20 @@ export default function CaseStudiesAdmin() {
             <div className="relative max-w-sm flex-1">
               <Search
                 size={16}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6c757d]"
+                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
               />
               <input
                 type="text"
                 placeholder="Search case studies..."
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className={cn(inputCls, "pl-9")}
+                className={cn(inputCls, "pl-10")}
               />
             </div>
           </div>
 
           {visible.length === 0 ? (
-            <div className="rounded-[3px] border border-[#dee2e6] bg-white p-8 text-center text-sm text-[#6c757d]">
+            <div className="rounded-2xl border border-dashed border-border bg-slate-50/50 p-10 text-center text-sm text-muted-foreground">
               No case studies match your search.
             </div>
           ) : (
@@ -273,11 +279,11 @@ export default function CaseStudiesAdmin() {
 
           {totalPages > 1 && (
             <div className="flex items-center justify-between px-1">
-              <p className="text-sm text-[#6c757d]">
+              <p className="text-sm text-muted-foreground tabular-nums">
                 Showing {(currentPage - 1) * PAGE_SIZE + 1} to{" "}
                 {Math.min(currentPage * PAGE_SIZE, filtered.length)} of {filtered.length}
               </p>
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-1.5">
                 <IconButton
                   label="Previous"
                   onClick={() => setPage(Math.max(1, page - 1))}
@@ -295,7 +301,7 @@ export default function CaseStudiesAdmin() {
               </div>
             </div>
           )}
-        </div>
+        </Card>
       )}
 
       {(creating || editing) && (
@@ -333,13 +339,13 @@ function ListSkeleton() {
   return (
     <div className="space-y-4">
       <div className="flex justify-between">
-        <Skeleton className="h-10 w-[200px]" />
-        <Skeleton className="h-10 w-[250px]" />
+        <Skeleton className="h-10 w-[200px] rounded-xl" />
+        <Skeleton className="h-10 w-[250px] rounded-xl" />
       </div>
-      <div className="rounded-[3px] border border-[#dee2e6] bg-white">
+      <div className="rounded-2xl border border-border bg-white">
         {Array.from({ length: 5 }).map((_, i) => (
-          <div key={i} className="border-b border-[#dee2e6] p-4 last:border-0">
-            <Skeleton className="h-5 w-[120px] mb-2" />
+          <div key={i} className="border-b border-border/70 p-5 last:border-0">
+            <Skeleton className="mb-2 h-5 w-[120px]" />
             <Skeleton className="h-4 w-[200px]" />
           </div>
         ))}
@@ -439,17 +445,17 @@ function CaseStudyForm({
       <form onSubmit={handleSubmit} className="space-y-5">
         {error && <Alert kind="error">{error}</Alert>}
 
-        <div className="flex gap-2 border-b border-[#dee2e6] mb-4">
+        <div className="mb-4 flex gap-2 border-b border-border">
           {(["general", "content"] as const).map((tab) => (
             <button
               key={tab}
               type="button"
               onClick={() => setActiveTab(tab)}
               className={cn(
-                "px-4 py-2 text-sm font-medium border-b-2 -mb-[1px] transition-colors",
+                "-mb-[1px] border-b-2 px-4 py-2 text-sm font-semibold transition-colors",
                 activeTab === tab
-                  ? "border-[#007bff] text-[#007bff]"
-                  : "border-transparent text-[#6c757d] hover:text-[#212529]"
+                  ? "border-[#081E4D] text-[#081E4D]"
+                  : "border-transparent text-muted-foreground hover:text-heading"
               )}
             >
               {tab === "general" ? "General Information" : "Detailed Content"}
@@ -565,8 +571,9 @@ function CaseStudyForm({
                 />
                 <label
                   className={cn(
-                    "flex cursor-pointer items-center justify-center gap-2 rounded-[3px] border border-[#ced4da] bg-white px-3 py-2 text-sm font-medium text-[#495057] transition-colors hover:bg-[#f8f9fa]",
-                    uploadingImage && "opacity-50 pointer-events-none"
+                    secondaryBtnCls,
+                    "cursor-pointer px-3.5 py-2",
+                    uploadingImage && "pointer-events-none opacity-50"
                   )}
                 >
                   <Upload size={16} />
@@ -643,7 +650,7 @@ function CaseStudyForm({
               />
             </Field>
             
-            <div className="border-t border-[#dee2e6] my-4 pt-4">
+            <div className="my-4 border-t border-border pt-4">
               <Field label="Status" htmlFor="status">
                 <select
                   id="status"
@@ -661,7 +668,7 @@ function CaseStudyForm({
           </div>
         ) : (
           <div className="space-y-6">
-            <p className="text-sm text-[#6c757d]">
+            <p className="text-sm text-muted-foreground">
               These sections power the rest of the case study page — leave a section blank and
               it's simply hidden on the page.
             </p>
@@ -779,7 +786,7 @@ function CaseStudyForm({
             </ContentSection>
 
             <ContentSection title="Client Testimonial">
-              <p className="text-sm text-[#6c757d]">
+              <p className="text-sm text-muted-foreground">
                 Optional. Only add a real quote the client has approved for publishing. Leave the quote
                 empty and no testimonial is shown on the case study.
               </p>
@@ -844,8 +851,8 @@ function CaseStudyForm({
 /** Bordered block that groups one part of the Detailed Content tab. */
 function ContentSection({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="rounded-[3px] border border-[#dee2e6] bg-[#f9fafb] p-4 space-y-4">
-      <h4 className="text-sm font-semibold text-[#212529]">{title}</h4>
+    <div className="space-y-4 rounded-xl border border-border bg-slate-50/80 p-4">
+      <h4 className="text-sm font-semibold text-heading">{title}</h4>
       {children}
     </div>
   );
@@ -896,7 +903,7 @@ function KpiListField({
 
   return (
     <div className="space-y-2">
-      <label className="text-sm font-medium text-[#212529]">Key metrics (KPIs)</label>
+      <label className="text-xs font-semibold text-slate-700">Key metrics (KPIs)</label>
       {values.map((kpi, idx) => (
         <div key={idx} className="flex gap-2">
           <input
@@ -919,7 +926,7 @@ function KpiListField({
       <button
         type="button"
         onClick={add}
-        className="text-sm font-medium text-[#007bff] hover:underline"
+        className="text-sm font-semibold text-[#081E4D] hover:underline"
       >
         + Add metric
       </button>
@@ -942,9 +949,9 @@ function MilestoneListField({
 
   return (
     <div className="space-y-2">
-      <label className="text-sm font-medium text-[#212529]">Milestones</label>
+      <label className="text-xs font-semibold text-slate-700">Milestones</label>
       {values.map((m, idx) => (
-        <div key={idx} className="flex gap-2 items-start rounded-[3px] border border-[#ced4da] bg-white p-3">
+        <div key={idx} className="flex items-start gap-2 rounded-xl border border-border bg-white p-3">
           <div className="flex-1 space-y-2">
             <input
               className={inputCls}
@@ -968,7 +975,7 @@ function MilestoneListField({
       <button
         type="button"
         onClick={add}
-        className="text-sm font-medium text-[#007bff] hover:underline"
+        className="text-sm font-semibold text-[#081E4D] hover:underline"
       >
         + Add milestone
       </button>
@@ -1013,8 +1020,9 @@ function ImageUrlField({
       />
       <label
         className={cn(
-          "flex cursor-pointer items-center justify-center gap-2 rounded-[3px] border border-[#ced4da] bg-white px-3 py-2 text-sm font-medium text-[#495057] transition-colors hover:bg-[#f8f9fa]",
-          uploading && "opacity-50 pointer-events-none"
+          secondaryBtnCls,
+          "cursor-pointer px-3.5 py-2",
+          uploading && "pointer-events-none opacity-50"
         )}
       >
         <Upload size={16} />
@@ -1040,7 +1048,7 @@ function GalleryField({
   return (
     <div className="space-y-2">
       {values.map((url, idx) => (
-        <div key={idx} className="flex gap-2 items-center">
+        <div key={idx} className="flex items-center gap-2">
           <div className="flex-1">
             <ImageUrlField value={url} onChange={(v) => update(idx, v)} placeholder="Gallery image URL" />
           </div>
@@ -1052,7 +1060,7 @@ function GalleryField({
       <button
         type="button"
         onClick={add}
-        className="text-sm font-medium text-[#007bff] hover:underline"
+        className="text-sm font-semibold text-[#081E4D] hover:underline"
       >
         + Add gallery image
       </button>

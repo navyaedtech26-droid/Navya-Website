@@ -33,45 +33,43 @@ ChartJS.register(
   Legend
 );
 
-// Bootstrap 4 / AdminLTE theme tokens.
-const INK_MUTED = "#6C757D";
-const GRID = "rgba(0,0,0,0.06)";
-const BRAND = "#007BFF";
+// Admin dashboard chart tokens aligned with Navya EdTech palette.
+const INK_MUTED = "#4A5568";
+const GRID = "rgba(16, 21, 42, 0.06)";
+const BRAND = "#1E6BFF";
 
-// Palette for categorical charts (doughnut/bar slices) — the classic
-// Bootstrap 4 semantic colors, in the order AdminLTE's own demo uses them.
+// Palette for categorical charts (doughnut/bar slices).
 const CHART_COLORS = [
-  "#007BFF", // primary
-  "#17A2B8", // info
-  "#6610F2", // indigo
-  "#FFC107", // warning
-  "#28A745", // success
-  "#E83E8C", // pink
-  "#FD7E14", // orange
-  "#20C997", // teal
+  "#081E4D", // navy
+  "#1E6BFF", // brand blue
+  "#6366F1", // indigo
+  "#F59E0B", // amber
+  "#10B981", // emerald
+  "#EC4899", // pink
+  "#0EA5E9", // cyan
+  "#14B8A6", // teal
 ];
 
-/** Status palette: green (new) → amber (read) → gray (archived). */
-export const STATUS_COLORS = ["#28A745", "#FFC107", "#6C757D"];
+/** Status palette: emerald (new) → amber (read) → slate (archived). */
+export const STATUS_COLORS = ["#10B981", "#F59E0B", "#94A3B8"];
 
-/** Blog palette: blue (published) vs amber (draft). */
-export const BLOG_COLORS = [BRAND, "#FFC107"];
+/** Blog palette: navy (published) vs amber (draft). */
+export const BLOG_COLORS = ["#081E4D", "#F59E0B"];
 
-/** Rating scale from 5★ (green, best) down to 1★ (red, worst). */
-export const RATING_COLORS = ["#28A745", "#8CC152", "#FFC107", "#FD7E14", "#DC3545"];
+/** Rating scale from 5★ (emerald, best) down to 1★ (rose, worst). */
+export const RATING_COLORS = ["#10B981", "#84CC16", "#F59E0B", "#F97316", "#E11D48"];
 
 ChartJS.defaults.color = INK_MUTED;
-ChartJS.defaults.font.family =
-  '"Source Sans Pro", Helvetica, Arial, sans-serif';
+ChartJS.defaults.font.family = '"Geist", system-ui, sans-serif';
 
 const tooltipStyle = {
   backgroundColor: "#FFFFFF",
-  borderColor: "#DEE2E6",
+  borderColor: "#DEE3EC",
   borderWidth: 1,
-  titleColor: "#212529",
+  titleColor: "#10152A",
   bodyColor: INK_MUTED,
   padding: 10,
-  cornerRadius: 3,
+  cornerRadius: 8,
 } as const;
 
 /** Line chart with a soft brand-blue gradient fill — for time series. */

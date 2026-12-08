@@ -59,7 +59,7 @@ export function useAuthCallback(timeoutMs = 2500): CallbackResult {
     };
 
     const { data: sub } = supabase.auth.onAuthStateChange((event: AuthChangeEvent, session) => {
-      if (event === "SIGNED_IN" || event === "PASSWORD_RECOVERY" || event === "USER_UPDATED") {
+      if (event === "SIGNED_IN" || event === "USER_UPDATED") {
         settle({ status: "success", event, session, errorMessage: null });
       }
     });

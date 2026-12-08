@@ -2,8 +2,7 @@
  * Unified landing page for Supabase auth email redirects reached from an
  * admin's inbox: signup confirmation, magic-link/OTP sign-in, and email-change
  * confirmation. Supabase auto-consumes the URL token via detectSessionInUrl —
- * this page just waits for the result and routes the admin onward. Password
- * recovery links go to /admin/reset-password instead (separate flow).
+ * this page just waits for the result and routes the admin onward.
  */
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";

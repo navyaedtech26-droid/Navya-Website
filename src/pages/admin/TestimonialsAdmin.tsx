@@ -25,6 +25,7 @@ import {
   ConfirmDialog,
   EmptyState,
   FormActions,
+  secondaryBtnCls,
 } from "@/components/admin/ui";
 import { Skeleton, SkeletonGroup } from "@/components/common/Skeleton";
 import { Spinner } from "@/components/common/Spinner";
@@ -118,16 +119,16 @@ export default function TestimonialsAdmin() {
   ];
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       <PageHeader
         title="Testimonials"
-        subtitle="Quotes submitted by visitors through the public “Share your story” form. They arrive under Pending review. Publish to feature them. Lower sort order appears first."
+        subtitle="Quotes submitted by visitors through the public “Share your story” form. Publish to feature them; lower sort order appears first."
         action={
           <a
             href="/share-your-story"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-[3px] border border-[#ced4da] px-4 py-2 text-sm font-semibold text-[#495057] transition-colors hover:bg-[#f4f6f9]"
+            className={secondaryBtnCls}
           >
             <ExternalLink size={16} />
             View submission form
@@ -138,31 +139,37 @@ export default function TestimonialsAdmin() {
       {error && <Alert kind="error">{error}</Alert>}
 
       {!loading && items.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2">
-          {filters.map((f) => (
-            <button
-              key={f.key}
-              onClick={() => setFilter(f.key)}
-              className={cn(
-                "inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors",
-                filter === f.key
-                  ? "border-[#007bff] bg-[#e7f1ff] text-[#007bff]"
-                  : "border-[#ced4da] text-[#495057] hover:bg-[#f4f6f9]"
-              )}
-            >
-              {f.label}
-              <span
+        <div className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-border bg-white p-1">
+          {filters.map((f) => {
+            const active = filter === f.key;
+            return (
+              <button
+                key={f.key}
+                type="button"
+                onClick={() => setFilter(f.key)}
                 className={cn(
-                  "rounded-full px-1.5 text-xs",
-                  f.key === "pending" && f.count > 0
-                    ? "bg-[#ffc107] text-[#212529]"
-                    : "bg-[#e9ecef] text-[#6c757d]"
+                  "inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors",
+                  active
+                    ? "bg-[#081E4D] text-white"
+                    : "text-slate-600 hover:bg-slate-100 hover:text-heading"
                 )}
               >
-                {f.count}
-              </span>
-            </button>
-          ))}
+                <span>{f.label}</span>
+                <span
+                  className={cn(
+                    "rounded-full px-1.5 py-0.5 text-[11px] font-semibold tabular-nums",
+                    active
+                      ? "bg-white/20 text-white"
+                      : f.key === "pending" && f.count > 0
+                        ? "bg-amber-100 text-amber-800"
+                        : "bg-slate-100 text-muted-foreground"
+                  )}
+                >
+                  {f.count}
+                </span>
+              </button>
+            );
+          })}
         </div>
       )}
 
@@ -172,13 +179,13 @@ export default function TestimonialsAdmin() {
         <EmptyState
           icon={MessageSquareQuote}
           title="No testimonials yet"
-          description="When visitors submit their story through the public form, it'll appear here for you to review and publish. Until then, the site shows a “No reviews yet” message."
+          description="When visitors submit their story through the public form, it'll appear here for you to review and publish."
           action={
             <a
               href="/share-your-story"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-[3px] border border-[#ced4da] px-4 py-2 text-sm font-semibold text-[#495057] transition-colors hover:bg-[#f4f6f9]"
+              className={secondaryBtnCls}
             >
               <ExternalLink size={16} />
               View submission form
@@ -186,7 +193,7 @@ export default function TestimonialsAdmin() {
           }
         />
       ) : visible.length === 0 ? (
-        <p className="rounded-[3px] border border-dashed border-[#dee2e6] bg-white px-6 py-10 text-center text-sm text-[#6c757d]">
+        <p className="rounded-2xl border border-dashed border-border bg-white px-6 py-12 text-center text-sm text-muted-foreground">
           {filter === "pending"
             ? "No testimonials awaiting review. New submissions from the site will appear here."
             : "No published testimonials yet."}
@@ -196,15 +203,15 @@ export default function TestimonialsAdmin() {
           {visible.map((t) => (
             <article
               key={t.id}
-              className="flex flex-col rounded-[3px] border border-[#dee2e6] bg-white p-5 shadow-[0_0_1px_rgba(0,0,0,.125),0_1px_3px_rgba(0,0,0,.1)]"
+              className="flex flex-col rounded-2xl border border-border bg-white p-5 transition-colors hover:border-slate-300"
             >
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1 text-[#ffc107]">
+                <div className="flex items-center gap-1 text-amber-400">
                   {Array.from({ length: 5 }).map((_, i) => (
                     <Star
                       key={i}
                       size={14}
-                      className={cn(i < t.rating ? "fill-current" : "text-[#dee2e6]")}
+                      className={cn(i < t.rating ? "fill-current" : "text-slate-200")}
                     />
                   ))}
                 </div>
@@ -213,21 +220,26 @@ export default function TestimonialsAdmin() {
                 </Badge>
               </div>
 
-              <p className="mt-3 line-clamp-4 text-sm text-[#495057]">"{t.quote}"</p>
+              <p className="mt-3 line-clamp-4 text-sm leading-relaxed text-slate-600">
+                "{t.quote}"
+              </p>
 
-              <div className="mt-4 flex items-end justify-between gap-3">
+              <div className="mt-4 flex items-end justify-between gap-3 border-t border-border/70 pt-4">
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-[#212529]">{t.name}</p>
-                  <p className="truncate text-xs text-[#6c757d]">
+                  <p className="truncate text-sm font-semibold text-heading">{t.name}</p>
+                  <p className="truncate text-xs text-muted-foreground">
                     {[t.role, t.company].filter(Boolean).join(" · ")}
                   </p>
-                  <p className="mt-1 text-xs text-[#6c757d]/80">order: {t.sort_order}</p>
+                  <p className="mt-1 text-xs text-muted-foreground tabular-nums">
+                    Order: {t.sort_order}
+                  </p>
                 </div>
-                <div className="flex shrink-0 items-center gap-1">
+                <div className="flex shrink-0 items-center gap-1.5">
                   <button
+                    type="button"
                     onClick={() => togglePublish(t)}
                     disabled={togglingId === t.id}
-                    className="rounded-[3px] border border-[#ced4da] px-2.5 py-1.5 text-xs font-medium text-[#495057] transition-colors hover:bg-[#f4f6f9] disabled:opacity-50"
+                    className="rounded-xl border border-border bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 hover:text-heading disabled:opacity-50"
                   >
                     {togglingId === t.id ? (
                       <Spinner size={14} />
@@ -265,7 +277,7 @@ export default function TestimonialsAdmin() {
         busy={deleteBusy}
       >
         Delete the testimonial from{" "}
-        <span className="font-medium text-[#212529]">{deleting?.name}</span>? This cannot be
+        <span className="font-semibold text-heading">{deleting?.name}</span>? This cannot be
         undone.
       </ConfirmDialog>
     </div>
@@ -425,14 +437,14 @@ function TestimonialForm({
           </Field>
         </div>
 
-        <label className="flex cursor-pointer items-center gap-3 rounded-[3px] border border-[#ced4da] bg-white px-4 py-3">
+        <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-border bg-white px-4 py-3">
           <input
             type="checkbox"
             checked={form.is_published}
             onChange={(e) => set("is_published", e.target.checked)}
-            className="h-4 w-4 accent-[#007bff]"
+            className="h-4 w-4 accent-[#081E4D]"
           />
-          <span className="text-sm text-[#212529]">Published (visible on the site)</span>
+          <span className="text-sm text-heading">Published (visible on the site)</span>
         </label>
 
         {error && <Alert kind="error">{error}</Alert>}
@@ -450,7 +462,7 @@ function GridSkeleton() {
       {Array.from({ length: 4 }).map((_, i) => (
         <div
           key={i}
-          className="flex flex-col rounded-[3px] border border-[#dee2e6] bg-white p-5"
+          className="flex flex-col rounded-2xl border border-border bg-white p-5"
         >
           <div className="flex items-center justify-between">
             <Skeleton className="h-4 w-24" />
@@ -466,7 +478,7 @@ function GridSkeleton() {
               <Skeleton className="h-3.5 w-28" />
               <Skeleton className="h-3 w-20" />
             </div>
-            <Skeleton className="h-8 w-16 rounded-[3px]" />
+            <Skeleton className="h-8 w-16 rounded-xl" />
           </div>
         </div>
       ))}

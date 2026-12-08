@@ -90,10 +90,10 @@ export default function MarkdownEditor({
   return (
     <div className="flex flex-col gap-1.5">
       <div className="flex items-center justify-between">
-        <label htmlFor="content" className="text-sm font-medium text-[#212529]">
+        <label htmlFor="content" className="text-xs font-semibold text-slate-700">
           Content
         </label>
-        <div className="flex rounded-[3px] border border-[#ced4da] p-0.5 text-xs">
+        <div className="flex rounded-lg border border-border bg-white p-0.5 text-xs">
           <Tab active={!preview} onClick={() => setPreview(false)}>
             Write
           </Tab>
@@ -104,7 +104,7 @@ export default function MarkdownEditor({
       </div>
 
       {!preview && (
-        <div className="flex flex-wrap items-center gap-1 rounded-[3px] border border-[#ced4da] bg-[#f4f6f9] p-1">
+        <div className="flex flex-wrap items-center gap-1 rounded-xl border border-border bg-slate-50 p-1">
           <ToolButton label="Bold" onClick={() => wrap("**")}>
             <Bold size={15} />
           </ToolButton>
@@ -134,7 +134,7 @@ export default function MarkdownEditor({
           </ToolButton>
           <label
             title="Upload image"
-            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded text-[#6c757d] transition-colors hover:bg-white hover:text-[#212529]"
+            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-white hover:text-heading"
           >
             {uploading ? (
               <Spinner size={15} />
@@ -156,11 +156,11 @@ export default function MarkdownEditor({
       )}
 
       {preview ? (
-        <div className="min-h-[10rem] rounded-[3px] border border-[#ced4da] bg-[#f4f6f9] px-4 py-3">
+        <div className="min-h-[10rem] rounded-xl border border-border bg-slate-50 px-4 py-3">
           {value.trim() ? (
             <Markdown content={value} />
           ) : (
-            <p className="text-sm text-[#6c757d]">Nothing to preview yet.</p>
+            <p className="text-sm text-muted-foreground">Nothing to preview yet.</p>
           )}
         </div>
       ) : (
@@ -174,7 +174,7 @@ export default function MarkdownEditor({
         />
       )}
 
-      {error && <p className="text-xs text-red-400">{error}</p>}
+      {error && <p className="text-xs text-rose-600">{error}</p>}
     </div>
   );
 }
@@ -193,8 +193,8 @@ function Tab({
       type="button"
       onClick={onClick}
       className={cn(
-        "rounded-[2px] px-2.5 py-1 font-medium transition-colors",
-        active ? "bg-[#007bff] text-white" : "text-[#495057] hover:text-[#212529]"
+        "rounded-md px-2.5 py-1 font-medium transition-colors",
+        active ? "bg-[#081E4D] text-white" : "text-slate-600 hover:text-heading"
       )}
     >
       {children}
@@ -217,7 +217,7 @@ function ToolButton({
       title={label}
       aria-label={label}
       onClick={onClick}
-      className="flex h-8 w-8 items-center justify-center rounded text-[#6c757d] transition-colors hover:bg-white hover:text-[#212529]"
+      className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-white hover:text-heading"
     >
       {children}
     </button>

@@ -151,15 +151,6 @@ export default function AdminLogin() {
                 </div>
               </Field>
 
-              <div className="-mt-1 flex justify-end">
-                <Link
-                  to="/admin/forgot-password"
-                  className="text-xs font-medium text-faint transition-colors hover:text-primary"
-                >
-                  Forgot password?
-                </Link>
-              </div>
-
               {error && (
                 <p className="rounded-xl border border-red-300 bg-red-50 px-4 py-2.5 text-sm text-red-600">
                   {error}

@@ -16,22 +16,24 @@ export default function AdminLayout() {
     <TooltipProvider>
       <SidebarProvider
         defaultOpen
-        className="bionis-dashboard h-svh overflow-hidden no-scrollbar bg-background text-foreground"
+        className="bionis-dashboard h-svh overflow-hidden bg-background text-foreground"
         style={
           {
-            "--sidebar-width": "17.5rem",
+            "--sidebar-width": "16.5rem",
             "--sidebar-width-icon": "4.25rem",
           } as React.CSSProperties
         }
       >
         <AdminSidebar />
-        <main className="flex flex-1 flex-col overflow-hidden bg-[#F6F8FB]/80 dark:bg-background">
+        <main className="flex min-w-0 flex-1 flex-col overflow-hidden bg-[#F6F8FB]">
           <AdminNavbar />
-          <div className="flex-1 overflow-y-auto px-4 py-6 md:px-8 md:py-8 flex flex-col justify-between">
-            <div>
+          <div className="flex flex-1 flex-col justify-between overflow-y-auto px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+            <div className="mx-auto w-full max-w-7xl">
               <Outlet />
             </div>
-            <AdminFooter />
+            <div className="mx-auto w-full max-w-7xl">
+              <AdminFooter />
+            </div>
           </div>
         </main>
       </SidebarProvider>

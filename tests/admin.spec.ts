@@ -15,6 +15,7 @@ test.describe('Admin login', () => {
     await expect(page.getByLabel('Email Address')).toBeVisible();
     await expect(page.getByLabel('Password', { exact: true })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Sign In' })).toBeVisible();
+    await expect(page.getByRole('link', { name: /forgot password/i })).toHaveCount(0);
   });
 
   test('toggles password visibility', async ({ page }) => {

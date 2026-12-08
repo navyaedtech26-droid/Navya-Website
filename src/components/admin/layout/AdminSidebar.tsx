@@ -9,7 +9,7 @@ import {
   Settings,
   ExternalLink,
   LogOut,
-  ChevronRight,
+  ChevronsUpDown,
   ShieldCheck,
 } from "lucide-react";
 import {
@@ -24,7 +24,6 @@ import {
   SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarTrigger,
   useSidebar,
 } from "@/components/ui/sidebar";
 import {
@@ -80,40 +79,36 @@ export default function AdminSidebar() {
   const userEmail = user?.email || "admin@navyaedtech.com";
 
   return (
-    <Sidebar
-      collapsible="icon"
-      className="border-r border-sidebar-border bg-sidebar"
-    >
-      <SidebarHeader className="border-b border-sidebar-border px-4 py-3 flex flex-row items-center justify-between">
+    <Sidebar collapsible="icon" className="border-r border-sidebar-border bg-sidebar">
+      <SidebarHeader className="h-16 justify-center border-b border-sidebar-border px-4">
         <Link
           to="/admin"
-          className="flex items-center gap-3 overflow-hidden"
+          className="flex items-center gap-3 overflow-hidden group-data-[collapsible=icon]:justify-center"
           onClick={() => isMobile && setOpenMobile(false)}
         >
           <img
             src="/logo-navy.webp"
             alt="Navya EdTech"
-            className="h-8 w-auto shrink-0 object-contain rounded"
+            className="h-8 w-8 shrink-0 rounded-lg object-contain"
           />
-          <div className="flex flex-col group-data-[collapsible=icon]:hidden">
-            <span className="font-bold text-sm tracking-tight text-foreground leading-tight">
+          <div className="flex min-w-0 flex-col group-data-[collapsible=icon]:hidden">
+            <span className="truncate text-sm font-semibold tracking-tight text-heading leading-tight">
               Navya EdTech
             </span>
-            <span className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider">
-              Management Suite
+            <span className="truncate text-[11px] font-medium text-muted-foreground">
+              Admin Console
             </span>
           </div>
         </Link>
-        <SidebarTrigger className="group-data-[collapsible=icon]:hidden text-muted-foreground hover:text-foreground" />
       </SidebarHeader>
 
       <SidebarContent className="px-3 py-4">
-        <SidebarGroup>
-          <SidebarGroupLabel className="px-3 text-[11px] font-bold text-muted-foreground/80 uppercase tracking-wider mb-2">
-            Main Navigation
+        <SidebarGroup className="p-0">
+          <SidebarGroupLabel className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+            Workspace
           </SidebarGroupLabel>
           <SidebarGroupContent>
-            <SidebarMenu className="gap-1.5">
+            <SidebarMenu className="gap-1">
               {NAV_ITEMS.map(({ to, label, icon: Icon, end, hasBadge }) => {
                 const isActive = end
                   ? location.pathname === to
@@ -126,12 +121,12 @@ export default function AdminSidebar() {
                       isActive={isActive}
                       tooltip={label}
                       className={cn(
-                        "h-11 gap-3 rounded-xl border border-transparent px-3 text-sm font-medium tracking-tight text-muted-foreground transition-all duration-200",
-                        "hover:bg-sidebar-accent hover:text-foreground",
+                        "h-10 gap-3 rounded-xl px-3 text-sm font-medium text-slate-600 transition-colors duration-150",
+                        "hover:bg-slate-100 hover:text-heading",
                         isActive &&
-                          "border-border/80 bg-white font-semibold text-primary shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:bg-sidebar-accent dark:text-foreground",
-                        "[&_svg]:size-4!",
-                        "group-data-[collapsible=icon]:size-10! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0! group-data-[collapsible=icon]:[&>span]:hidden"
+                          "!bg-[#081E4D]/[0.07] font-semibold !text-[#081E4D] hover:!bg-[#081E4D]/[0.1]",
+                        "[&_svg]:!size-4",
+                        "group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:!size-10 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:!p-0 group-data-[collapsible=icon]:[&>span]:hidden"
                       )}
                     >
                       <NavLink
@@ -140,10 +135,15 @@ export default function AdminSidebar() {
                         aria-current={isActive ? "page" : undefined}
                         onClick={() => isMobile && setOpenMobile(false)}
                       >
-                        <Icon className={isActive ? "text-primary" : "text-muted-foreground"} />
+                        <Icon
+                          className={cn(
+                            "shrink-0",
+                            isActive ? "text-[#081E4D]" : "text-slate-500"
+                          )}
+                        />
                         <span>{label}</span>
                         {hasBadge && newCount > 0 && (
-                          <SidebarMenuBadge className="static ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-rose-500 px-1.5 text-[11px] font-bold text-white group-data-[collapsible=icon]:hidden">
+                          <SidebarMenuBadge className="static ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-rose-600 px-1.5 text-[11px] font-semibold text-white tabular-nums group-data-[collapsible=icon]:hidden">
                             {newCount}
                           </SidebarMenuBadge>
                         )}
@@ -156,8 +156,8 @@ export default function AdminSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
 
-        <SidebarGroup className="mt-4">
-          <SidebarGroupLabel className="px-3 text-[11px] font-bold text-muted-foreground/80 uppercase tracking-wider mb-2">
+        <SidebarGroup className="mt-5 p-0">
+          <SidebarGroupLabel className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
             External
           </SidebarGroupLabel>
           <SidebarGroupContent>
@@ -167,13 +167,13 @@ export default function AdminSidebar() {
                   asChild
                   tooltip="View Website"
                   className={cn(
-                    "h-11 gap-3 rounded-xl border border-transparent px-3 text-sm font-medium tracking-tight text-muted-foreground transition-all duration-200 hover:bg-sidebar-accent hover:text-foreground",
-                    "[&_svg]:size-4!",
-                    "group-data-[collapsible=icon]:size-10! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0! group-data-[collapsible=icon]:[&>span]:hidden"
+                    "h-10 gap-3 rounded-xl px-3 text-sm font-medium text-slate-600 transition-colors duration-150 hover:bg-slate-100 hover:text-heading",
+                    "[&_svg]:!size-4",
+                    "group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:!size-10 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:!p-0 group-data-[collapsible=icon]:[&>span]:hidden"
                   )}
                 >
                   <a href="/" target="_blank" rel="noreferrer">
-                    <ExternalLink />
+                    <ExternalLink className="shrink-0 text-slate-500" />
                     <span>View Website</span>
                   </a>
                 </SidebarMenuButton>
@@ -190,45 +190,45 @@ export default function AdminSidebar() {
               <DropdownMenuTrigger asChild>
                 <SidebarMenuButton
                   className={cn(
-                    "h-14 rounded-xl border border-transparent p-2 text-left transition-all hover:bg-sidebar-accent",
-                    "group-data-[collapsible=icon]:size-10! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0!"
+                    "h-12 rounded-xl px-2.5 text-left transition-colors hover:bg-slate-100",
+                    "group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:!size-10 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:!p-0"
                   )}
                 >
                   <div className="relative shrink-0">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 font-bold text-xs text-primary ring-1 ring-primary/20">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#081E4D]/10 text-xs font-semibold text-[#081E4D]">
                       {authorInitials(userName)}
                     </div>
-                    <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-sidebar bg-emerald-500" />
+                    <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-emerald-500" />
                   </div>
-                  <div className="flex flex-1 flex-col overflow-hidden text-left group-data-[collapsible=icon]:hidden">
-                    <span className="truncate text-sm font-semibold text-foreground leading-tight">
+                  <div className="flex min-w-0 flex-1 flex-col text-left group-data-[collapsible=icon]:hidden">
+                    <span className="truncate text-sm font-semibold leading-tight text-heading">
                       {userName}
                     </span>
                     <span className="truncate text-xs text-muted-foreground">
                       {userEmail}
                     </span>
                   </div>
-                  <ChevronRight className="size-4 shrink-0 text-muted-foreground group-data-[collapsible=icon]:hidden" />
+                  <ChevronsUpDown className="size-4 shrink-0 text-muted-foreground group-data-[collapsible=icon]:hidden" />
                 </SidebarMenuButton>
               </DropdownMenuTrigger>
               <DropdownMenuContent
                 side="top"
                 align="start"
-                className="bionis-dashboard w-56 rounded-xl border border-border shadow-xl p-1.5"
+                className="bionis-dashboard w-60 rounded-xl border border-border bg-white p-1.5 shadow-xl"
               >
-                <DropdownMenuLabel className="font-normal px-2.5 py-2">
-                  <div className="flex items-center gap-2">
+                <DropdownMenuLabel className="px-2.5 py-2 font-normal">
+                  <div className="flex items-center gap-1.5">
                     <ShieldCheck className="size-4 text-emerald-600" />
-                    <span className="text-xs font-bold text-foreground uppercase tracking-wider">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-heading">
                       Verified Admin
                     </span>
                   </div>
-                  <p className="mt-1 truncate text-xs font-medium text-muted-foreground">
+                  <p className="mt-1 truncate text-xs text-muted-foreground">
                     {userEmail}
                   </p>
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator className="my-1" />
-                <DropdownMenuItem asChild className="rounded-lg cursor-pointer">
+                <DropdownMenuItem asChild className="cursor-pointer rounded-lg">
                   <Link to="/admin/settings" className="flex items-center gap-2 px-2.5 py-2 text-sm">
                     <Settings className="size-4 text-muted-foreground" />
                     <span>Account Settings</span>
@@ -236,7 +236,7 @@ export default function AdminSidebar() {
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={handleSignOut}
-                  className="rounded-lg cursor-pointer text-rose-600 focus:bg-rose-50 focus:text-rose-700 px-2.5 py-2 text-sm flex items-center gap-2"
+                  className="flex cursor-pointer items-center gap-2 rounded-lg px-2.5 py-2 text-sm text-rose-600 focus:bg-rose-50 focus:text-rose-700"
                 >
                   <LogOut className="size-4" />
                   <span>Sign Out</span>

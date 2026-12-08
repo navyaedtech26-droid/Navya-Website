@@ -140,11 +140,27 @@ export default function MobileMenu({ open, onClose, triggerRef, onBookConsultati
                         <li key={child.label}>
                           <Link
                             to={child.href}
-                            onClick={onClose}
+                            onClick={() => {
+                              onClose();
+                              if (child.href.startsWith("/#") && location.pathname === "/") {
+                                document
+                                  .getElementById(child.href.slice(2))
+                                  ?.scrollIntoView({ behavior: "smooth" });
+                              }
+                            }}
                             tabIndex={open ? 0 : -1}
-                            className="block py-2 text-[15px] text-neutral-600 hover:text-heading"
+                            className="flex items-center gap-2 py-2 text-[15px] text-neutral-600 hover:text-heading"
                           >
-                            {child.label}
+                            {child.iconSrc && (
+                              <img
+                                src={child.iconSrc}
+                                alt=""
+                                width={585}
+                                height={367}
+                                className="h-4 w-auto shrink-0"
+                              />
+                            )}
+                            <span>{child.label}</span>
                           </Link>
                         </li>
                       ))}

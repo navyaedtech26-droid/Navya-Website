@@ -40,6 +40,8 @@ import {
   FormActions,
   AdminTable,
   Card,
+  primaryBtnCls,
+  secondaryBtnCls,
   type Column,
 } from "@/components/admin/ui";
 import MarkdownEditor from "@/components/admin/MarkdownEditor";
@@ -190,8 +192,8 @@ export default function BlogsAdmin() {
       header: "Title",
       cell: (post) => (
         <>
-          <p className="font-medium text-[#212529]">{post.title}</p>
-          <p className="text-xs text-[#6c757d]">/{post.slug}</p>
+          <p className="font-semibold text-heading">{post.title}</p>
+          <p className="text-xs text-muted-foreground">/{post.slug}</p>
           <div className="mt-1 sm:hidden">
             <StatusBadge status={post.status} />
           </div>
@@ -207,7 +209,7 @@ export default function BlogsAdmin() {
     {
       key: "updated",
       header: "Updated",
-      className: "hidden text-[#6c757d] md:table-cell",
+      className: "hidden text-muted-foreground md:table-cell",
       cell: (post) => formatDate(post.updated_at),
     },
     {
@@ -228,14 +230,15 @@ export default function BlogsAdmin() {
   ];
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <PageHeader
         title="Blogs"
         subtitle="Create and manage articles shown on the public blog."
         action={
           <button
+            type="button"
             onClick={() => setCreating(true)}
-            className="inline-flex items-center gap-2 rounded-[3px] bg-[#007bff] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#0069d9]"
+            className={primaryBtnCls}
           >
             <Plus size={16} />
             New post
@@ -254,8 +257,9 @@ export default function BlogsAdmin() {
           description="Write your first article. Drafts stay private until you publish them."
           action={
             <button
+              type="button"
               onClick={() => setCreating(true)}
-              className="inline-flex items-center gap-2 rounded-[3px] bg-[#007bff] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#0069d9]"
+              className={primaryBtnCls}
             >
               <Plus size={16} />
               New post
@@ -315,7 +319,7 @@ export default function BlogsAdmin() {
         title="Delete post"
         busy={deleteBusy}
       >
-        Delete <span className="font-medium text-[#212529]">{deleting?.title}</span>? This
+        Delete <span className="font-semibold text-heading">{deleting?.title}</span>? This
         cannot be undone.
       </ConfirmDialog>
     </div>
@@ -470,7 +474,7 @@ function BlogForm({
           hint="Shown on blog cards, the article header, and link previews."
         >
           <div className="flex flex-col gap-2.5 sm:flex-row sm:items-start">
-            <div className="flex h-24 w-40 shrink-0 items-center justify-center overflow-hidden rounded-[3px] border border-[#dee2e6] bg-[#f4f6f9]">
+            <div className="flex h-24 w-40 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-slate-50">
               {form.cover_image ? (
                 <img
                   src={form.cover_image}
@@ -478,7 +482,7 @@ function BlogForm({
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <ImageOff size={20} className="text-[#adb5bd]" />
+                <ImageOff size={20} className="text-slate-400" />
               )}
             </div>
 
@@ -493,7 +497,8 @@ function BlogForm({
                 />
                 <label
                   className={cn(
-                    "flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-[3px] border border-[#ced4da] bg-white px-3 py-2 text-sm font-medium text-[#495057] transition-colors hover:bg-[#f4f6f9]",
+                    secondaryBtnCls,
+                    "shrink-0 cursor-pointer whitespace-nowrap px-3.5 py-2",
                     uploadingCover && "pointer-events-none opacity-50"
                   )}
                 >
@@ -512,7 +517,7 @@ function BlogForm({
                 <button
                   type="button"
                   onClick={() => set("cover_image", null)}
-                  className="self-start text-xs font-medium text-[#6c757d] transition-colors hover:text-[#dc3545]"
+                  className="self-start text-xs font-medium text-muted-foreground transition-colors hover:text-rose-600"
                 >
                   Remove image
                 </button>
@@ -546,17 +551,17 @@ function BlogForm({
         </Field>
 
         {/* ── Optional details (collapsed) ──────────────────────────────── */}
-        <div className="rounded-[3px] border border-[#dee2e6]">
+        <div className="rounded-xl border border-border">
           <button
             type="button"
             onClick={() => setShowMore((v) => !v)}
             aria-expanded={showMore}
-            className="flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-sm font-medium text-[#495057] transition-colors hover:text-[#212529]"
+            className="flex w-full items-center justify-between gap-2 px-4 py-3 text-sm font-medium text-slate-700 transition-colors hover:text-heading"
           >
             <span className="flex items-center gap-2">
-              <Sparkles size={15} className="text-[#007bff]" />
+              <Sparkles size={15} className="text-[#081E4D]" />
               Optional details
-              <span className="text-xs font-normal text-[#6c757d]">
+              <span className="text-xs font-normal text-muted-foreground">
                 slug · summary · author · category · tags
               </span>
             </span>
@@ -567,7 +572,7 @@ function BlogForm({
           </button>
 
           {showMore && (
-            <div className="flex flex-col gap-4 border-t border-[#dee2e6] p-3.5">
+            <div className="flex flex-col gap-4 border-t border-border p-4">
               <Field label="Slug" htmlFor="slug" hint="The URL: /blog/your-slug">
                 <input
                   id="slug"
@@ -687,7 +692,7 @@ function Toolbar({
         <div className="relative w-full sm:max-w-xs">
           <Search
             size={16}
-            className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6c757d]"
+            className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
           />
           <input
             type="search"
@@ -699,25 +704,27 @@ function Toolbar({
           />
           {query && (
             <button
+              type="button"
               onClick={() => onQuery("")}
               aria-label="Clear search"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-[#6c757d] transition-colors hover:text-[#212529]"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1 text-muted-foreground transition-colors hover:text-heading"
             >
               <X size={15} />
             </button>
           )}
         </div>
 
-        <div className="flex rounded-[3px] border border-[#ced4da] p-0.5 text-sm">
+        <div className="inline-flex rounded-xl border border-border bg-white p-1 text-sm">
           {STATUS_FILTERS.map((s) => (
             <button
               key={s}
+              type="button"
               onClick={() => onStatus(s)}
               className={cn(
-                "rounded-[2px] px-3 py-1.5 font-medium capitalize transition-colors",
+                "rounded-lg px-3 py-1.5 font-medium capitalize transition-colors",
                 s === status
-                  ? "bg-[#007bff] text-white"
-                  : "text-[#495057] hover:bg-[#f4f6f9]"
+                  ? "bg-[#081E4D] text-white"
+                  : "text-slate-600 hover:bg-slate-100 hover:text-heading"
               )}
             >
               {s}
@@ -726,7 +733,7 @@ function Toolbar({
         </div>
       </div>
 
-      <p className="text-xs text-[#6c757d]">
+      <p className="text-xs text-muted-foreground tabular-nums">
         {shown === total ? `${total} posts` : `${shown} of ${total} posts`}
       </p>
     </div>
@@ -758,13 +765,14 @@ function Pagination({
       {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
         <button
           key={n}
+          type="button"
           onClick={() => onChange(n)}
           aria-current={n === page ? "page" : undefined}
           className={cn(
-            "h-9 min-w-9 rounded-[3px] border px-3 text-sm font-medium transition-colors",
+            "h-9 min-w-9 rounded-xl border px-3 text-sm font-medium tabular-nums transition-colors",
             n === page
-              ? "border-[#007bff] bg-[#007bff] text-white"
-              : "border-[#ced4da] text-[#495057] hover:bg-[#f4f6f9]"
+              ? "border-[#081E4D] bg-[#081E4D] text-white"
+              : "border-border bg-white text-slate-600 hover:bg-slate-50 hover:text-heading"
           )}
         >
           {n}
@@ -795,10 +803,11 @@ function PageButton({
 }) {
   return (
     <button
+      type="button"
       onClick={onClick}
       disabled={disabled}
       aria-label={label}
-      className="flex h-9 w-9 items-center justify-center rounded-[3px] border border-[#ced4da] text-[#495057] transition-colors hover:bg-[#f4f6f9] disabled:cursor-not-allowed disabled:opacity-40"
+      className="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-white text-slate-600 transition-colors hover:bg-slate-50 hover:text-heading disabled:cursor-not-allowed disabled:opacity-40"
     >
       {children}
     </button>
@@ -807,17 +816,18 @@ function PageButton({
 
 function NoResults({ onReset }: { onReset: () => void }) {
   return (
-    <div className="flex flex-col items-center rounded-[3px] border border-dashed border-[#dee2e6] bg-white p-12 text-center">
-      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#e7f1ff]">
-        <Search className="text-[#007bff]" size={20} />
+    <div className="flex flex-col items-center rounded-2xl border border-dashed border-border bg-white p-12 text-center">
+      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#081E4D]/[0.07]">
+        <Search className="text-[#081E4D]" size={20} />
       </div>
-      <h3 className="mt-4 text-base font-semibold text-[#212529]">No matches</h3>
-      <p className="mt-1 max-w-sm text-sm text-[#6c757d]">
+      <h3 className="mt-4 text-base font-semibold text-heading">No matches</h3>
+      <p className="mt-1 max-w-sm text-sm text-muted-foreground">
         No posts fit your search. Try different keywords or clear the filters.
       </p>
       <button
+        type="button"
         onClick={onReset}
-        className="mt-4 rounded-[3px] border border-[#ced4da] px-4 py-2 text-sm font-medium text-[#495057] transition-colors hover:bg-[#f4f6f9]"
+        className={cn(secondaryBtnCls, "mt-4")}
       >
         Clear filters
       </button>
@@ -844,16 +854,16 @@ function StatusOption({
       aria-checked={selected}
       onClick={onSelect}
       className={cn(
-        "flex flex-col items-start gap-0.5 rounded-[3px] border px-4 py-3 text-left transition-colors",
+        "flex flex-col items-start gap-0.5 rounded-xl border px-4 py-3 text-left transition-colors",
         selected
-          ? "border-[#007bff] bg-[#e7f1ff]"
-          : "border-[#ced4da] bg-white hover:bg-[#f4f6f9]"
+          ? "border-[#081E4D] bg-[#081E4D]/[0.05]"
+          : "border-border bg-white hover:bg-slate-50"
       )}
     >
-      <span className={cn("text-sm font-semibold", selected ? "text-[#212529]" : "text-[#495057]")}>
+      <span className={cn("text-sm font-semibold", selected ? "text-[#081E4D]" : "text-heading")}>
         {title}
       </span>
-      <span className="text-xs text-[#6c757d]">{description}</span>
+      <span className="text-xs text-muted-foreground">{description}</span>
     </button>
   );
 }
@@ -872,18 +882,18 @@ function ListSkeleton() {
     <SkeletonGroup label="Loading posts…" className="space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-1 gap-3">
-          <Skeleton className="h-10 w-full rounded-[3px] sm:max-w-xs" />
-          <Skeleton className="h-10 w-40 rounded-[3px]" />
+          <Skeleton className="h-10 w-full rounded-xl sm:max-w-xs" />
+          <Skeleton className="h-10 w-40 rounded-xl" />
         </div>
         <Skeleton className="h-4 w-16" />
       </div>
 
-      <div className="overflow-hidden rounded-[3px] border border-[#dee2e6]">
-        <div className="divide-y divide-[#dee2e6]">
+      <div className="overflow-hidden rounded-2xl border border-border">
+        <div className="divide-y divide-border/70">
           {Array.from({ length: 6 }).map((_, i) => (
             <div
               key={i}
-              className="flex items-center justify-between gap-4 bg-white px-4 py-4"
+              className="flex items-center justify-between gap-4 bg-white px-5 py-4"
             >
               <div className="min-w-0 flex-1 space-y-2">
                 <Skeleton className="h-4 w-1/2" />
@@ -891,9 +901,9 @@ function ListSkeleton() {
               </div>
               <Skeleton className="hidden h-5 w-20 rounded-full sm:block" />
               <Skeleton className="hidden h-4 w-24 md:block" />
-              <div className="flex gap-1">
-                <Skeleton className="h-9 w-9 rounded-[3px]" />
-                <Skeleton className="h-9 w-9 rounded-[3px]" />
+              <div className="flex gap-1.5">
+                <Skeleton className="h-9 w-9 rounded-xl" />
+                <Skeleton className="h-9 w-9 rounded-xl" />
               </div>
             </div>
           ))}

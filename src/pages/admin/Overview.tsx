@@ -89,10 +89,10 @@ export default function Overview() {
   }, [load]);
 
   return (
-    <div className="space-y-6 max-w-7xl">
+    <div className="space-y-6">
       <PageHeader
-        title="Executive Overview"
-        subtitle="Real-time pulse of your website's inbound inquiries, content reach, and reviews."
+        title="Overview"
+        subtitle="Inbound inquiries, content publishing, and client testimonials at a glance."
         action={
           <RefreshControl
             refreshing={refreshing}
@@ -203,7 +203,7 @@ export default function Overview() {
                       </span>
                       <Link
                         to="/admin/messages"
-                        className="inline-flex items-center justify-center rounded-lg border border-border bg-white px-2.5 py-1 text-xs font-semibold text-foreground hover:bg-slate-50 shadow-sm"
+                        className="inline-flex items-center justify-center rounded-lg border border-border bg-white px-3 py-1.5 text-xs font-semibold text-heading transition-colors hover:bg-slate-50"
                       >
                         Inspect
                       </Link>
@@ -239,38 +239,38 @@ function MetricCard({
   return (
     <Link
       to={to}
-      className="group relative flex flex-col justify-between rounded-2xl border border-border/80 bg-white p-5 shadow-[0_2px_12px_rgba(0,0,0,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-lg dark:bg-card"
+      className="group relative flex flex-col justify-between rounded-2xl border border-border bg-white p-5 transition-colors duration-150 hover:border-[#081E4D]/30 hover:bg-slate-50/40"
     >
       <div className="flex items-start justify-between">
         <div
           className={cn(
-            "flex h-11 w-11 items-center justify-center rounded-xl border transition-transform duration-200 group-hover:scale-105",
+            "flex h-10 w-10 items-center justify-center rounded-xl border",
             colorClass
           )}
         >
           <Icon className="size-5" />
         </div>
         {badge ? (
-          <span className="inline-flex items-center rounded-full bg-rose-50 px-2 py-0.5 text-xs font-bold text-rose-600 border border-rose-200/60">
+          <span className="inline-flex items-center rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-700 tabular-nums">
             {badge}
           </span>
         ) : (
-          <div className="rounded-full bg-slate-50 p-1 text-muted-foreground/60 transition-colors group-hover:bg-primary/5 group-hover:text-primary">
+          <div className="rounded-lg p-1.5 text-muted-foreground transition-colors group-hover:bg-slate-100 group-hover:text-heading">
             <ArrowRight size={14} />
           </div>
         )}
       </div>
 
       <div className="mt-4">
-        <p className="text-3xl font-extrabold tracking-tight text-foreground">
+        <p className="text-3xl font-semibold tracking-tight text-heading tabular-nums">
           {value}
         </p>
-        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mt-1">
+        <p className="mt-1 text-xs font-medium text-muted-foreground">
           {label}
         </p>
         {hint && (
-          <div className="mt-2.5 flex items-center gap-1.5 text-xs font-medium text-muted-foreground/80">
-            <TrendingUp size={13} className="text-emerald-500" />
+          <div className="mt-2.5 flex items-center gap-1.5 text-xs text-muted-foreground">
+            <TrendingUp size={13} className="text-emerald-600" />
             <span>{hint}</span>
           </div>
         )}
@@ -338,7 +338,8 @@ function RefreshControl({
         onClick={onRefresh}
         disabled={refreshing}
         title="Refresh data"
-        className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-white text-muted-foreground hover:text-foreground hover:bg-slate-50 transition-all disabled:opacity-60 shadow-sm"
+        aria-label="Refresh dashboard data"
+        className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-white text-slate-600 transition-colors hover:bg-slate-50 hover:text-heading disabled:opacity-60"
       >
         <RefreshCw size={14} className={cn(refreshing && "animate-spin")} />
       </button>

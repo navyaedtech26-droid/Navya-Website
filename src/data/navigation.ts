@@ -15,6 +15,12 @@ export const navLinks: NavLink[] = [
       { label: "DevOps", href: "/services/devops", description: "CI/CD pipelines, infrastructure as code and monitoring" },
       { label: "IT consulting", href: "/services/it-consulting", description: "Technology plans tied to your business goals" },
       { label: "Dedicated developers", href: "/services/dedicated-developers", description: "Vetted developers who join your team" },
+      {
+        label: "Ebill Nepal",
+        href: "/#ebill-nepal",
+        description: "CBMS e-billing, offline POS and accounting for Nepal",
+        iconSrc: "/brand/ebill/ebill-nepal-mark.svg",
+      },
     ],
   },
   {

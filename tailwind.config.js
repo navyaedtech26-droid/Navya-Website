@@ -88,6 +88,39 @@ export default {
         line: neutral[200], // borders & dividers
         faint: neutral[600], // secondary / muted text
         heading: neutral[900], // headings & primary body text
+
+        // Admin / UI primitive CSS-variable tokens
+        background: "var(--background, #FFFFFF)",
+        foreground: "var(--foreground, #10152A)",
+        card: {
+          DEFAULT: "var(--card, #FFFFFF)",
+          foreground: "var(--card-foreground, #10152A)",
+        },
+        popover: {
+          DEFAULT: "var(--popover, #FFFFFF)",
+          foreground: "var(--popover-foreground, #10152A)",
+        },
+        muted: {
+          DEFAULT: "var(--muted, #F6F8FB)",
+          foreground: "var(--muted-foreground, #4A5568)",
+        },
+        destructive: {
+          DEFAULT: "var(--destructive, #DC2626)",
+          foreground: "#FFFFFF",
+        },
+        border: "var(--border, #DEE3EC)",
+        input: "var(--input, #DEE3EC)",
+        ring: "var(--ring, #081E4D)",
+        sidebar: {
+          DEFAULT: "var(--sidebar, #F8FAFC)",
+          foreground: "var(--sidebar-foreground, #10152A)",
+          primary: "var(--sidebar-primary, #081E4D)",
+          "primary-foreground": "var(--sidebar-primary-foreground, #FFFFFF)",
+          accent: "var(--sidebar-accent, #FFFFFF)",
+          "accent-foreground": "var(--sidebar-accent-foreground, #10152A)",
+          border: "var(--sidebar-border, #DEE3EC)",
+          ring: "var(--sidebar-ring, #081E4D)",
+        },
       },
       fontFamily: {
         display: ['"Space Grotesk"', '"Syne"', "system-ui", "sans-serif"],

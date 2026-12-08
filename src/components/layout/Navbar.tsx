@@ -132,9 +132,28 @@ export default function Navbar() {
                                 <Link
                                   key={child.label}
                                   to={child.href}
+                                  onClick={() => {
+                                    setHoveredMenu(null);
+                                    if (child.href.startsWith("/#") && location.pathname === "/") {
+                                      document
+                                        .getElementById(child.href.slice(2))
+                                        ?.scrollIntoView({ behavior: "smooth" });
+                                    }
+                                  }}
                                   className="flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition-colors duration-fast ease-out hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                 >
-                                  <span className="text-[15px] font-medium text-heading">{child.label}</span>
+                                  <span className="flex items-center gap-2 text-[15px] font-medium text-heading">
+                                    {child.iconSrc && (
+                                      <img
+                                        src={child.iconSrc}
+                                        alt=""
+                                        width={585}
+                                        height={367}
+                                        className="h-4 w-auto shrink-0"
+                                      />
+                                    )}
+                                    <span>{child.label}</span>
+                                  </span>
                                   {child.description && (
                                     <span className="text-sm leading-snug text-neutral-600">{child.description}</span>
                                   )}

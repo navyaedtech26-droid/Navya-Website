@@ -5,6 +5,12 @@ import { X, type LucideIcon } from "lucide-react";
 import { Spinner } from "@/components/common/Spinner";
 import { cn } from "@/lib/utils";
 
+export const primaryBtnCls =
+  "inline-flex items-center justify-center gap-2 rounded-xl bg-[#081E4D] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#123A6E] disabled:cursor-not-allowed disabled:opacity-60";
+
+export const secondaryBtnCls =
+  "inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 hover:text-heading disabled:cursor-not-allowed disabled:opacity-60";
+
 export function PageHeader({
   title,
   subtitle,
@@ -15,9 +21,9 @@ export function PageHeader({
   action?: ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-border/60">
+    <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-5">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">{title}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-heading">{title}</h1>
         {subtitle && <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>}
       </div>
       {action}
@@ -43,14 +49,16 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-border/80 bg-white shadow-[0_2px_12px_rgba(0,0,0,0.03)] overflow-hidden dark:bg-card",
+        "overflow-hidden rounded-2xl border border-border bg-white",
         className
       )}
     >
       {(title || tools) && (
-        <div className="flex items-center justify-between gap-4 border-b border-border/60 px-6 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border px-6 py-4">
           <div>
-            {title && <h3 className="text-sm font-semibold tracking-tight text-foreground">{title}</h3>}
+            {title && (
+              <h3 className="text-sm font-semibold tracking-tight text-heading">{title}</h3>
+            )}
             {subtitle && <p className="mt-0.5 text-xs text-muted-foreground">{subtitle}</p>}
           </div>
           {tools}
@@ -88,22 +96,23 @@ export function Modal({
   if (!open) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-slate-900/40 backdrop-blur-sm p-4 sm:p-8">
+    <div className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-slate-900/45 p-4 backdrop-blur-sm sm:p-8">
       <div className="absolute inset-0" onClick={onClose} aria-hidden />
       <div
         role="dialog"
         aria-modal
         className={cn(
-          "relative my-auto w-full rounded-2xl border border-border/80 bg-white shadow-2xl overflow-hidden dark:bg-card",
+          "relative my-auto w-full overflow-hidden rounded-2xl border border-border bg-white shadow-2xl",
           wide ? "max-w-2xl" : "max-w-lg"
         )}
       >
-        <div className="flex items-center justify-between border-b border-border/60 px-6 py-4">
-          <h2 className="text-base font-bold tracking-tight text-foreground">{title}</h2>
+        <div className="flex items-center justify-between border-b border-border px-6 py-4">
+          <h2 className="text-base font-semibold tracking-tight text-heading">{title}</h2>
           <button
+            type="button"
             onClick={onClose}
             aria-label="Close"
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-slate-100 hover:text-foreground"
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-slate-100 hover:text-heading"
           >
             <X size={18} />
           </button>
@@ -149,7 +158,7 @@ export function Field({
 }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={htmlFor} className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+      <label htmlFor={htmlFor} className="text-xs font-semibold text-slate-700">
         {label}
       </label>
       {children}
@@ -159,8 +168,8 @@ export function Field({
 }
 
 export const inputCls = cn(
-  "w-full rounded-xl border border-border/80 bg-slate-50/50 px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/60 outline-none transition-all duration-150",
-  "focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/10 shadow-sm"
+  "w-full rounded-xl border border-border bg-white px-3.5 py-2.5 text-sm text-heading placeholder:text-slate-400 outline-none transition-colors duration-150",
+  "focus:border-[#081E4D] focus:ring-2 focus:ring-[#081E4D]/10"
 );
 
 export function Badge({
@@ -173,12 +182,12 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold tracking-wide border",
-        tone === "green" && "bg-emerald-50 text-emerald-700 border-emerald-200/80",
-        tone === "amber" && "bg-amber-50 text-amber-700 border-amber-200/80",
-        tone === "red" && "bg-rose-50 text-rose-700 border-rose-200/80",
-        tone === "blue" && "bg-blue-50 text-blue-700 border-blue-200/80",
-        tone === "neutral" && "bg-slate-100 text-slate-700 border-slate-200/80"
+        "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium",
+        tone === "green" && "border-emerald-200 bg-emerald-50 text-emerald-700",
+        tone === "amber" && "border-amber-200 bg-amber-50 text-amber-800",
+        tone === "red" && "border-rose-200 bg-rose-50 text-rose-700",
+        tone === "blue" && "border-blue-200 bg-blue-50 text-blue-700",
+        tone === "neutral" && "border-slate-200 bg-slate-100 text-slate-700"
       )}
     >
       {children}
@@ -203,16 +212,17 @@ export function IconButton({
 }) {
   return (
     <button
+      type="button"
       onClick={onClick}
       title={label}
       aria-label={label}
       disabled={busy}
       className={cn(
-        "flex items-center justify-center rounded-xl border transition-all disabled:opacity-50 shadow-sm",
+        "flex items-center justify-center rounded-xl border transition-colors disabled:cursor-not-allowed disabled:opacity-50",
         size === "sm" ? "h-8 w-8" : "h-9 w-9",
         danger
-          ? "border-rose-200 text-rose-600 hover:bg-rose-50 hover:border-rose-300"
-          : "border-border/80 text-muted-foreground bg-white hover:bg-slate-50 hover:text-foreground"
+          ? "border-rose-200 bg-white text-rose-600 hover:border-rose-300 hover:bg-rose-50"
+          : "border-border bg-white text-slate-600 hover:bg-slate-50 hover:text-heading"
       )}
     >
       {busy ? <Spinner size={15} /> : children}
@@ -239,18 +249,16 @@ export function ConfirmDialog({
 }) {
   return (
     <Modal open={open} onClose={onClose} title={title}>
-      <p className="text-sm text-muted-foreground leading-relaxed">{children}</p>
-      <div className="mt-6 flex justify-end gap-3 border-t border-border/60 pt-4">
-        <button
-          onClick={onClose}
-          className="rounded-xl border border-border px-4 py-2 text-sm font-semibold text-muted-foreground transition-all hover:bg-slate-50 hover:text-foreground shadow-sm"
-        >
+      <p className="text-sm leading-relaxed text-muted-foreground">{children}</p>
+      <div className="mt-6 flex justify-end gap-3 border-t border-border pt-4">
+        <button type="button" onClick={onClose} className={secondaryBtnCls}>
           Cancel
         </button>
         <button
+          type="button"
           onClick={onConfirm}
           disabled={busy}
-          className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-4 py-2 text-sm font-semibold text-white transition-all hover:bg-rose-700 disabled:opacity-70 shadow-sm"
+          className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-rose-700 disabled:opacity-70"
         >
           {busy && <Spinner size={16} />}
           {confirmLabel}
@@ -278,15 +286,15 @@ export function AdminTable<T>({
   rowKey: (row: T) => string;
 }) {
   return (
-    <div className="overflow-hidden overflow-x-auto rounded-2xl border border-border/80 bg-white shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
+    <div className="overflow-hidden overflow-x-auto rounded-2xl border border-border bg-white">
       <table className="w-full text-left text-sm">
-        <thead className="bg-slate-50/70 text-[11px] uppercase tracking-wider font-bold text-muted-foreground border-b border-border/60">
+        <thead className="border-b border-border bg-slate-50/80 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
           <tr>
             {columns.map((col) => (
               <th
                 key={col.key}
                 className={cn(
-                  "px-6 py-3.5 font-bold",
+                  "px-5 py-3.5 font-semibold",
                   col.headerClassName ?? col.className
                 )}
               >
@@ -295,14 +303,14 @@ export function AdminTable<T>({
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-border/50">
+        <tbody className="divide-y divide-border/70">
           {rows.map((row) => (
             <tr
               key={rowKey(row)}
               className="transition-colors hover:bg-slate-50/70"
             >
               {columns.map((col) => (
-                <td key={col.key} className={cn("px-6 py-4", col.className)}>
+                <td key={col.key} className={cn("px-5 py-4", col.className)}>
                   {col.cell(row)}
                 </td>
               ))}
@@ -326,11 +334,11 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center rounded-2xl border border-dashed border-border/80 bg-white p-12 text-center shadow-[0_2px_12px_rgba(0,0,0,0.02)]">
-      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+    <div className="flex flex-col items-center rounded-2xl border border-dashed border-border bg-white p-12 text-center">
+      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#081E4D]/[0.07] text-[#081E4D]">
         <Icon className="size-6" />
       </div>
-      <h3 className="mt-4 text-base font-bold text-foreground">{title}</h3>
+      <h3 className="mt-4 text-base font-semibold text-heading">{title}</h3>
       <p className="mt-1 max-w-sm text-sm text-muted-foreground">{description}</p>
       {action && <div className="mt-6">{action}</div>}
     </div>
@@ -347,19 +355,11 @@ export function FormActions({
   submitLabel: string;
 }) {
   return (
-    <div className="mt-6 flex justify-end gap-3 border-t border-border/60 pt-4">
-      <button
-        type="button"
-        onClick={onCancel}
-        className="rounded-xl border border-border px-4 py-2.5 text-sm font-semibold text-muted-foreground transition-all hover:bg-slate-50 hover:text-foreground shadow-sm"
-      >
+    <div className="mt-6 flex justify-end gap-3 border-t border-border pt-4">
+      <button type="button" onClick={onCancel} className={secondaryBtnCls}>
         Cancel
       </button>
-      <button
-        type="submit"
-        disabled={busy}
-        className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-white transition-all hover:bg-primary/90 disabled:opacity-70 shadow-sm"
-      >
+      <button type="submit" disabled={busy} className={primaryBtnCls}>
         {busy && <Spinner size={16} />}
         {submitLabel}
       </button>

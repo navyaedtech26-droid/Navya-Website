@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   Bell,
@@ -9,6 +9,11 @@ import {
   Mail,
   CheckCircle2,
   ChevronRight,
+  LayoutDashboard,
+  Newspaper,
+  BriefcaseBusiness,
+  MessageSquareQuote,
+  ArrowUpRight,
 } from "lucide-react";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import {
@@ -22,16 +27,25 @@ import {
 import { useAuth } from "@/context/AuthContext";
 import { getRecentContacts } from "@/services/admin";
 import type { ContactSubmissionRow } from "@/types/database";
-import { authorInitials, formatDate } from "@/lib/utils";
+import { authorInitials, cn, formatDate } from "@/lib/utils";
 
 const ROUTE_LABELS: Record<string, { title: string; category: string }> = {
   "/admin": { title: "Overview", category: "Analytics" },
-  "/admin/blogs": { title: "Blog Management", category: "Content" },
+  "/admin/blogs": { title: "Blogs", category: "Content" },
   "/admin/case-studies": { title: "Case Studies", category: "Portfolio" },
-  "/admin/testimonials": { title: "Client Testimonials", category: "Social Proof" },
-  "/admin/messages": { title: "Inbound Messages", category: "Leads & Contacts" },
-  "/admin/settings": { title: "Account & Settings", category: "System" },
+  "/admin/testimonials": { title: "Testimonials", category: "Social Proof" },
+  "/admin/messages": { title: "Messages", category: "Leads & Contacts" },
+  "/admin/settings": { title: "Settings", category: "System" },
 };
+
+const QUICK_ROUTES = [
+  { to: "/admin", label: "Overview", hint: "Analytics & recent leads", icon: LayoutDashboard },
+  { to: "/admin/blogs", label: "Blog Posts", hint: "Write, edit, publish articles", icon: Newspaper },
+  { to: "/admin/case-studies", label: "Case Studies", hint: "Manage portfolio projects", icon: BriefcaseBusiness },
+  { to: "/admin/testimonials", label: "Testimonials", hint: "Moderate client reviews", icon: MessageSquareQuote },
+  { to: "/admin/messages", label: "Inbound Messages", hint: "Contact & consultation leads", icon: Mail },
+  { to: "/admin/settings", label: "Account Settings", hint: "Email & admin provisioning", icon: Settings },
+];
 
 export default function AdminNavbar() {
   const { profile, user, signOut } = useAuth();
@@ -40,6 +54,9 @@ export default function AdminNavbar() {
 
   const [newContacts, setNewContacts] = useState<ContactSubmissionRow[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
+  const [searchOpen, setSearchOpen] = useState(false);
+  const searchBoxRef = useRef<HTMLDivElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
 
   const currentRouteInfo = ROUTE_LABELS[location.pathname] || {
     title: "Admin Console",
@@ -62,6 +79,49 @@ export default function AdminNavbar() {
     };
   }, []);
 
+  // Keyboard shortcut Cmd/Ctrl + K focuses quick jump search.
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+        setSearchOpen(true);
+      } else if (e.key === "Escape" && searchOpen) {
+        setSearchOpen(false);
+        searchInputRef.current?.blur();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [searchOpen]);
+
+  // Close quick jump popover when clicking outside.
+  useEffect(() => {
+    if (!searchOpen) return;
+    const onMouseDown = (e: MouseEvent) => {
+      if (!searchBoxRef.current?.contains(e.target as Node)) {
+        setSearchOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onMouseDown);
+    return () => document.removeEventListener("mousedown", onMouseDown);
+  }, [searchOpen]);
+
+  const matchingRoutes = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return QUICK_ROUTES;
+    return QUICK_ROUTES.filter(
+      (r) =>
+        r.label.toLowerCase().includes(q) || r.hint.toLowerCase().includes(q)
+    );
+  }, [searchQuery]);
+
+  const handleJump = (to: string) => {
+    setSearchOpen(false);
+    setSearchQuery("");
+    navigate(to);
+  };
+
   const handleSignOut = async () => {
     await signOut();
     navigate("/admin/login", { replace: true });
@@ -71,41 +131,103 @@ export default function AdminNavbar() {
   const userEmail = user?.email || "admin@navyaedtech.com";
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between border-b border-border/80 bg-white/95 backdrop-blur-md px-4 md:px-8">
-      <div className="flex items-center gap-3">
-        <SidebarTrigger className="text-muted-foreground hover:text-foreground" />
-        <div className="hidden sm:flex items-center gap-2 text-sm">
-          <span className="font-medium text-muted-foreground">Admin</span>
-          <ChevronRight className="size-3.5 text-muted-foreground/60" />
-          <span className="font-bold text-foreground tracking-tight">
+    <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-4 border-b border-border bg-white/95 px-4 backdrop-blur-md sm:px-6 lg:px-8">
+      <div className="flex min-w-0 items-center gap-3">
+        <SidebarTrigger className="h-9 w-9 rounded-lg border border-border bg-white text-slate-600 hover:bg-slate-50 hover:text-heading" />
+        <nav aria-label="Breadcrumb" className="hidden items-center gap-1.5 text-sm sm:flex">
+          <Link
+            to="/admin"
+            className="font-medium text-muted-foreground transition-colors hover:text-heading"
+          >
+            Admin
+          </Link>
+          <ChevronRight className="size-3.5 text-slate-400" />
+          <span className="font-semibold tracking-tight text-heading">
             {currentRouteInfo.title}
           </span>
-        </div>
+        </nav>
       </div>
 
-      <div className="hidden md:flex flex-1 max-w-md mx-6">
+      <div ref={searchBoxRef} className="relative mx-4 hidden max-w-md flex-1 md:block">
         <div className="relative w-full">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
           <input
+            ref={searchInputRef}
             type="text"
-            placeholder="Search inquiries, blogs, case studies..."
+            placeholder="Jump to section..."
+            aria-label="Quick jump to admin section"
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full rounded-xl border border-border/80 bg-slate-50/70 pl-10 pr-12 py-2 text-xs font-medium text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/10 transition-all shadow-sm"
+            onFocus={() => setSearchOpen(true)}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+              setSearchOpen(true);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && matchingRoutes.length > 0) {
+                e.preventDefault();
+                handleJump(matchingRoutes[0].to);
+              }
+            }}
+            className="w-full rounded-xl border border-border bg-slate-50/80 py-2 pl-10 pr-12 text-xs font-medium text-heading placeholder:text-slate-500 transition-colors focus:border-[#081E4D] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#081E4D]/10"
           />
-          <kbd className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none hidden sm:inline-flex h-5 select-none items-center gap-1 rounded border border-border bg-white px-1.5 font-mono text-[10px] font-medium text-muted-foreground">
+          <kbd className="pointer-events-none absolute right-3 top-1/2 hidden h-5 -translate-y-1/2 select-none items-center gap-1 rounded border border-border bg-white px-1.5 font-mono text-[10px] font-medium text-muted-foreground sm:inline-flex">
             ⌘K
           </kbd>
         </div>
+
+        {searchOpen && (
+          <div className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-xl border border-border bg-white p-1.5 shadow-xl">
+            <p className="px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+              Quick Navigation
+            </p>
+            {matchingRoutes.length === 0 ? (
+              <p className="px-3 py-4 text-center text-xs text-muted-foreground">
+                No matching section.
+              </p>
+            ) : (
+              <ul className="space-y-0.5">
+                {matchingRoutes.map(({ to, label, hint, icon: Icon }) => {
+                  const active =
+                    to === "/admin"
+                      ? location.pathname === "/admin"
+                      : location.pathname.startsWith(to);
+                  return (
+                    <li key={to}>
+                      <button
+                        type="button"
+                        onClick={() => handleJump(to)}
+                        className={cn(
+                          "flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left transition-colors",
+                          active
+                            ? "bg-[#081E4D]/[0.07] text-[#081E4D]"
+                            : "text-heading hover:bg-slate-50"
+                        )}
+                      >
+                        <Icon className="size-4 shrink-0 text-slate-500" />
+                        <div className="min-w-0 flex-1">
+                          <p className="text-xs font-semibold">{label}</p>
+                          <p className="truncate text-[11px] text-muted-foreground">
+                            {hint}
+                          </p>
+                        </div>
+                        <ArrowUpRight className="size-3.5 shrink-0 text-slate-400" />
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </div>
+        )}
       </div>
 
-      <div className="flex items-center gap-2.5">
+      <div className="flex items-center gap-2">
         <a
           href="/"
           target="_blank"
           rel="noreferrer"
           title="Open public website in new tab"
-          className="hidden sm:flex items-center gap-1.5 rounded-xl border border-border/80 bg-white px-3 py-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground hover:border-border transition-all shadow-sm"
+          className="hidden items-center gap-1.5 rounded-xl border border-border bg-white px-3 py-2 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-50 hover:text-heading sm:inline-flex"
         >
           <span>Live Site</span>
           <ExternalLink className="size-3.5" />
@@ -115,11 +237,11 @@ export default function AdminNavbar() {
           <DropdownMenuTrigger asChild>
             <button
               aria-label="View notifications"
-              className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-border/80 bg-white text-muted-foreground hover:text-foreground hover:bg-slate-50 transition-all shadow-sm"
+              className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-white text-slate-600 transition-colors hover:bg-slate-50 hover:text-heading"
             >
               <Bell className="size-4" />
               {newContacts.length > 0 && (
-                <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white ring-2 ring-white">
+                <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-600 px-1 text-[10px] font-bold text-white tabular-nums ring-2 ring-white">
                   {newContacts.length}
                 </span>
               )}
@@ -127,22 +249,22 @@ export default function AdminNavbar() {
           </DropdownMenuTrigger>
           <DropdownMenuContent
             align="end"
-            className="bionis-dashboard w-84 sm:w-96 rounded-2xl border border-border shadow-2xl p-2"
+            className="bionis-dashboard w-80 rounded-2xl border border-border bg-white p-2 shadow-xl sm:w-96"
           >
-            <DropdownMenuLabel className="px-3 py-2 flex items-center justify-between">
+            <DropdownMenuLabel className="flex items-center justify-between px-3 py-2">
               <div className="flex items-center gap-2">
-                <Mail className="size-4 text-primary" />
-                <span className="font-bold text-sm text-foreground">
+                <Mail className="size-4 text-[#081E4D]" />
+                <span className="text-sm font-semibold text-heading">
                   Inbound Inquiries
                 </span>
               </div>
               {newContacts.length > 0 ? (
-                <span className="rounded-full bg-rose-50 px-2 py-0.5 text-xs font-bold text-rose-600 border border-rose-200/60">
+                <span className="rounded-full border border-rose-200 bg-rose-50 px-2 py-0.5 text-xs font-semibold text-rose-700 tabular-nums">
                   {newContacts.length} new
                 </span>
               ) : (
-                <span className="flex items-center gap-1 text-xs text-muted-foreground">
-                  <CheckCircle2 className="size-3.5 text-emerald-500" />
+                <span className="flex items-center gap-1 text-xs font-normal text-muted-foreground">
+                  <CheckCircle2 className="size-3.5 text-emerald-600" />
                   All caught up
                 </span>
               )}
@@ -154,22 +276,22 @@ export default function AdminNavbar() {
                 No unread messages. All inquiries have been handled.
               </div>
             ) : (
-              <div className="max-h-72 overflow-y-auto divide-y divide-border/50 py-1">
+              <div className="max-h-72 divide-y divide-border/60 overflow-y-auto py-1">
                 {newContacts.map((c) => (
                   <Link
                     key={c.id}
                     to="/admin/messages"
-                    className="flex flex-col gap-1 p-2.5 rounded-xl hover:bg-slate-50 transition-colors"
+                    className="flex flex-col gap-1 rounded-xl p-2.5 transition-colors hover:bg-slate-50"
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-foreground truncate max-w-[180px]">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="max-w-[190px] truncate text-xs font-semibold text-heading">
                         {c.name}
                       </span>
-                      <span className="text-[10px] text-muted-foreground">
+                      <span className="shrink-0 text-[11px] text-muted-foreground">
                         {formatDate(c.created_at)}
                       </span>
                     </div>
-                    <p className="text-xs text-muted-foreground truncate line-clamp-1">
+                    <p className="line-clamp-1 text-xs text-muted-foreground">
                       {c.message}
                     </p>
                   </Link>
@@ -180,7 +302,7 @@ export default function AdminNavbar() {
             <DropdownMenuSeparator className="my-1" />
             <Link
               to="/admin/messages"
-              className="flex items-center justify-center p-2 text-xs font-bold text-primary hover:bg-primary/5 rounded-xl transition-colors"
+              className="flex items-center justify-center rounded-xl p-2 text-xs font-semibold text-[#081E4D] transition-colors hover:bg-slate-50"
             >
               Open Messages Dashboard &rarr;
             </Link>
@@ -189,20 +311,23 @@ export default function AdminNavbar() {
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <button className="flex h-10 w-10 items-center justify-center rounded-xl border border-border/80 bg-primary/10 text-xs font-bold text-primary hover:ring-2 hover:ring-primary/20 transition-all shadow-sm">
+            <button
+              aria-label="Account menu"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-[#081E4D]/10 text-xs font-semibold text-[#081E4D] transition-colors hover:bg-[#081E4D]/15"
+            >
               {authorInitials(userName)}
             </button>
           </DropdownMenuTrigger>
           <DropdownMenuContent
             align="end"
-            className="bionis-dashboard w-56 rounded-2xl border border-border shadow-xl p-1.5"
+            className="bionis-dashboard w-56 rounded-xl border border-border bg-white p-1.5 shadow-xl"
           >
-            <DropdownMenuLabel className="px-3 py-2 font-normal">
-              <p className="text-sm font-bold text-foreground leading-tight">{userName}</p>
-              <p className="text-xs text-muted-foreground truncate mt-0.5">{userEmail}</p>
+            <DropdownMenuLabel className="px-2.5 py-2 font-normal">
+              <p className="text-sm font-semibold leading-tight text-heading">{userName}</p>
+              <p className="mt-0.5 truncate text-xs text-muted-foreground">{userEmail}</p>
             </DropdownMenuLabel>
             <DropdownMenuSeparator className="my-1" />
-            <DropdownMenuItem asChild className="rounded-lg cursor-pointer">
+            <DropdownMenuItem asChild className="cursor-pointer rounded-lg">
               <Link to="/admin/settings" className="flex items-center gap-2 px-2.5 py-2 text-sm">
                 <Settings className="size-4 text-muted-foreground" />
                 <span>Account Settings</span>
@@ -210,7 +335,7 @@ export default function AdminNavbar() {
             </DropdownMenuItem>
             <DropdownMenuItem
               onClick={handleSignOut}
-              className="rounded-lg cursor-pointer text-rose-600 focus:bg-rose-50 focus:text-rose-700 px-2.5 py-2 text-sm flex items-center gap-2"
+              className="flex cursor-pointer items-center gap-2 rounded-lg px-2.5 py-2 text-sm text-rose-600 focus:bg-rose-50 focus:text-rose-700"
             >
               <LogOut className="size-4" />
               <span>Sign Out</span>

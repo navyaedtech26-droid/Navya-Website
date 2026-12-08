@@ -73,8 +73,6 @@ const AuthProvider = lazy(() =>
 // chunk fetch there is acceptable.
 const RequireAdmin = lazy(() => import("@/components/admin/RequireAdmin"));
 const AdminLogin = lazy(() => import("@/pages/admin/AdminLogin"));
-const AdminForgotPassword = lazy(() => import("@/pages/admin/AdminForgotPassword"));
-const AdminResetPassword = lazy(() => import("@/pages/admin/AdminResetPassword"));
 const AdminConfirm = lazy(() => import("@/pages/admin/AdminConfirm"));
 const AdminLayout = lazy(() => import("@/pages/admin/AdminLayout"));
 const Overview = lazy(() => import("@/pages/admin/Overview"));
@@ -95,8 +93,6 @@ function AdminApp() {
       <AuthProvider>
         <Routes>
           <Route path="/admin/login" element={<AdminLogin />} />
-          <Route path="/admin/forgot-password" element={<AdminForgotPassword />} />
-          <Route path="/admin/reset-password" element={<AdminResetPassword />} />
           <Route path="/admin/confirm" element={<AdminConfirm />} />
           <Route element={<RequireAdmin />}>
             <Route path="/admin" element={<AdminLayout />}>

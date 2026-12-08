@@ -47,10 +47,6 @@ interface AuthContextType {
   verifyOtp: (email: string, token: string) => Promise<AuthResult>;
   signOut: () => Promise<void>;
   refreshProfile: () => Promise<void>;
-  /** Email a password-reset link that returns to /admin/reset-password. */
-  requestPasswordReset: (email: string) => Promise<AuthResult>;
-  /** Set a new password for the currently-recovering session. */
-  updatePassword: (password: string) => Promise<AuthResult>;
   /** Request an email-change confirmation link that returns to /admin/confirm. */
   updateEmail: (email: string) => Promise<AuthResult>;
 }
@@ -165,26 +161,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [loadProfile, session]
   );
 
-  const requestPasswordReset = useCallback<AuthContextType["requestPasswordReset"]>(
-    async (email) => {
-      if (!supabase) return { error: "Authentication is not configured." };
-      const { error } = await supabase.auth.resetPasswordForEmail(email, {
-        redirectTo: authRedirectUrl("/admin/reset-password"),
-      });
-      return { error: error?.message };
-    },
-    []
-  );
-
-  const updatePassword = useCallback<AuthContextType["updatePassword"]>(
-    async (password) => {
-      if (!supabase) return { error: "Authentication is not configured." };
-      const { error } = await supabase.auth.updateUser({ password });
-      return { error: error?.message };
-    },
-    []
-  );
-
   const updateEmail = useCallback<AuthContextType["updateEmail"]>(async (email) => {
     if (!supabase) return { error: "Authentication is not configured." };
     const { error } = await supabase.auth.updateUser(
@@ -209,8 +185,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         verifyOtp,
         signOut,
         refreshProfile,
-        requestPasswordReset,
-        updatePassword,
         updateEmail,
       }}
     >
