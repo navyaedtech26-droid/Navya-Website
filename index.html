@@ -16,9 +16,10 @@
          can't send real response headers; for the rest (HSTS, X-Frame-Options,
          X-Content-Type-Options) front the site with a CDN like Cloudflare and
          move this CSP there too. Notes:
-           • script-src has NO 'unsafe-inline' — there are no inline scripts
-             (the font media-swap was moved to main.tsx). gtag is the only
-             external script and is consent-gated.
+           • script-src has NO 'unsafe-inline'. The one inline script (the
+             intro reveal gate) is allowed by its sha256 hash only (the font
+             media-swap was moved to main.tsx). gtag is the only external
+             script and is consent-gated.
            • style-src needs 'unsafe-inline' for React/framer-motion inline
              styles; that's far lower risk than inline script.
            • connect-src wildcards Supabase (*.supabase.co) so it works across
@@ -33,7 +34,7 @@
         base-uri 'self';
         object-src 'none';
         form-action 'self';
-        script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com;
+        script-src 'self' 'sha256-Tgpq6yLn7bf6xIrcyPDHTVILpfLKzLCud+n/JDD/W1Q=' https://www.googletagmanager.com https://challenges.cloudflare.com;
         style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
         font-src 'self' https://fonts.gstatic.com data:;
         img-src 'self' data: blob: https:;
@@ -44,6 +45,16 @@
         connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.emailjs.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.ingest.sentry.io https://*.sentry.io https://challenges.cloudflare.com;
       " />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <!-- Intro reveal gate (see "Intro reveal" in src/index.css). Must stay inline
+       and before the stylesheet so `html.intro` is set before first paint.
+       CSP allows it by hash: editing even one character changes the hash, and
+       src/lib/introGate.test.ts fails until the 'sha256-…' in script-src above
+       is updated. -->
+  <script>(function(){var d=document.documentElement;try{if(location.pathname!=="/"||navigator.webdriver||matchMedia("(prefers-reduced-motion: reduce)").matches||sessionStorage.getItem("navya-intro"))return;sessionStorage.setItem("navya-intro","1")}catch(e){return}d.classList.add("intro");function end(){d.classList.remove("intro","intro-free")}addEventListener("animationend",function(e){if(e.animationName==="intro-frame-grow")d.classList.add("intro-free");else if(e.animationName==="intro-rise"&&e.target.classList.contains("hero-cta-row"))Promise.all(document.getAnimations().filter(function(a){return /^intro-/.test(a.animationName)}).map(function(a){return a.finished})).then(end,end)});setTimeout(end,8000)})()</script>
+  <!-- Keeps the intro logo images hidden until index.css loads and styles
+       them; without it both show unclipped, side by side, for a moment. -->
+  <style>.intro-logo{display:none}</style>
+  <link rel="preload" as="image" href="/logo-navy.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <!-- DNS prefetch for consent-gated third parties (analytics) so the lookup
@@ -83,6 +94,14 @@
 </head>
 
 <body>
+  <!-- Intro logo: hidden unless the gate script set `html.intro`. One image
+       shown twice, clipped to the mark and to the NAVYA wordmark. -->
+  <div class="intro-logo" aria-hidden="true">
+    <div class="intro-logo-box">
+      <img class="intro-mark" src="/logo-navy.webp" alt="" width="614" height="719" />
+      <img class="intro-word" src="/logo-navy.webp" alt="" width="614" height="719" />
+    </div>
+  </div>
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>

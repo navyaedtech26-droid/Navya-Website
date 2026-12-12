@@ -7,7 +7,6 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import AnimatedBackground from "@/components/effects/AnimatedBackground";
 import ScrollProgress from "@/components/effects/ScrollProgress";
-import Preloader from "@/components/effects/Preloader";
 import Analytics from "@/components/analytics/Analytics";
 
 // The primary nav pages are imported eagerly so moving between them is instant
@@ -161,7 +160,6 @@ export default function App() {
 
   return (
     <>
-      <Preloader />
       {/* First focusable element: lets keyboard users jump past the sticky
           navbar straight to the page content. Visually hidden until focused. */}
       <a

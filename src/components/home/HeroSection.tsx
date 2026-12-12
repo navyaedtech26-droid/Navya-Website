@@ -1,11 +1,12 @@
-import { Fragment } from "react";
+import { Fragment, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { HOME_HERO_VIDEO, heroPoster } from "@/components/common/VideoHero";
 import { useResilientAutoplay } from "@/lib/useResilientAutoplay";
 
 // Staircase headline: the last three lines are indented (see .hero-stair in
-// index.css). Each line is split into .char spans for the Preloader's reveal
-// (Preloader.tsx animates `.hero-headline .char`).
+// index.css). Each line is split into .char spans, and each span carries its
+// position across the whole headline as `--i`, which the intro reveal
+// ("Intro reveal" in index.css) uses to stagger the letters.
 const HEADLINE_LINES: { text: string; indent?: boolean; accent?: boolean }[] = [
   { text: "Scaling" },
   { text: "the" },
@@ -15,6 +16,11 @@ const HEADLINE_LINES: { text: string; indent?: boolean; accent?: boolean }[] = [
   { text: "business", indent: true, accent: true },
 ];
 const HEADLINE = HEADLINE_LINES.map((line) => line.text).join(" ");
+// Index of each line's first letter within the whole headline.
+const LINE_START = HEADLINE_LINES.map((_, i) =>
+  HEADLINE_LINES.slice(0, i).reduce((sum, line) => sum + line.text.length, 0)
+);
+const stagger = (i: number) => ({ "--i": i }) as CSSProperties;
 
 export default function HeroSection() {
   const videoRef = useResilientAutoplay();
@@ -59,7 +65,7 @@ export default function HeroSection() {
                   }`}
                 >
                   {line.text.split("").map((char, i) => (
-                    <span key={i} className="char inline-block">
+                    <span key={i} className="char inline-block" style={stagger(LINE_START[lineIndex] + i)}>
                       {char}
                     </span>
                   ))}
@@ -71,13 +77,13 @@ export default function HeroSection() {
           {/* Plain statement of what we do and where: the headline is a
               slogan, and the "EdTech" name alone suggests an education
               product to visitors, Google and AI assistants. */}
-          <p className="hero-stage-intro hero-animate-item">
+          <p className="hero-stage-intro hero-animate-item" style={stagger(0)}>
             Websites, mobile apps, custom software and business systems for
             businesses across Nepal, built by Navya EdTech, a software team in
             Gwarko, Lalitpur.
           </p>
 
-          <div className="hero-cta-row hero-animate-item">
+          <div className="hero-cta-row hero-animate-item" style={stagger(1)}>
             <Link to="/contact" className="hero-cta">
               Get started
               <span aria-hidden className="h-px w-[22px] bg-[#1a1c1e]" />

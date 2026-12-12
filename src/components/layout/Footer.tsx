@@ -118,7 +118,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="mt-14 flex flex-col gap-6 border-t border-neutral-900/[0.08] pt-6 text-sm md:flex-row md:items-center md:justify-between">
           <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-6">
-            <p className="text-neutral-600">© {new Date().getFullYear()} {business.legalName}</p>
+            <p className="text-neutral-600">{`© ${new Date().getFullYear()} ${business.legalName}`}</p>
             <div className="flex flex-wrap gap-x-5 gap-y-2">
               <Link to="/privacy-policy" className={linkClass}>
                 Privacy policy

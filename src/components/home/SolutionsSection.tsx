@@ -74,7 +74,7 @@ export default function SolutionsSection({
                 <span className="h-2.5 w-2.5 rounded-full bg-neutral-200" />
                 <span className="h-2.5 w-2.5 rounded-full bg-neutral-200" />
                 <span className="h-2.5 w-2.5 rounded-full bg-neutral-200" />
-                <span className="ml-3 truncate font-mono text-xs text-neutral-500">navya / {current.label.toLowerCase()}</span>
+                <span className="ml-3 truncate font-mono text-xs text-neutral-500">{`navya / ${current.label.toLowerCase()}`}</span>
               </div>
               {/* All images stay mounted and crossfade, so a hover never waits
                   on a network request mid-transition. */}
@@ -97,7 +97,7 @@ export default function SolutionsSection({
               </div>
             </div>
             <p className="mt-4 text-sm text-faint">
-              <span className="font-medium text-heading">{current.label}.</span> {current.description}
+              <span className="font-medium text-heading">{`${current.label}.`}</span>{` ${current.description}`}
             </p>
           </motion.div>
 

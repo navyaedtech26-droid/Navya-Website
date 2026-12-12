@@ -710,3 +710,194 @@
     animation-iteration-count: infinite !important;
   }
 }
+/* ── Intro reveal (homepage, first page load of a session) ───────────────────
+   Pure CSS so it runs off the main thread while the app downloads and
+   hydrates. The inline gate script in index.html adds `html.intro` only on "/",
+   once per session, never with prefers-reduced-motion and never in the
+   prerender's headless browser. It adds `intro-free` (scroll unlock) when
+   intro-frame-grow ends and removes both when the CTA's intro-rise ends (8s
+   fallback). It listens for the events instead of using fixed timers because
+   each element's animation clock starts when it gets styled or mounted (CSS
+   and React arrive late, especially in dev), not at page load. Every keyframe
+   ends on the element's natural state, so removal never causes a jump.
+   Times below are from when index.css applies; the letters' and CTA's are
+   from when React mounts the hero.
+
+   0.05s  NAVYA mark rises in            (logo image, top 82%)
+   0.25s  wordmark wipes in left→right    (same image, bottom 18%)
+   0.80s  logo fades out, crossfading with the frame fading in (0.85s)
+   0.90s  frame grows to fill the viewport (gentle ease-in-out, done 1.65s)
+   1.35s  hero headline letters rise in while the frame finishes (12ms stagger)
+   1.65s  intro text, then CTA, rise in; everything settled by ~2.3s */
+.intro-logo {
+  display: none;
+}
+
+html.intro:not(.intro-free) {
+  overflow: hidden;
+  /* Keep the scrollbar's space while scrolling is locked so the page doesn't
+     shift sideways when it comes back. */
+  scrollbar-gutter: stable;
+}
+
+/* Logo-navy stage so the pale hero reads as a window as the frame opens. It
+   returns to paper the moment the frame fills the viewport (1.65s), before
+   scrolling unlocks, so no navy can show through transparent sections. */
+html.intro body {
+  background-color: theme("colors.primary.DEFAULT");
+  animation: intro-stage-release 0s linear 1650ms forwards;
+}
+
+html.intro .intro-logo {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.intro-logo-box {
+  position: relative;
+  height: clamp(104px, 18vh, 168px);
+  aspect-ratio: 614 / 719;
+  animation: intro-logo-out 250ms theme("transitionTimingFunction.out") 800ms forwards;
+}
+
+.intro-logo-box img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* The navy logo file, rendered white on the navy stage. */
+  filter: brightness(0) invert(1);
+}
+
+.intro-mark {
+  clip-path: inset(0 0 18% 0);
+  animation: intro-mark 500ms theme("transitionTimingFunction.out") 50ms both;
+}
+
+.intro-word {
+  clip-path: inset(82% 0 0 0);
+  animation: intro-word 450ms theme("transitionTimingFunction.out") 250ms both;
+}
+
+/* The page itself is the frame: #root is clipped to a small rounded window
+   (in svh so it is centred in the visible viewport on mobile) that grows to
+   the full viewport, then the clip is dropped entirely. */
+html.intro #root {
+  animation:
+    intro-frame-in 200ms theme("transitionTimingFunction.out") 850ms both,
+    /* Softer than the site's in-out token, whose steep middle lurches over a
+       full-page reveal. Release must stay at grow's delay + duration. */
+    intro-frame-grow 750ms cubic-bezier(0.65, 0, 0.35, 1) 900ms both,
+    intro-frame-release 0s linear 1650ms forwards;
+}
+
+html.intro .hero-video {
+  animation: intro-media 1100ms theme("transitionTimingFunction.out") 900ms both;
+}
+
+html.intro .hero-headline .char {
+  animation: intro-char 550ms theme("transitionTimingFunction.out") both;
+  animation-delay: calc(1350ms + var(--i, 0) * 12ms);
+}
+
+html.intro .hero-animate-item {
+  animation: intro-rise 500ms theme("transitionTimingFunction.out") both;
+  animation-delay: calc(1650ms + var(--i, 0) * 70ms);
+}
+
+@keyframes intro-mark {
+  from {
+    opacity: 0;
+    clip-path: inset(82% 0 18% 0);
+    transform: translateY(6%);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 18% 0);
+    transform: none;
+  }
+}
+
+@keyframes intro-word {
+  from {
+    opacity: 0;
+    clip-path: inset(82% 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(82% 0 0 0);
+  }
+}
+
+@keyframes intro-logo-out {
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes intro-frame-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes intro-frame-grow {
+  from {
+    clip-path: inset(38svh 38vw calc(100% - 62svh) 38vw round 18px);
+  }
+  to {
+    clip-path: inset(0 0 calc(100% - 100svh) 0 round 0);
+  }
+}
+
+@keyframes intro-frame-release {
+  to {
+    clip-path: none;
+  }
+}
+
+@keyframes intro-stage-release {
+  to {
+    background-color: theme("colors.paper");
+  }
+}
+
+@keyframes intro-media {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes intro-char {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
