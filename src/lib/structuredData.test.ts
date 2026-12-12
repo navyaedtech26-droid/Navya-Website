@@ -9,7 +9,9 @@ import {
   breadcrumbSchema,
   webPageSchema,
   websiteSchema,
+  organizationSchema,
 } from "@/lib/structuredData";
+import { business } from "@/data/business";
 
 describe("serviceListSchema", () => {
   it("builds an ItemList with 1-based positions and org provider refs", () => {
@@ -50,6 +52,27 @@ describe("serviceSchema", () => {
       serviceType: "Websites",
       provider: { "@id": `${SITE_URL}/#organization` },
     });
+  });
+});
+
+describe("organizationSchema (local business entity)", () => {
+  it("carries the Google Business Profile NAP, geo and map link", () => {
+    expect(organizationSchema["@type"]).toEqual(["Organization", "LocalBusiness"]);
+    expect(organizationSchema.legalName).toBe(business.legalName);
+    expect(organizationSchema.telephone).toBe(business.phone.e164);
+    expect(organizationSchema.address).toMatchObject({
+      streetAddress: business.address.street,
+      addressLocality: business.address.locality,
+      postalCode: business.address.postalCode,
+      addressCountry: business.address.country,
+    });
+    expect(organizationSchema.geo).toMatchObject(business.geo);
+    expect(organizationSchema.hasMap).toBe(business.mapsUrl);
+  });
+
+  it("declares 'Navya' as an alternate name on both entities", () => {
+    expect(organizationSchema.alternateName).toContain("Navya");
+    expect(websiteSchema.alternateName).toContain("Navya");
   });
 });
 

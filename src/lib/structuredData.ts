@@ -1,21 +1,33 @@
 import type { Faq } from "@/data/faqs";
+import { business } from "@/data/business";
 
 export const SITE_URL = "https://navyaedtech.com";
-export const SITE_NAME = "Navya EdTech";
+export const SITE_NAME = business.name;
 const SITE_EMAIL = "navyaedtech26@gmail.com";
 
 /**
- * Organization / LocalBusiness identity. Rendered on every page so search
- * engines can build a knowledge-panel entity for the brand.
+ * Organization + LocalBusiness identity. Rendered on every page so search
+ * engines and AI assistants resolve one entity for the brand. NAP and geo come
+ * from src/data/business.ts, which mirrors the Google Business Profile.
+ *
+ * No openingHoursSpecification yet: the profile and the Contact page disagree
+ * on opening time, and wrong hours are worse than none. No priceRange or
+ * aggregateRating either (unverified / no reviews to mark up).
  */
 export const organizationSchema = {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": ["Organization", "LocalBusiness"],
   "@id": `${SITE_URL}/#organization`,
   name: SITE_NAME,
-  alternateName: "NavyaEdTech",
+  legalName: business.legalName,
+  alternateName: [...business.alternateNames],
+  // Other businesses also trade as "Navya" (including one in Kathmandu); this
+  // tells search engines and AI assistants which Navya this is.
+  disambiguatingDescription:
+    "Navya EdTech (Navya Edtech Pvt. Ltd.) is a software development company in Gwarko, Lalitpur, Nepal. It is not an education product.",
   url: SITE_URL,
   email: SITE_EMAIL,
+  telephone: business.phone.e164,
   foundingDate: "2026",
   logo: {
     "@type": "ImageObject",
@@ -28,14 +40,27 @@ export const organizationSchema = {
   // Owner-verified facts only (no outcomes or client claims): search engines
   // and AI assistants quote this description directly.
   description:
-    "Navya EdTech is a software development and IT services company in Lalitpur, Nepal, started in 2026. It builds websites, mobile apps, custom software and business systems such as ERP, CRM, billing and inventory for businesses in Nepal.",
+    "Navya EdTech (Navya Edtech Pvt. Ltd.) is a software development and IT services company in Gwarko, Lalitpur, Nepal, started in 2026. It builds websites, mobile apps, custom software and business systems such as ERP, CRM, billing and inventory for businesses in Nepal.",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Gwarko",
-    addressLocality: "Lalitpur",
-    addressCountry: "NP",
+    streetAddress: business.address.street,
+    addressLocality: business.address.locality,
+    addressRegion: business.address.region,
+    postalCode: business.address.postalCode,
+    addressCountry: business.address.country,
   },
-  areaServed: { "@type": "Country", name: "Nepal" },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: business.geo.latitude,
+    longitude: business.geo.longitude,
+  },
+  hasMap: business.mapsUrl,
+  areaServed: [
+    { "@type": "City", name: "Lalitpur" },
+    { "@type": "City", name: "Kathmandu" },
+    { "@type": "City", name: "Bhaktapur" },
+    { "@type": "Country", name: "Nepal" },
+  ],
   knowsAbout: [
     "Website Development",
     "E-Commerce",
@@ -47,9 +72,11 @@ export const organizationSchema = {
     "@type": "ContactPoint",
     contactType: "customer support",
     email: SITE_EMAIL,
+    telephone: business.phone.e164,
     availableLanguage: ["English", "Nepali"],
   },
   sameAs: [
+    business.mapsUrl,
     "https://www.facebook.com/navyaedtech26",
     "https://www.instagram.com/navyaedtech/",
     "https://www.tiktok.com/@navyaedtech",
@@ -69,6 +96,9 @@ export const websiteSchema = {
   "@id": `${SITE_URL}/#website`,
   url: SITE_URL,
   name: SITE_NAME,
+  // Google's site-name system reads name + alternateName from WebSite; this
+  // is the supported way to say the site is also known as "Navya".
+  alternateName: ["Navya", "NavyaEdTech"],
   inLanguage: "en",
   publisher: { "@id": `${SITE_URL}/#organization` },
   potentialAction: {

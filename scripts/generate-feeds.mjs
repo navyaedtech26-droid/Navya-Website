@@ -25,6 +25,14 @@ const PUBLIC_DIR = resolve(ROOT, "public");
 
 const SITE_NAME = "Navya EdTech";
 const SITE_EMAIL = "navyaedtech26@gmail.com";
+// Plain-JS mirror of src/data/business.ts (this script can't import .ts).
+// Must match the Google Business Profile; update both together.
+const BUSINESS = {
+  legalName: "Navya Edtech Pvt. Ltd.",
+  phone: "+977 974-7840213",
+  address: "Gwarko, Lalitpur 44700, Bagmati Province, Nepal",
+  mapsUrl: "https://www.google.com/maps?cid=8498300937795814892",
+};
 const SITE_DESCRIPTION =
   "Insights on web development, performance, e-commerce, and business systems from the Navya EdTech team.";
 
@@ -197,14 +205,19 @@ function buildLlmsTxt(posts, caseStudies) {
   // verbatim. No track-record numbers, seniority or SLA claims.
   return (
     `# ${SITE_NAME}\n\n` +
-    `> ${SITE_NAME} is a software development and IT services company in Lalitpur, Nepal, ` +
-    `started in 2026. Despite the name it is not an education product: it builds websites, ` +
-    `mobile apps, custom software and business systems (ERP, CRM, billing, inventory, BI) ` +
-    `for businesses in Nepal, including schools and colleges.\n\n` +
-    `Office in Gwarko, Lalitpur, working with clients across Nepal. We sign NDAs before ` +
-    `sensitive discussions, reply within 24 hours of a first message, share a milestone ` +
-    `timeline after the discovery call, and support systems after launch. ` +
-    `Contact: ${SITE_EMAIL}.\n\n` +
+    `> ${SITE_NAME} (${BUSINESS.legalName}, also known as Navya) is a software development ` +
+    `and IT services company in Gwarko, Lalitpur, Nepal, started in 2026. Despite the name it ` +
+    `is not an education product: it builds websites, mobile apps, custom software and ` +
+    `business systems (ERP, CRM, billing, inventory, BI) for businesses in Nepal, including ` +
+    `schools and colleges.\n\n` +
+    `Office in Gwarko, Lalitpur, working with clients across the Kathmandu Valley and Nepal. ` +
+    `It is a separate company from other businesses that use the name Navya. We sign NDAs ` +
+    `before sensitive discussions, reply within 24 hours of a first message, share a milestone ` +
+    `timeline after the discovery call, and support systems after launch.\n\n` +
+    `- Address: ${BUSINESS.address}\n` +
+    `- Phone: ${BUSINESS.phone}\n` +
+    `- Email: ${SITE_EMAIL}\n` +
+    `- Google Maps: ${BUSINESS.mapsUrl}\n\n` +
     section("Services", [
       { path: "/services", title: "All services", note: "Overview of the software, cloud and IT services we offer." },
       ...SERVICE_LINKS,

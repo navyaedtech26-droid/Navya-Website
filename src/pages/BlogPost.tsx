@@ -111,7 +111,11 @@ export default function BlogPostPage() {
             Insights
           </Link>
 
-          <header className="mt-8 max-w-3xl border-b border-neutral-900/[0.08] pb-8">
+          {/* With a cover, the image itself separates header from body, so the
+              rule under the header is only drawn when there is no cover. */}
+          <header
+            className={`mt-8 max-w-3xl ${post.cover_image ? "" : "border-b border-neutral-900/[0.08] pb-8"}`}
+          >
             {post.category && (
               <Link
                 to={`/blog?category=${encodeURIComponent(post.category)}`}
@@ -133,6 +137,25 @@ export default function BlogPostPage() {
                 .join(" · ")}
             </p>
           </header>
+
+          {/* Cover: same image as the blog card, shown wide above the body.
+              It is the largest above-the-fold element (the LCP candidate), so
+              it loads eagerly at high priority instead of lazily. */}
+          {post.cover_image && (
+            <figure className="mt-10 aspect-[16/9] overflow-hidden rounded-2xl border border-neutral-900/[0.08] bg-neutral-100">
+              <img
+                src={sizedImage(post.cover_image, 1600)}
+                alt={post.title}
+                width={1600}
+                height={900}
+                loading="eager"
+                // Lowercase spread: React 18 warns on the camelCase prop.
+                {...{ fetchpriority: "high" }}
+                decoding="async"
+                className="h-full w-full object-cover"
+              />
+            </figure>
+          )}
 
           {/* Editorial two-column body: readable prose on the left, a sticky
               rail (share / topics / CTA) on the right that fills the width on

@@ -1,8 +1,13 @@
 # Navya EdTech
 
-> Navya EdTech is a software development and IT services company in Lalitpur, Nepal, started in 2026. Despite the name it is not an education product: it builds websites, mobile apps, custom software and business systems (ERP, CRM, billing, inventory, BI) for businesses in Nepal, including schools and colleges.
+> Navya EdTech (Navya Edtech Pvt. Ltd., also known as Navya) is a software development and IT services company in Gwarko, Lalitpur, Nepal, started in 2026. Despite the name it is not an education product: it builds websites, mobile apps, custom software and business systems (ERP, CRM, billing, inventory, BI) for businesses in Nepal, including schools and colleges.
 
-Office in Gwarko, Lalitpur, working with clients across Nepal. We sign NDAs before sensitive discussions, reply within 24 hours of a first message, share a milestone timeline after the discovery call, and support systems after launch. Contact: navyaedtech26@gmail.com.
+Office in Gwarko, Lalitpur, working with clients across the Kathmandu Valley and Nepal. It is a separate company from other businesses that use the name Navya. We sign NDAs before sensitive discussions, reply within 24 hours of a first message, share a milestone timeline after the discovery call, and support systems after launch.
+
+- Address: Gwarko, Lalitpur 44700, Bagmati Province, Nepal
+- Phone: +977 974-7840213
+- Email: navyaedtech26@gmail.com
+- Google Maps: https://www.google.com/maps?cid=8498300937795814892
 
 ## Services
 
@@ -54,12 +59,14 @@ Office in Gwarko, Lalitpur, working with clients across Nepal. We sign NDAs befo
 ## Portfolio
 
 - [Portfolio](https://navyaedtech.com/portfolio): Case studies of projects we have delivered.
+- [Ebill Nepal case study](https://navyaedtech.com/portfolio/ebill-nepal): Ebill Nepal is a cloud e-billing, point-of-sale and accounting platform for businesses in Nepal.
 - [Suravi Sanitary Suppliers case study](https://navyaedtech.com/portfolio/suravi-sanitary-suppliers): A full-stack digital storefront and self-serve CMS for an 18-year-old Lalitpur sanitary hardware retailer, built to unify three offerings general hardware distribution, an authorised KENT RO dealership, and two house brands (Suravi Solar, Empire Commode) under one fast, mobile-first site, while routing every inquiry through the WhatsApp-first workflow Nepali customers already use to buy.
 - [Kabita Shooting Studio and Online Store Pvt. Ltd. case study](https://navyaedtech.com/portfolio/kabita-shooting-studio-and-online-store-pvt-ltd): A unified digital platform for a Bhaktapur-based photography and cultural retail studio, combining service booking, an online product store, a media-rich portfolio, and WhatsApp-driven inquiries into one fast, SEO-friendly website.
 
 ## Blog
 
 - [All posts](https://navyaedtech.com/blog): Articles on websites, software and business systems in Nepal.
+- [IRD E-Billing in Nepal: CBMS, Offline POS and B.S. Dates](https://navyaedtech.com/blog/ird-e-billing-cbms-offline-pos-bs-dates-nepal): Most shop owners in Nepal meet CBMS the same way.
 - [Digital Transformation in Nepali Schools: Where to Start](https://navyaedtech.com/blog/digital-transformation-in-nepali-schools-where-to-start): Walk into most Nepali schools today and you'll find a familiar scene: attendance registers filled in by hand, fee receipts written on carbon-copy books, and…
 - [Website vs Facebook Page: Which Is Better?](https://navyaedtech.com/blog/website-vs-facebook-page-which-is-better): When you're starting or growing a business, one of the earliest decisions you'll face is where to establish your online presence.
 - [Why Your Business Needs a Fast Website in 2026](https://navyaedtech.com/blog/why-your-business-needs-a-fast-website): Speed is no longer a nice-to-have.

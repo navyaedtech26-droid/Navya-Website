@@ -73,7 +73,8 @@ export default function HeroSection() {
               product to visitors, Google and AI assistants. */}
           <p className="hero-stage-intro hero-animate-item">
             Websites, mobile apps, custom software and business systems for
-            businesses across Nepal, built by a software team in Lalitpur.
+            businesses across Nepal, built by Navya EdTech, a software team in
+            Gwarko, Lalitpur.
           </p>
 
           <div className="hero-cta-row hero-animate-item">
