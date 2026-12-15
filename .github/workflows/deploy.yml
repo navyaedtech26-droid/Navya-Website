@@ -64,3 +64,20 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+      # Tell Bing and other IndexNow engines (not Google) that pages changed.
+      # The key is public by design: it must match public/<key>.txt.
+      # shortcut: submits every sitemap URL on each deploy, send only changed
+      # URLs if the site grows to hundreds of pages or IndexNow returns 429.
+      - name: Notify IndexNow
+        env:
+          INDEXNOW_KEY: 9d6873ee997a36461a57877991e5be72
+        run: |
+          curl -sSf --retry 3 --retry-all-errors "https://navyaedtech.com/sitemap.xml?v=$GITHUB_SHA" \
+            | grep -oP '(?<=<loc>)[^<]+' \
+            | jq -Rn --arg key "$INDEXNOW_KEY" '{host: "navyaedtech.com", key: $key, urlList: [inputs]}' > indexnow.json
+          curl -sS --fail-with-body --retry 3 --retry-all-errors --retry-delay 20 \
+            -w 'IndexNow HTTP %{http_code}\n' \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            --data @indexnow.json https://api.indexnow.org/indexnow \
+            || echo "::warning::IndexNow submission failed; the site itself deployed fine."

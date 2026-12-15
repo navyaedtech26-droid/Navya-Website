@@ -42,7 +42,7 @@ export default function Home() {
     <PageTransition>
       <Seo
         title="Navya EdTech | Software & IT Company in Lalitpur, Nepal"
-        description="Navya EdTech builds websites, mobile apps, custom software and business systems for businesses in Nepal. A new software team in Gwarko, Lalitpur that replies within 24 hours."
+        description="Navya EdTech builds websites, mobile apps, custom software and business systems in Nepal. Based in Gwarko, Lalitpur. We reply within 24 hours."
         keywords={[
           "IT Services Nepal",
           "Software Development Company Nepal",
