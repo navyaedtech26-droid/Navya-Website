@@ -10,8 +10,8 @@ const SITE_EMAIL = "navyaedtech26@gmail.com";
  * engines and AI assistants resolve one entity for the brand. NAP and geo come
  * from src/data/business.ts, which mirrors the Google Business Profile.
  *
- * No openingHoursSpecification yet: the profile and the Contact page disagree
- * on opening time, and wrong hours are worse than none. No priceRange or
+ * No openingHoursSpecification yet: the opening time matches the profile, but its
+ * closing time and days are unconfirmed; wrong hours hurt. No priceRange or
  * aggregateRating either (unverified / no reviews to mark up).
  */
 export const organizationSchema = {

@@ -9,7 +9,7 @@ import { fadeUp, staggerContainer, viewportOnce } from "@/lib/animations";
 // a confirmed commitment (src/data/commitments.ts).
 const FACTS = [
   { icon: MapPin, label: "Based in Gwarko, Lalitpur" },
-  { icon: Clock, label: "Monday to Friday, 9:00 to 18:00 NPT" },
+  { icon: Clock, label: "Monday to Friday, 10:00 to 18:00 NPT" },
   { icon: FileLock2, label: "NDA signed before you share anything sensitive" },
 ];
 

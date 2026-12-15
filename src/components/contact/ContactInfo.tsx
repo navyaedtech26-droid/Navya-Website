@@ -9,7 +9,7 @@ const DETAILS = [
   { icon: Phone, label: "Phone", value: business.phone.display, href: businessPhoneHref },
   { icon: Mail, label: "Email", value: contactInfo.email, href: `mailto:${contactInfo.email}` },
   { icon: MapPin, label: "Address", value: businessAddressLine, href: business.mapsUrl, external: true },
-  { icon: Clock, label: "Hours", value: "Monday to Friday, 9:00 to 18:00 NPT" },
+  { icon: Clock, label: "Hours", value: "Monday to Friday, 10:00 to 18:00 NPT" },
 ];
 
 // Keyless Google Maps embed centred on the Business Profile pin. Lazy-loaded
